@@ -89,14 +89,14 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # 50 observations, .5 correlation
 p_r(50, r=.5)
-#> [1] 2.842558e-06
+#> [1] 1.863372e-05
 p_r(50, r=.5, method = 'spearman')
-#> [1] 0.0002706989
+#> [1] 0.01228988
 
 # test against constant other than rho = .6
 p_r(50, .5, rho=.60)
 #>       cor 
-#> 0.1857606 
+#> 0.1723153 
 
 # return analysis model
 p_r(50, .5, return_analysis=TRUE)
@@ -104,26 +104,26 @@ p_r(50, .5, return_analysis=TRUE)
 #>  Pearson's product-moment correlation
 #> 
 #> data:  x and y
-#> t = 4.9597, df = 48, p-value = 9.247e-06
+#> t = 3.8027, df = 48, p-value = 0.0004044
 #> alternative hypothesis: true correlation is not equal to 0
 #> 95 percent confidence interval:
-#>  0.3624722 0.7404656
+#>  0.2341751 0.6698012
 #> sample estimates:
 #>       cor 
-#> 0.5820909 
+#> 0.4811598 
 #> 
 p_r(50, .5, rho=.60, return_analysis=TRUE)
 #> 
 #>  Pearson's product-moment correlation
 #> 
 #> data:  x and y
-#> t = -1.0555, df = Inf, p-value = 0.2912
+#> t = -1.0488, df = Inf, p-value = 0.2942
 #> alternative hypothesis: true correlation is not equal to 0.6
 #> 95 percent confidence interval:
-#>  0.2480120 0.6778219
+#>  0.2489252 0.6783477
 #> sample estimates:
 #>       cor 
-#> 0.4923697 
+#> 0.4931067 
 #> 
 
 # \donttest{
@@ -151,8 +151,8 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #> 1    50   0.3      0.05 NA   
 #> 
 #> Estimate of power: 0.571
-#> 95% Confidence Interval: [0.561, 0.580]
-#> Execution time (H:M:S): 00:00:05
+#> 95% Confidence Interval: [0.561, 0.581]
+#> Execution time (H:M:S): 00:00:07
 
     pwr::pwr.r.test(r=0.3, power=0.80)
 #> 
@@ -176,8 +176,8 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #> 1    NA   0.3      0.05   0.8
 #> 
 #> Estimate of n: 83.9
-#> 95% Confidence Interval: [83.1, 84.6]
-#> Execution time (H:M:S): 00:00:25
+#> 95% Confidence Interval: [82.6, 85.2]
+#> Execution time (H:M:S): 00:00:53
 
     pwr::pwr.r.test(r=0.1, power=0.80)
 #> 
@@ -200,9 +200,9 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA   0.1      0.05   0.8
 #> 
-#> Estimate of n: 776.9
-#> 95% Confidence Interval: [770.0, 783.8]
-#> Execution time (H:M:S): 00:00:29
+#> Estimate of n: 781.8
+#> 95% Confidence Interval: [775.1, 788.1]
+#> Execution time (H:M:S): 00:00:34
 
 # }
 ```

@@ -94,7 +94,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # one sample
 p_var.test(100, vars=10, sigma2=9)
-#> [1] 0.8540616
+#> [1] 0.6870832
 
 # return analysis object
 p_var.test(100, vars=10, sigma2=9, return_analysis = TRUE)
@@ -108,28 +108,28 @@ p_var.test(100, vars=10, sigma2=9, return_analysis = TRUE)
 #> 
 #> Test Name:                       Chi-Squared Test on Variance
 #> 
-#> Estimated Parameter(s):          variance = 14.30605
+#> Estimated Parameter(s):          variance = 8.907069
 #> 
 #> Data:                            dat$DV
 #> 
-#> Test Statistic:                  Chi-Squared = 157.3666
+#> Test Statistic:                  Chi-Squared = 97.97775
 #> 
 #> Test Statistic Parameter:        df = 99
 #> 
-#> P-value:                         0.0003452822
+#> P-value:                         0.9796898
 #> 
-#> 95% Confidence Interval:         LCL = 11.02848
-#>                                  UCL = 19.30587
+#> 95% Confidence Interval:         LCL =  6.866424
+#>                                  UCL = 12.019995
 #> 
 
 # three sample
 p_var.test(100, vars=c(10, 9, 11))
-#> [1] 0.3429914
+#> [1] 0.09105273
 p_var.test(100, vars=c(10, 9, 11), test = 'Fligner')
-#> [1] 0.1305803
+#> [1] 0.2428926
 p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
-#>     Chisq 
-#> 0.8078861 
+#>       Chisq 
+#> 0.004867389 
 
 # \donttest{
   # power to detect three-group variance differences
@@ -145,9 +145,9 @@ p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1   100    10      0.05 NA   
 #> 
-#> Estimate of power: 0.116
-#> 95% Confidence Interval: [0.110, 0.122]
-#> Execution time (H:M:S): 00:00:26
+#> Estimate of power: 0.120
+#> 95% Confidence Interval: [0.114, 0.126]
+#> Execution time (H:M:S): 00:00:32
 
   # sample size per group to achieve 80% power
   p_var.test(n=interval(100, 2000), vars=c(10,9,11)) |> Spower(power=.80)
@@ -162,8 +162,8 @@ p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA    10      0.05   0.8
 #> 
-#> Estimate of n: 1101.4
-#> 95% Confidence Interval: [1087.4, 1114.9]
-#> Execution time (H:M:S): 00:03:26
+#> Estimate of n: 1097.6
+#> 95% Confidence Interval: [1086.4, 1108.3]
+#> Execution time (H:M:S): 00:03:03
 # }
 ```
