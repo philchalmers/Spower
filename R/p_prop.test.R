@@ -115,12 +115,13 @@ p_prop.test <- function(n, h, prop = NULL, pi = .5,
 #' @export
 gen_prop.test <- function(n, h, prop = NULL, pi = .5, n.ratios = rep(1, length(prop)), ...) {
 	if(!missing(h)){
+		if(!is.null(prop))
+			stop('Please use either h or prop', call.=FALSE)
 		root.h <- function(p1, p2, h)
 			(2 * asin(sqrt(p1)) - 2 * asin(sqrt(p2))) - h
 		n.ratios <- 1
 		int <- if(h > 0) c(pi, 1) else c(0, pi)
-		root <- uniroot(root.h, interval=int,
-						p2=ifelse(length(n.ratios) == 2, prop, pi), h=h)$root
+		root <- uniroot(root.h, interval=int, p2=pi, h=h)$root
 		prop <- root
 		# pwr::ES.h(prop, pi) == h
 	}
