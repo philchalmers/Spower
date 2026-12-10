@@ -1,10 +1,14 @@
 # p-value from variance test simulation
 
 Generates one or more sets of continuous data group-level data to
-perform a variance test, and return a p-value. When two-samples are
-investigated the [`var.test`](https://rdrr.io/r/stats/var.test.html)
-function will be used, otherwise functions from the `EnvStats` package
-will be used.
+perform a variance test, and return a p-value. One-sample tests use
+[`varTest`](https://alexkowa.github.io/EnvStats/reference/varTest.html).
+Multi-sample tests use
+[`var.test`](https://rdrr.io/r/stats/var.test.html) (F-test),
+[`varGroupTest`](https://alexkowa.github.io/EnvStats/reference/varGroupTest.html)
+(Levene or Bartlett), or
+[`fligner.test`](https://rdrr.io/r/stats/fligner.test.html), depending
+on `test`.
 
 ## Usage
 
@@ -15,7 +19,7 @@ p_var.test(
   n.ratios = rep(1, length(vars)),
   sigma2 = 1,
   alternative = "two.sided",
-  test = "Levene",
+  test = NULL,
   correct = TRUE,
   gen_fun = gen_var.test,
   return_analysis = FALSE,
@@ -49,14 +53,16 @@ gen_var.test(n, vars, n.ratios = rep(1, length(vars)), ...)
 - alternative:
 
   character vector passed to `alternative` analysis function (most
-  commonly, `'two.sided', 'greater', 'less'`)
+  commonly, `'two.sided', 'greater', 'less'`). One-sided tests are only
+  available for the two-sample `test = 'F'`
 
 - test:
 
-  type of test to use in multi-sample applications. Can be either
-  `'Levene'` (default), `'Bartlett'`, or `'Fligner'`. For two-sample
-  tests [`var.test`](https://rdrr.io/r/stats/var.test.html) is used
-  unless `test = 'Fligner'`
+  type of test to use in multi-sample applications. Can be `'F'`
+  (two-sample only, via
+  [`var.test`](https://rdrr.io/r/stats/var.test.html)), `'Levene'`,
+  `'Bartlett'`, or `'Fligner'`. Default (`NULL`) uses `'F'` for
+  two-sample tests and `'Levene'` for three or more groups
 
 - correct:
 
@@ -97,7 +103,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # one sample
 p_var.test(100, vars=10, sigma2=9)
-#> [1] 0.8444204
+#> [1] 0.347431
 
 # return analysis object
 p_var.test(100, vars=10, sigma2=9, return_analysis = TRUE)
@@ -111,28 +117,33 @@ p_var.test(100, vars=10, sigma2=9, return_analysis = TRUE)
 #> 
 #> Test Name:                       Chi-Squared Test on Variance
 #> 
-#> Estimated Parameter(s):          variance = 11.07728
+#> Estimated Parameter(s):          variance = 12.01858
 #> 
 #> Data:                            dat$DV
 #> 
-#> Test Statistic:                  Chi-Squared = 121.8501
+#> Test Statistic:                  Chi-Squared = 132.2044
 #> 
 #> Test Statistic Parameter:        df = 99
 #> 
-#> P-value:                         0.1187545
+#> P-value:                         0.02895383
 #> 
-#> 95% Confidence Interval:         LCL =  8.539433
-#>                                  UCL = 14.948676
+#> 95% Confidence Interval:         LCL =  9.265074
+#>                                  UCL = 16.218943
 #> 
+
+# two sample (F-test by default)
+p_var.test(100, vars=c(10, 12))
+#> [1] 0.4926773
+p_var.test(100, vars=c(10, 12), test = 'Levene')
+#> [1] 0.7927358
 
 # three sample
 p_var.test(100, vars=c(10, 9, 11))
-#> [1] 0.961834
+#> [1] 0.5376915
 p_var.test(100, vars=c(10, 9, 11), test = 'Fligner')
-#> [1] 0.9763806
+#> [1] 0.2374409
 p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
-#>     Chisq 
-#> 0.7944647 
+#> [1] 0.2442182
 
 # \donttest{
   # power to detect three-group variance differences
@@ -148,9 +159,9 @@ p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1   100    10      0.05 NA   
 #> 
-#> Estimate of power: 0.118
-#> 95% Confidence Interval: [0.112, 0.125]
-#> Execution time (H:M:S): 00:00:18
+#> Estimate of power: 0.116
+#> 95% Confidence Interval: [0.109, 0.122]
+#> Execution time (H:M:S): 00:00:35
 
   # sample size per group to achieve 80% power
   p_var.test(n=interval(100, 2000), vars=c(10,9,11)) |> Spower(power=.80)
@@ -165,8 +176,8 @@ p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA    10      0.05   0.8
 #> 
-#> Estimate of n: 1103.8
-#> 95% Confidence Interval: [1089.4, 1117.0]
-#> Execution time (H:M:S): 00:01:33
+#> Estimate of n: 1093.9
+#> 95% Confidence Interval: [1084.2, 1103.5]
+#> Execution time (H:M:S): 00:02:59
 # }
 ```

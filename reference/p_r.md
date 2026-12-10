@@ -33,15 +33,20 @@ gen_r(n, r, means = c(0, 0), ...)
 
 - rho:
 
-  population coefficient to test against. Uses the Fisher's
-  z-transformation approximation when non-zero (respecting
-  `alternative`)
+  population coefficient to test against, expressed on the scale of
+  `method` (i.e., Pearson's \\\rho\\, Spearman's \\\rho_s\\, or
+  Kendall's \\\tau\\). When non-zero a Fisher's z-transformation test is
+  used (respecting `alternative`), with \\Var(z) = 1/(n-3)\\ for
+  Pearson, \\1.06/(n-3)\\ for Spearman, and \\0.437/(n-4)\\ for Kendall
+  (Fieller, Hartley, and Pearson, 1957). Note that the default `gen_fun`
+  generates bivariate normal data with Pearson correlation `r`, for
+  which the population rank correlations are \\\rho_s =
+  (6/\pi)\arcsin(r/2)\\ and \\\tau = (2/\pi)\arcsin(r)\\
 
 - method:
 
   method to use to compute the correlation (see
-  [`cor.test`](https://rdrr.io/r/stats/cor.test.html)). Only used when
-  `rho = 0`
+  [`cor.test`](https://rdrr.io/r/stats/cor.test.html))
 
 - alternative:
 
@@ -76,6 +81,11 @@ gen_r(n, r, means = c(0, 0), ...)
 
 a single p-value
 
+## References
+
+Fieller, E. C., Hartley, H. O., & Pearson, E. S. (1957). Tests for rank
+correlation coefficients. I. *Biometrika, 44*(3/4), 470-481.
+
 ## See also
 
 `gen_r`
@@ -90,14 +100,19 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # 50 observations, .5 correlation
 p_r(50, r=.5)
-#> [1] 2.162778e-05
+#> [1] 0.02595113
 p_r(50, r=.5, method = 'spearman')
-#> [1] 0.002109655
+#> [1] 0.002330886
 
 # test against constant other than rho = .6
 p_r(50, .5, rho=.60)
-#>        cor 
-#> 0.05352521 
+#>       cor 
+#> 0.8631751 
+
+# rank-based tests against non-zero null (rho on the Kendall tau scale)
+p_r(50, .5, rho=.30, method='kendall')
+#>       tau 
+#> 0.2376358 
 
 # return analysis model
 p_r(50, .5, return_analysis=TRUE)
@@ -105,26 +120,26 @@ p_r(50, .5, return_analysis=TRUE)
 #>  Pearson's product-moment correlation
 #> 
 #> data:  x and y
-#> t = 5.7486, df = 48, p-value = 6.056e-07
+#> t = 3.1766, df = 48, p-value = 0.002605
 #> alternative hypothesis: true correlation is not equal to 0
 #> 95 percent confidence interval:
-#>  0.4380661 0.7785252
+#>  0.1566006 0.6228697
 #> sample estimates:
 #>       cor 
-#> 0.6385521 
+#> 0.4167811 
 #> 
 p_r(50, .5, rho=.60, return_analysis=TRUE)
 #> 
 #>  Pearson's product-moment correlation
 #> 
 #> data:  x and y
-#> t = -0.96814, df = Inf, p-value = 0.333
+#> t = 0.44737, df = Inf, p-value = 0.6546
 #> alternative hypothesis: true correlation is not equal to 0.6
 #> 95 percent confidence interval:
-#>  0.2599350 0.6846521
+#>  0.4402270 0.7795775
 #> sample estimates:
 #>       cor 
-#> 0.5019645 
+#> 0.6401351 
 #> 
 
 # \donttest{
@@ -151,9 +166,9 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    50   0.3      0.05 NA   
 #> 
-#> Estimate of power: 0.572
-#> 95% Confidence Interval: [0.562, 0.582]
-#> Execution time (H:M:S): 00:00:04
+#> Estimate of power: 0.574
+#> 95% Confidence Interval: [0.565, 0.584]
+#> Execution time (H:M:S): 00:00:08
 
     pwr::pwr.r.test(r=0.3, power=0.80)
 #> 
@@ -176,9 +191,9 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA   0.3      0.05   0.8
 #> 
-#> Estimate of n: 83.4
-#> 95% Confidence Interval: [82.7, 84.2]
-#> Execution time (H:M:S): 00:00:28
+#> Estimate of n: 84.7
+#> 95% Confidence Interval: [84.2, 85.3]
+#> Execution time (H:M:S): 00:00:34
 
     pwr::pwr.r.test(r=0.1, power=0.80)
 #> 
@@ -201,9 +216,9 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA   0.1      0.05   0.8
 #> 
-#> Estimate of n: 788.2
-#> 95% Confidence Interval: [781.0, 795.2]
-#> Execution time (H:M:S): 00:00:22
+#> Estimate of n: 789.2
+#> 95% Confidence Interval: [779.3, 800.8]
+#> Execution time (H:M:S): 00:00:40
 
 # }
 ```

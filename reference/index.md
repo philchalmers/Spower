@@ -37,6 +37,7 @@
 - [`p_ks.test()`](https://philchalmers.github.io/Spower/reference/p_ks.test.md)
   : p-value from Kolmogorov-Smirnov one- or two-sample simulation
 - [`p_lm.R2()`](https://philchalmers.github.io/Spower/reference/p_lm.R2.md)
+  [`gen_lm.R2()`](https://philchalmers.github.io/Spower/reference/p_lm.R2.md)
   : p-value from global linear regression model simulation
 - [`p_mauchly.test()`](https://philchalmers.github.io/Spower/reference/p_mauchly.test.md)
   [`gen_mauchly.test()`](https://philchalmers.github.io/Spower/reference/p_mauchly.test.md)
@@ -55,6 +56,7 @@
   [`gen_r()`](https://philchalmers.github.io/Spower/reference/p_r.md) :
   p-value from correlation simulation
 - [`p_r.cat()`](https://philchalmers.github.io/Spower/reference/p_r.cat.md)
+  [`SE_r.cat()`](https://philchalmers.github.io/Spower/reference/p_r.cat.md)
   : p-value from tetrachoric/polychoric or polyserial
 - [`p_scale()`](https://philchalmers.github.io/Spower/reference/p_scale.md)
   : p-value from Scale Test simulation

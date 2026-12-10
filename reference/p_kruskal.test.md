@@ -71,7 +71,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # three group test where data generate from Gaussian distributions
 p_kruskal.test(n=30, k=3, means=c(0, .5, .6))
-#> [1] 0.08014976
+#> [1] 0.005154739
 
 # return analysis model
 p_kruskal.test(n=30, k=3, means=c(0, .5, .6), return_analysis=TRUE)
@@ -79,7 +79,7 @@ p_kruskal.test(n=30, k=3, means=c(0, .5, .6), return_analysis=TRUE)
 #>  Kruskal-Wallis rank sum test
 #> 
 #> data:  dat
-#> Kruskal-Wallis chi-squared = 6.7156, df = 2, p-value = 0.03481
+#> Kruskal-Wallis chi-squared = 3.3308, df = 2, p-value = 0.1891
 #> 
 
 # generate data from chi-squared distributions with different variances
@@ -93,7 +93,7 @@ gen_chisq <- function(n, k, n.ratios, means, dfs, ...){
 
 p_kruskal.test(n=30, k=3, means=c(0, 1, 2),
    gen_fun=gen_chisq, dfs=c(10, 15, 20))
-#> [1] 0.01399288
+#> [1] 0.8253149
 
 # \donttest{
   # empirical power estimate
@@ -109,9 +109,9 @@ p_kruskal.test(n=30, k=3, means=c(0, 1, 2),
 #>   <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1    30     3     0      0.05 NA   
 #> 
-#> Estimate of power: 0.557
-#> 95% Confidence Interval: [0.547, 0.567]
-#> Execution time (H:M:S): 00:00:04
+#> Estimate of power: 0.555
+#> 95% Confidence Interval: [0.546, 0.565]
+#> Execution time (H:M:S): 00:00:07
   p_kruskal.test(n=30, k=3, means=c(0, 1, 2), gen_fun=gen_chisq,
          dfs = c(10, 15, 20)) |> Spower()
 #> Warning: number of items to replace is not a multiple of replacement length
@@ -125,9 +125,9 @@ p_kruskal.test(n=30, k=3, means=c(0, 1, 2),
 #>   <dbl> <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1    30     3     0     1      0.05 NA   
 #> 
-#> Estimate of power: 0.182
-#> 95% Confidence Interval: [0.174, 0.189]
-#> Execution time (H:M:S): 00:00:04
+#> Estimate of power: 0.185
+#> 95% Confidence Interval: [0.177, 0.192]
+#> Execution time (H:M:S): 00:00:08
 
 # }
 ```

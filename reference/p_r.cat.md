@@ -17,8 +17,23 @@ p_r.cat(
   ML = TRUE,
   alternative = "two.sided",
   score = FALSE,
+  SE.H0 = NULL,
+  score.R = 500,
   gen_fun = gen_r,
   return_analysis = FALSE,
+  ...
+)
+
+SE_r.cat(
+  n,
+  rho,
+  tauX,
+  tauY = NULL,
+  ML = TRUE,
+  R = 500,
+  gen_fun = gen_r,
+  seed = 1234,
+  cache = TRUE,
   ...
 )
 ```
@@ -61,8 +76,25 @@ p_r.cat(
 
   logical; should the SE be based at the null hypothesis (score test) or
   the ML estimate (Wald test)? The former is the canonical form for a
-  priori power analyses though requires twice as many computations as
-  the Wald test approach
+  priori power analyses. When `TRUE` the null SE is obtained by
+  simulation (see `SE.H0` and `SE_r.cat`)
+
+- SE.H0:
+
+  (optional) standard error of the estimated correlation under the null
+  hypothesis, used when `score = TRUE`. If `NULL` (default) it is
+  computed by `SE_r.cat` as the standard deviation of `score.R`
+  estimates generated at `r = rho`, using a fixed internal seed so that
+  the caller's random number stream is unaffected and the value is
+  identical across calls. The result is cached within the R session (per
+  worker when running in parallel) and keyed on the generating
+  arguments, so the simulation is performed only once per design
+  condition
+
+- score.R:
+
+  number of replications used to estimate `SE.H0` when it is not
+  supplied
 
 - gen_fun:
 
@@ -84,6 +116,20 @@ p_r.cat(
   additional arguments to be passed to `gen_fun`. Not used unless a
   customized `gen_fun` is defined
 
+- R:
+
+  number of replications used to compute the standard deviation of the
+  estimates under the null hypothesis
+
+- seed:
+
+  seed used for the null-hypothesis simulation. The caller's random
+  number state is restored afterwards
+
+- cache:
+
+  logical; store/reuse the result within the current R session?
+
 ## Value
 
 a single p-value
@@ -102,30 +148,32 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # 100 observations, .5 correlation, tetrachoric estimate
 p_r.cat(100, r=.5, tauX=0, tauY=1)
-#>             
-#> 0.001785246 
+#> [1] 5.09134e-05
 
 # return analysis model
 p_r.cat(100, r=.5, tauX=0, tauY=1, return_analysis=TRUE)
 #> 
-#> Polychoric Correlation, ML est. = 0.6668 (0.1285)
+#> Polychoric Correlation, ML est. = 0.6139 (0.1431)
 #> 
 #>   Row Threshold
 #>   Threshold Std.Err.
-#>      0.8779   0.1446
+#>      0.9542   0.1484
 #> 
 #> 
 #>   Column Threshold
 #>   Threshold Std.Err.
-#>    -0.05015   0.1254
+#>    -0.07527   0.1255
 
-# Wald test
-p_r.cat(100, r=.5, tauX=0, tauY=1, score=FALSE)
-#>             
-#> 0.007847057 
+# score test (null SE simulated once, then cached)
+p_r.cat(100, r=.5, tauX=0, tauY=1, score=TRUE)
+#> [1] 0.02487832
+
+# null SE computed explicitly and supplied
+SE0 <- SE_r.cat(100, rho=0, tauX=0, tauY=1)
+p_r.cat(100, r=.5, tauX=0, tauY=1, score=TRUE, SE.H0=SE0)
+#> [1] 0.0002207898
 
 # polyserial estimate (Y continuous)
 p_r.cat(50, r=.5, tauX=0)
-#>            
-#> 0.03664308 
+#> [1] 6.404808e-10
 ```

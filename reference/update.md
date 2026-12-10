@@ -5,13 +5,16 @@ When a power or compromise analysis was performed in
 this function can be used to update the compromise or power criteria
 without the need for re-simulating the experiment. For compromise
 analyses a `beta_alpha` criteria must be supplied, while for
-prospective/post-hoc power analyses the `sig.level` must be supplied.
+prospective/post-hoc power analyses the `sig.level` must be supplied
+(exactly one of the two). Supplying `sig.level` to an object from a
+compromise analysis converts it into a prospective/post-hoc power result
+at that fixed `sig.level`.
 
 ## Usage
 
 ``` r
 # S3 method for class 'Spower'
-update(object, sig.level = 0.05, beta_alpha = NULL, predCI = 0.95, ...)
+update(object, sig.level, beta_alpha = NULL, predCI, ...)
 ```
 
 ## Arguments
@@ -34,7 +37,7 @@ update(object, sig.level = 0.05, beta_alpha = NULL, predCI = 0.95, ...)
 
   confidence interval precision (see
   [`Spower`](https://philchalmers.github.io/Spower/reference/Spower.md)
-  for similar input)
+  for similar input). Defaults to the value stored in `object`
 
 - ...:
 
@@ -71,9 +74,9 @@ update(out, sig.level=.01)
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    50   0.5      0.01 NA   
 #> 
-#> Estimate of power: 0.453
-#> 95% Confidence Interval: [0.444, 0.463]
-#> Execution time (H:M:S): 00:00:01
+#> Estimate of power: 0.462
+#> 95% Confidence Interval: [0.453, 0.472]
+#> Execution time (H:M:S): 00:00:03
 update(out, sig.level=.20)
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -85,9 +88,9 @@ update(out, sig.level=.20)
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    50   0.5       0.2 NA   
 #> 
-#> Estimate of power: 0.886
-#> 95% Confidence Interval: [0.880, 0.892]
-#> Execution time (H:M:S): 00:00:01
+#> Estimate of power: 0.885
+#> 95% Confidence Interval: [0.879, 0.892]
+#> Execution time (H:M:S): 00:00:03
 
 
 ########
@@ -108,12 +111,12 @@ update(out, beta_alpha=4)
 #>   <dbl> <dbl>     <dbl> <lgl>      <dbl>
 #> 1    50   0.5        NA NA             4
 #> 
-#> Estimate of Type I error rate (alpha/sig.level): 0.066
-#> 95% Confidence Interval: [0.061, 0.071]
+#> Estimate of Type I error rate (alpha/sig.level): 0.065
+#> 95% Confidence Interval: [0.060, 0.070]
 #> 
-#> Estimate of power (1-beta): 0.737
-#> 95% Confidence Interval: [0.728, 0.745]
-#> Execution time (H:M:S): 00:00:01
+#> Estimate of power (1-beta): 0.739
+#> 95% Confidence Interval: [0.730, 0.748]
+#> Execution time (H:M:S): 00:00:03
 
 # also works if compromise not initially run but prospective/post-hoc power was
 out <- p_t.test(n = 50, d = .5) |> Spower()
@@ -128,12 +131,12 @@ update(out, beta_alpha=4)
 #>   <dbl> <dbl>     <dbl> <lgl>      <dbl>
 #> 1    50   0.5        NA NA             4
 #> 
-#> Estimate of Type I error rate (alpha/sig.level): 0.065
-#> 95% Confidence Interval: [0.060, 0.070]
+#> Estimate of Type I error rate (alpha/sig.level): 0.066
+#> 95% Confidence Interval: [0.061, 0.070]
 #> 
-#> Estimate of power (1-beta): 0.739
-#> 95% Confidence Interval: [0.730, 0.748]
-#> Execution time (H:M:S): 00:00:01
+#> Estimate of power (1-beta): 0.738
+#> 95% Confidence Interval: [0.729, 0.746]
+#> Execution time (H:M:S): 00:00:03
 
 # }
 ```
