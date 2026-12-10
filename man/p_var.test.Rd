@@ -11,7 +11,7 @@ p_var.test(
   n.ratios = rep(1, length(vars)),
   sigma2 = 1,
   alternative = "two.sided",
-  test = "Levene",
+  test = NULL,
   correct = TRUE,
   gen_fun = gen_var.test,
   return_analysis = FALSE,
@@ -33,12 +33,14 @@ Default of 1 sets the groups to be the same size (n * n.ratio)}
 \item{sigma2}{population variance to test against in one-sample test}
 
 \item{alternative}{character vector passed to \code{alternative} analysis function
-(most commonly, \code{'two.sided', 'greater', 'less'})}
+(most commonly, \code{'two.sided', 'greater', 'less'}). One-sided
+tests are only available for the two-sample \code{test = 'F'}}
 
 \item{test}{type of test to use in multi-sample applications.
-Can be either \code{'Levene'} (default), \code{'Bartlett'}, or \code{'Fligner'}.
-For two-sample tests \code{\link{var.test}} is used unless
-\code{test = 'Fligner'}}
+Can be \code{'F'} (two-sample only, via \code{\link{var.test}}),
+\code{'Levene'}, \code{'Bartlett'}, or \code{'Fligner'}. Default
+(\code{NULL}) uses \code{'F'} for two-sample tests and \code{'Levene'}
+for three or more groups}
 
 \item{correct}{logical; use correction when \code{test = 'Bartlett'}?}
 
@@ -59,9 +61,10 @@ a single p-value
 }
 \description{
 Generates one or more sets of continuous data group-level data
-to perform a variance test, and return a p-value. When two-samples
-are investigated the \code{\link{var.test}} function will be used,
-otherwise functions from the \code{EnvStats} package will be used.
+to perform a variance test, and return a p-value. One-sample tests use
+\code{\link[EnvStats]{varTest}}. Multi-sample tests use
+\code{\link{var.test}} (F-test), \code{\link[EnvStats]{varGroupTest}}
+(Levene or Bartlett), or \code{\link{fligner.test}}, depending on \code{test}.
 }
 \examples{
 
@@ -70,6 +73,10 @@ p_var.test(100, vars=10, sigma2=9)
 
 # return analysis object
 p_var.test(100, vars=10, sigma2=9, return_analysis = TRUE)
+
+# two sample (F-test by default)
+p_var.test(100, vars=c(10, 12))
+p_var.test(100, vars=c(10, 12), test = 'Levene')
 
 # three sample
 p_var.test(100, vars=c(10, 9, 11))
