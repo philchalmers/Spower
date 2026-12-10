@@ -109,6 +109,11 @@ p_r.cat(100, r=.5, tauX=0, tauY=1)
 # return analysis model
 p_r.cat(100, r=.5, tauX=0, tauY=1, return_analysis=TRUE)
 
+# polyserial estimate (Y continuous)
+p_r.cat(50, r=.5, tauX=0)
+
+\donttest{
+
 # score test (null SE simulated once, then cached)
 p_r.cat(100, r=.5, tauX=0, tauY=1, score=TRUE)
 
@@ -116,8 +121,7 @@ p_r.cat(100, r=.5, tauX=0, tauY=1, score=TRUE)
 SE0 <- SE_r.cat(100, rho=0, tauX=0, tauY=1)
 p_r.cat(100, r=.5, tauX=0, tauY=1, score=TRUE, SE.H0=SE0)
 
-# polyserial estimate (Y continuous)
-p_r.cat(50, r=.5, tauX=0)
+}
 
 }
 \seealso{

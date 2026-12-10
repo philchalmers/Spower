@@ -397,8 +397,10 @@ out <- getLastSpower()
 out   # as though it were stored from Spower()
 
 # Same as above, but executed with multiple cores (not run)
+\dontrun{
 p_t.test(n = 50, d = .5) |>
    Spower(replications=30000, parallel=TRUE, ncores=2)
+}
 
 # Solve N to get .80 power (a priori power analysis)
 p_t.test(n = interval(2,500), d = .5) |> Spower(power=.8) -> out
@@ -425,8 +427,10 @@ ceiling(pwr$n) * 2
 # time they are willing to wait (e.g., 5 minutes) then wait.time can be used.
 # Below estimates root after searching for 1 minute, and run in parallel
 # with 2 cores (not run)
+\dontrun{
 p_t.test(n = interval(2,500), d = .5) |>
   Spower(power=.8, wait.time='1', parallel=TRUE, ncores=2)
+}
 
 # Similar to above for precision improvements, however letting
 #  the root solver continue searching from an early search history.
@@ -699,10 +703,10 @@ library(ggplot2)
 gg + geom_text(aes(label=power), size=5, colour='red', nudge_y=.05) +
   ylab(expression(1-beta)) + theme_grey()
 
-# Increase precision by using 10000 replications. Parallel computations
-#   generally recommended in this case to save time
+# Increase precision by using 5000 replications (default is 2500). Parallel
+#   computations generally recommended in this case to save time
 p_t.test(d=0.2) |> SpowerCurve(n=c(30, 90, 270, 550),
-                               replications=10000, parallel=TRUE)
+                               replications=5000, parallel=TRUE, ncores=2)
 
 # estimate sample sizes given varying power
 p_t.test(n=NA, d=0.2) |>

@@ -269,8 +269,10 @@
 #' out   # as though it were stored from Spower()
 #'
 #' # Same as above, but executed with multiple cores (not run)
+#' \dontrun{
 #' p_t.test(n = 50, d = .5) |>
 #'    Spower(replications=30000, parallel=TRUE, ncores=2)
+#' }
 #'
 #' # Solve N to get .80 power (a priori power analysis)
 #' p_t.test(n = interval(2,500), d = .5) |> Spower(power=.8) -> out
@@ -297,8 +299,10 @@
 #' # time they are willing to wait (e.g., 5 minutes) then wait.time can be used.
 #' # Below estimates root after searching for 1 minute, and run in parallel
 #' # with 2 cores (not run)
+#' \dontrun{
 #' p_t.test(n = interval(2,500), d = .5) |>
 #'   Spower(power=.8, wait.time='1', parallel=TRUE, ncores=2)
+#' }
 #'
 #' # Similar to above for precision improvements, however letting
 #' #  the root solver continue searching from an early search history.

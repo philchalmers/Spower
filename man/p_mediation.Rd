@@ -109,11 +109,11 @@ lm(Y ~ X, data=dat) |> coef()       # c = cprime + a*b
 
   # power to detect mediation
   p_mediation(n=50, a=sqrt(.35), b=sqrt(.35), cprime=.39) |>
-    Spower(parallel=TRUE, replications=1000)
+    Spower(parallel=TRUE, ncores=2, replications=1000)
 
   # sample size estimate for .95 power
   p_mediation(n=interval(50,200), a=sqrt(.35), b=sqrt(.35), cprime=.39) |>
-    Spower(power=.95, parallel=TRUE)
+    Spower(power=.95, parallel=TRUE, ncores=2)
 
 }
 

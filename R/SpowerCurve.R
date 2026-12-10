@@ -43,10 +43,10 @@
 #' gg + geom_text(aes(label=power), size=5, colour='red', nudge_y=.05) +
 #'   ylab(expression(1-beta)) + theme_grey()
 #'
-#' # Increase precision by using 10000 replications. Parallel computations
-#' #   generally recommended in this case to save time
+#' # Increase precision by using 5000 replications (default is 2500). Parallel
+#' #   computations generally recommended in this case to save time
 #' p_t.test(d=0.2) |> SpowerCurve(n=c(30, 90, 270, 550),
-#'                                replications=10000, parallel=TRUE)
+#'                                replications=5000, parallel=TRUE, ncores=2)
 #'
 #' # estimate sample sizes given varying power
 #' p_t.test(n=NA, d=0.2) |>
