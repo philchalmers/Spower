@@ -52,6 +52,7 @@
 p_r.cat <- function(n, r, tauX, rho=0, tauY = NULL,
 					ML=TRUE, alternative = 'two.sided', score=FALSE,
 					gen_fun=gen_r, return_analysis = FALSE, ...){
+	alternative <- match.arg(alternative, c('two.sided', 'less', 'greater'))
 	continuous.Y <- is.null(tauY)
 	dat <- gen_fun(n=n, r=r, ...)
 	datcut <- matrix(0, n, 2)
@@ -75,16 +76,13 @@ p_r.cat <- function(n, r, tauX, rho=0, tauY = NULL,
 	if(score > 1) return(sqrt(vcov[1,1]))
 	SE <- if(score == 1){
 		p_r.cat(n, r=rho, tauX=tauX, rho=rho, tauY=tauY,
-				ML=ML, alternative=alternative, score=2)
+				ML=ML, alternative=alternative, score=2,
+				gen_fun=gen_fun, ...)
 	} else sqrt(vcov[1,1])
 	z <- (est - rho) / SE
-	if(alternative == 'two.sided')
-		p <- pnorm(abs(z), lower.tail=FALSE)*2
-	else {
-		if(alternative == 'greater')
-			p <- pnorm(z, lower.tail=FALSE)
-		else if(alternative == 'less')
-			p <- pnorm(z, lower.tail=TRUE)
-	}
+	p <- switch(alternative,
+		two.sided = pnorm(abs(z), lower.tail=FALSE)*2,
+		greater = pnorm(z, lower.tail=FALSE),
+		less = pnorm(z, lower.tail=TRUE))
 	p
 }
