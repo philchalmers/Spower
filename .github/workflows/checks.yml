@@ -7,6 +7,13 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+
 jobs:
   R-CMD-CHECK:
     runs-on: ubuntu-latest
@@ -18,14 +25,61 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v4
 
-      - name: install ubuntu dependencies
+      - name: Install ubuntu dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y cmake
-          
-      - name: Install missing
-        run: Rscript -e 'install.packages(c("mirai"))'
+
+      - name: Install dependencies (development SimDesign)
+        run: |
+          Rscript -e 'install.packages("remotes"); remotes::install_github("philchalmers/SimDesign", upgrade = "never"); remotes::install_deps(dependencies = TRUE, upgrade = "never"); cat("SimDesign version:", format(packageVersion("SimDesign")), "\n")'
 
       - name: R CMD CHECK
         run: |
-          Rscript -e 'install.packages(c("SimDesign", "Spower", "extraDistr", "copula", "pwr", "rmarkdown", "bookdown")); devtools::check(error_on = "warning", vignettes = FALSE)'
+          Rscript -e 'devtools::check(error_on = "warning", vignettes = FALSE, args = "--no-tests")'
+
+  Discover_Tests:
+    runs-on: ubuntu-latest
+
+    container:
+      image: ghcr.io/philchalmers/container-spower:latest
+
+    outputs:
+      test_files: ${{ steps.discover.outputs.test_files }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Discover test files
+        id: discover
+        run: |
+          Rscript -e 'files <- sort(list.files("tests/testthat", full.names = TRUE)); files <- files[startsWith(basename(files), "test-") & endsWith(basename(files), ".R")]; json <- paste0("[", paste(sprintf("\"%s\"", files), collapse = ","), "]"); cat(sprintf("test_files=%s\n", json), file = Sys.getenv("GITHUB_OUTPUT"), append = TRUE)'
+
+  Tests:
+    needs: Discover_Tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        test_file: ${{ fromJson(needs.Discover_Tests.outputs.test_files) }}
+    env:
+      OMP_NUM_THREADS: "1"
+      TESTTHAT_PARALLEL: "FALSE"
+      TESTTHAT_CPUS: "1"
+      TEST_FILE: ${{ matrix.test_file }}
+
+    container:
+      image: ghcr.io/philchalmers/container-spower:latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install test dependencies (development SimDesign)
+        run: |
+          Rscript -e 'install.packages("remotes"); remotes::install_github("philchalmers/SimDesign", upgrade = "never"); remotes::install_deps(dependencies = TRUE, upgrade = "never"); pkgs <- c("bayestestR", "rstanarm"); pkgs <- setdiff(pkgs, rownames(installed.packages())); if(length(pkgs)) install.packages(pkgs); cat("SimDesign version:", format(packageVersion("SimDesign")), "\n")'
+
+      - name: Run test file
+        run: |
+          Rscript -e 'options(warnPartialMatchDollar = TRUE); Sys.setenv("_R_CHECK_LENGTH_1_CONDITION_" = "TRUE", "_R_CHECK_LENGTH_1_LOGIC2_" = "TRUE"); devtools::load_all(quiet = TRUE); test_file <- Sys.getenv("TEST_FILE"); cat(sprintf("Running %s\n", test_file)); testthat::test_file(test_file, stop_on_failure = TRUE)'
