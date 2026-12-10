@@ -42,6 +42,9 @@ test_that('Spower', {
 	out2 <- update(out, beta_alpha=4)
 	expect_equal(out2$power, 0.720999, tolerance=.01)
 	expect_equal(out2$sig.level, 0.06975025, tolerance=.01)
+	CI <- attr(out2, 'extra_info')$power.CI
+	expect_equal(unname(CI[1, ]), out2$power + qnorm(c(.025, .975)) *
+				 	sqrt(out2$power * (1 - out2$power) / out2$REPLICATIONS))
 
 	set.seed(90210)
 	out <- p_t.test(n = 50, d = .5) |>
@@ -96,6 +99,11 @@ test_that('multi', {
 	expect_equal(sim$power.welch, .31)
 	new_sim <- update(sim, sig.level=.01)
 	expect_equal(new_sim$power.welch, .1)
+	# CI level governed by predCI, not sig.level
+	CI <- attr(new_sim, 'extra_info')$power.CI
+	expect_equal(colnames(CI), c('CI_2.5', 'CI_97.5'))
+	expect_equal(unname(CI['power.welch', ]),
+				 .1 + qnorm(c(.025, .975)) * sqrt(.1 * .9 / 100))
 	new_sim2 <- update(sim, beta_alpha=4)
 	expect_equal(new_sim2$power, .494, tolerance=1e-2)
 

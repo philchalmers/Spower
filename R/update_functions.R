@@ -75,6 +75,15 @@ updateCompromise <- function(x,  beta_alpha = NULL){
 	conditions$beta_alpha <- beta_alpha
 	attr(ret, 'Spower_extra')$conditions <- conditions
 	attr(ret, 'Spower_extra')$beta_alpha <- beta_alpha
+	# update stored power CI to reflect the compromise solution
+	predCI <- attr(x, 'Spower_extra')$predCI
+	if(is.null(predCI)) predCI <- .95
+	alpha <- 1 - predCI
+	CI <- ret$power + qnorm(c(alpha/2, predCI+alpha/2)) *
+		sqrt((ret$power * (1-ret$power))/ret$REPLICATIONS)
+	CI <- matrix(clip_CI(CI), nrow=1L,
+				 dimnames=list('power', paste0('CI_', c(alpha/2, predCI+alpha/2)*100)))
+	attr(ret, 'extra_info')$power.CI <- CI
 	ret
 }
 
@@ -84,16 +93,11 @@ update_sig.level <- function(x, sig.level, predCI=.95){
 	stopifnot(sig.level > 0 && sig.level < 1)
 	x$sig.level <- attr(x, "Spower_extra")$conditions$sig.level <- sig.level
 	tmp <- SimDesign::reSummarise(Internal_Summarise.Full, results=x)
-	design_names <- attr(x, 'design_names')$design
-	alpha <- sig.level
-	pick <- grepl('^power', colnames(tmp))
+	alpha <- 1 - predCI
 	replications <- x$REPLICATIONS
 	pwrnms <- colnames(tmp)[grepl('^power', colnames(tmp))]
 	CI.lst <- lapply(pwrnms, \(pwrnm){
-		probLU <- c(alpha/2, predCI+alpha/2)
-		probLU[probLU < 0] <- 0
-		probLU[probLU > 1] <- 1
-		CI <- tmp[[pwrnm]] + qnorm(probLU) *
+		CI <- tmp[[pwrnm]] + qnorm(c(alpha/2, predCI+alpha/2)) *
 			sqrt((tmp[[pwrnm]] * (1-tmp[[pwrnm]]))/replications)
 		CI <- clip_CI(CI)
 		CI
@@ -101,7 +105,8 @@ update_sig.level <- function(x, sig.level, predCI=.95){
 	CI <- do.call(rbind, CI.lst)
 	rownames(CI) <- pwrnms
 	x[pwrnms] <- tmp[pwrnms]
-	names(CI) <- paste0('CI_', c(alpha/2, predCI+alpha/2)*100)
+	colnames(CI) <- paste0('CI_', c(alpha/2, predCI+alpha/2)*100)
 	attr(x, 'extra_info')$power.CI <- CI
+	attr(x, 'Spower_extra')$predCI <- predCI
 	x
 }
