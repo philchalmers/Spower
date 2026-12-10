@@ -85,6 +85,11 @@ jobs:
         run: |
           Rscript -e 'install.packages("remotes"); remotes::install_github("philchalmers/SimDesign", upgrade = "never"); remotes::install_deps(dependencies = TRUE, upgrade = "never"); pkgs <- c("bayestestR", "rstanarm"); pkgs <- setdiff(pkgs, rownames(installed.packages())); if(length(pkgs)) install.packages(pkgs); missing <- setdiff(c("SimDesign", "bayestestR", "rstanarm", "testthat"), rownames(installed.packages())); if(length(missing)) stop("Missing packages: ", paste(missing, collapse = ", ")); cat("SimDesign version:", format(packageVersion("SimDesign")), "\n")'
 
+      - name: Install Spower from checkout
+        run: |
+          R CMD INSTALL --no-docs --no-multiarch .
+          Rscript -e 'if(!requireNamespace("Spower", quietly = TRUE)) stop("Spower failed to install"); cat("Installed Spower", format(packageVersion("Spower")), "to", dirname(find.package("Spower")), "\n")'
+
       - name: Run test file
         run: |
           Rscript -e 'options(warnPartialMatchDollar = TRUE); Sys.setenv("_R_CHECK_LENGTH_1_CONDITION_" = "TRUE", "_R_CHECK_LENGTH_1_LOGIC2_" = "TRUE"); devtools::load_all(quiet = TRUE); test_file <- Sys.getenv("TEST_FILE"); cat(sprintf("Running %s\n", test_file)); testthat::test_file(test_file, stop_on_failure = TRUE)'
