@@ -2,7 +2,7 @@
 #'
 #' Function utilizes \code{\link[cocor]{cocor}} to perform correlation
 #' comparison for independent, overlapping, and non-overlapping correlation designs.
-#' Type type of correlation design is inferred based on which correlations are
+#' The type of correlation design is inferred based on which correlations are
 #' specified.
 #'
 #' For independent group tests, only \code{r.ab} and \code{r.ab2} need to be specified,
@@ -11,7 +11,7 @@
 #' For overlapping correlation tests, \code{r.ab}, \code{r.ac}, and \code{r.bc}
 #' need to be specified, where the null hypothesis pertains to \eqn{H_0: r_{ab}=r_{ac}}.
 #'
-#' For non-overlapping correlation tests, all correlations expect for \code{r.ab2} must be
+#' For non-overlapping correlation tests, all correlations except for \code{r.ab2} must be
 #' specified, where the null hypothesis pertains to \eqn{H_0: r_{ab}=r_{cd}}.
 #'
 #' @param n sample size
@@ -31,7 +31,7 @@
 #'   (most commonly, \code{'two.sided', 'greater', 'less'})
 #' @param test hypothesis testing method to use. Defaults to \code{'fisher1925'}
 #'   for the independent groups test and \code{'steiger1980'} for overlap/non-overlap tests
-#' @param gen_fun function used to generate the required discrete data.
+#' @param gen_fun function used to generate the required data.
 #'   Object returned must be a \code{matrix} with \code{n} rows.
 #'   Default uses \code{\link{gen_2r}}.
 #'   User defined version of this function must include the argument \code{...}
@@ -63,7 +63,7 @@
 #' }
 #'
 #' # overlap (same y, different xs)
-#' # H0: r.ab = r.bc
+#' # H0: r.ab = r.ac
 #' p_2r(100, r.ab=.5, r.ac=.3, r.bc=.2)
 #'
 #' # nonoverlap (different ys, different xs)

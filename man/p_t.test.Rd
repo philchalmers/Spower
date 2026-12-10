@@ -55,7 +55,7 @@ into a suitable \code{d} value for the power computations}
 \item{type}{type of t-test to use; can be \code{'two.sample'},
 \code{'one.sample'}, or \code{'paired'}}
 
-\item{n2_n1}{allocation ratio reflecting the same size ratio.
+\item{n2_n1}{allocation ratio reflecting the sample size ratio.
 Default of 1 sets the groups to be the same size. Only applicable
 when \code{type = 'two.sample'}}
 
@@ -94,7 +94,7 @@ Generates one or two sets of continuous data group-level data
 according to Cohen's effect size 'd', and returns a p-value.
 The data and associated t-test
 assume that the conditional observations are normally distributed and have
-have equal variance by default, however these may be modified.
+equal variance by default, however these may be modified.
 }
 \examples{
 

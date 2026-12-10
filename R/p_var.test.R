@@ -1,12 +1,13 @@
 #' p-value from variance test simulation
 #'
-#' Generates one or or more sets of continuous data group-level data
+#' Generates one or more sets of continuous data group-level data
 #' to perform a variance test, and return a p-value. When two-samples
 #' are investigated the \code{\link{var.test}} function will be used,
 #' otherwise functions from the \code{EnvStats} package will be used.
 #'
 #'
-#' @param n sample size per group, assumed equal across groups
+#' @param n sample size per group. Unequal group sizes may be specified
+#'   via \code{n.ratios}
 #' @param vars a vector of variances to use for each group; length of 1 for
 #'   one-sample tests
 #' @param n.ratios allocation ratios reflecting the sample size ratios.
@@ -17,9 +18,10 @@
 #'   Can be either \code{'Levene'} (default), \code{'Bartlett'}, or \code{'Fligner'}
 #' @param sigma2 population variance to test against in one-sample test
 #' @param correct logical; use correction when \code{test = 'Bartlett'}?
-#' @param gen_fun function used to generate the required discrete data.
-#'   Object returned must be a \code{matrix} with k rows and k columns
-#'   of counts. Default uses \code{\link{gen_var.test}}.
+#' @param gen_fun function used to generate the required data.
+#'   Object returned must be a \code{data.frame} with the column \code{"DV"}
+#'   and, for multi-sample tests, the column \code{"group"}.
+#'   Default uses \code{\link{gen_var.test}}.
 #'   User defined version of this function must include the argument \code{...}
 #' @param return_analysis logical; return the analysis object for further
 #'   extraction and customization?

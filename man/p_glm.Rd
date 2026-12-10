@@ -37,7 +37,7 @@ used when \code{family = 'gaussian'}}
 
 \item{family}{family of distributions to use (see \code{\link{family}})}
 
-\item{gen_fun}{function used to generate the required discrete data.
+\item{gen_fun}{function used to generate the required data.
 Object returned must be a \code{data.frame}. Default uses \code{\link{gen_glm}}.
 User defined version of this function must include the argument \code{...}}
 

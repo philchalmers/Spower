@@ -21,7 +21,8 @@ p_var.test(
 gen_var.test(n, vars, n.ratios = rep(1, length(vars)), ...)
 }
 \arguments{
-\item{n}{sample size per group, assumed equal across groups}
+\item{n}{sample size per group. Unequal group sizes may be specified
+via \code{n.ratios}}
 
 \item{vars}{a vector of variances to use for each group; length of 1 for
 one-sample tests}
@@ -39,9 +40,10 @@ Can be either \code{'Levene'} (default), \code{'Bartlett'}, or \code{'Fligner'}}
 
 \item{correct}{logical; use correction when \code{test = 'Bartlett'}?}
 
-\item{gen_fun}{function used to generate the required discrete data.
-Object returned must be a \code{matrix} with k rows and k columns
-of counts. Default uses \code{\link{gen_var.test}}.
+\item{gen_fun}{function used to generate the required data.
+Object returned must be a \code{data.frame} with the column \code{"DV"}
+and, for multi-sample tests, the column \code{"group"}.
+Default uses \code{\link{gen_var.test}}.
 User defined version of this function must include the argument \code{...}}
 
 \item{return_analysis}{logical; return the analysis object for further
@@ -54,7 +56,7 @@ unless a customized \code{gen_fun} is defined}
 a single p-value
 }
 \description{
-Generates one or or more sets of continuous data group-level data
+Generates one or more sets of continuous data group-level data
 to perform a variance test, and return a p-value. When two-samples
 are investigated the \code{\link{var.test}} function will be used,
 otherwise functions from the \code{EnvStats} package will be used.

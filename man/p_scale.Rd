@@ -43,7 +43,7 @@ a single p-value
 }
 \description{
 Simulates data given one or two parent distributions and
-returns a p-value testing that the scale of the type distributions are the same.
+returns a p-value testing that the scale of the two distributions are the same.
 Default implementation uses Gaussian distributions, however the
 distribution function may be modified to
 reflect other populations of interest.

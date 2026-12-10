@@ -4,7 +4,7 @@
 #' according to Cohen's effect size 'd', and returns a p-value.
 #' The data and associated t-test
 #' assume that the conditional observations are normally distributed and have
-#' have equal variance by default, however these may be modified.
+#' equal variance by default, however these may be modified.
 #'
 #' @param n sample size per group, assumed equal across groups. For paired samples
 #'   this corresponds to the number of pairs (hence, half the number of data points
@@ -25,7 +25,7 @@
 #' @param alternative character vector passed to \code{alternative} analysis function
 #'   (most commonly, \code{'two.sided', 'greater', 'less'})
 #' @param var.equal logical; use the classical or Welch corrected t-test?
-#' @param n2_n1 allocation ratio reflecting the same size ratio.
+#' @param n2_n1 allocation ratio reflecting the sample size ratio.
 #'   Default of 1 sets the groups to be the same size. Only applicable
 #'   when \code{type = 'two.sample'}
 #' @param means (optional) vector of means for each group.
@@ -179,7 +179,7 @@ gen_t.test <- function(n, d, n2_n1 = 1, r = NULL, type = 'two.sample',
 		dat <- list(DV)
 	} else {
 		if(!is.null(means)){
-			if(!missing(d)) stop('d argument cannot be used with raw_info')
+			if(!missing(d)) stop('d argument cannot be used with means')
 			group1 <- rnorm(n, mean=means[1], sd=sds[1])
 			group2 <- rnorm(n * n2_n1, mean=means[2], sd=sds[2])
 		} else {

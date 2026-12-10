@@ -8,7 +8,7 @@
 #' must be supplied.
 #'
 #' @param object object returned from \code{\link{Spower}} where \code{power}
-#'   was estimated or the \code{bete_alpha} criteria were supplied
+#'   was estimated or the \code{beta_alpha} criteria were supplied
 #' @param beta_alpha Type II/Type I error ratio
 #' @param sig.level Type I error rate (alpha)
 #' @param predCI confidence interval precision (see \code{\link{Spower}} for

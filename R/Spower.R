@@ -61,7 +61,7 @@
 #'   This corresponds to the \code{alpha} value used to flag samples
 #'   as 'significant' when evaluating the null hypothesis
 #'   (via p-values; \eqn{P(D|H_0)}),
-#'   where any returned p-value less that \code{sig.level} indicates
+#'   where any returned p-value less than \code{sig.level} indicates
 #'   significance. However, if \code{sig.direction = 'above'} then only values
 #'   above \code{sig.level} are flagged as significant, which is useful
 #'   in Bayesian posterior probability contexts that focus on the alternative
@@ -101,7 +101,7 @@
 #'   Default is 150, though set to 50 for \code{\link{SpowerCurve}}
 #'
 #' @param select a character vector indicating which elements to
-#'   extract from the provided stimulation experiment function. By default,
+#'   extract from the provided simulation experiment function. By default,
 #'   all elements from the provided function will be used, however if the
 #'   provided function contains information not relevant to the power
 #'   computations (e.g., parameter estimates, standard errors, etc) then these
@@ -658,7 +658,7 @@ sim_function_aug <- function(condition, dat, fixed_objects){
 
 #' @rdname Spower
 #' @param x object of class \code{'Spower'}. If \code{\link{SpowerBatch}} were used
-#'   the this will be a \code{list}
+#'   then this will be a \code{list}
 #' @export
 print.Spower <- function(x, ...){
 	cli::cli_h1("Spower Results")

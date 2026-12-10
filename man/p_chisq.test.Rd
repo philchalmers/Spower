@@ -20,7 +20,7 @@ p_chisq.test(
 gen_chisq.test(n, P, ...)
 }
 \arguments{
-\item{n}{sample size per group}
+\item{n}{total sample size}
 
 \item{w}{Cohen's w effect size}
 
