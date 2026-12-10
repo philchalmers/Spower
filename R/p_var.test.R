@@ -93,11 +93,11 @@ gen_var.test <- function(n, vars, n.ratios = rep(1, length(vars)), ...){
 	dat <- if(length(sds) == 1){
 		data.frame(DV=rnorm(n, sd=sds))
 	} else {
-		dv <- sapply(1:length(sds), \(i){
+		dv <- lapply(1:length(sds), \(i){
 			rnorm(n * n.ratios[i], sd=sds[i])
 		})
 		group <- rep(paste0('G', 1:length(sds)), times=n*n.ratios)
-		data.frame(DV=as.vector(dv), group=group)
+		data.frame(DV=unlist(dv), group=group)
 	}
 	dat
 }

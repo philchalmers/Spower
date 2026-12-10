@@ -66,9 +66,9 @@ gen_anova.test <- function(n, k, f, n.ratios = rep(1, k),
 	n.each <- n*n.ratios
 	stopifnot(all.equal(n.each, as.integer(n.each)))
 	if(!is.null(means)){
-		dv <- sapply(1:k, \(i)
+		dv <- lapply(1:k, \(i)
 					 rnorm(n*n.ratios[i], mean=means[i], sd=sds[i]))
-		df <- data.frame(group=group, DV = as.numeric(dv))
+		df <- data.frame(group=group, DV = unlist(dv))
 	} else {
 		# use f
 		f2 <- f^2
