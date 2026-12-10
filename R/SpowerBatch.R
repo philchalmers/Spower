@@ -132,7 +132,7 @@ SpowerBatch <- function(..., interval = NULL, power = NA,
 	expr <- match.call(eval(expr[[1]], envir = parent.frame(1)), expr)
 	pick <- if(length(dots) > 1) names(dots[-1]) else NULL
 	if(all(is.na(power))){
-		conditions <- do.call(SimDesign::createDesign, c(dots[-1], sig.level=sig.level, power=power,
+		conditions <- do.call(SimDesign::createDesign, c(dots[-1], sig.level=list(sig.level), power=list(power),
 														 fully.crossed=fully.crossed))
 	} else {
 		if(is.null(interval))
