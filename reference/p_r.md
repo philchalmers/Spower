@@ -89,14 +89,14 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # 50 observations, .5 correlation
 p_r(50, r=.5)
-#> [1] 4.27663e-06
+#> [1] 6.934215e-05
 p_r(50, r=.5, method = 'spearman')
-#> [1] 0.0003955734
+#> [1] 3.08572e-05
 
 # test against constant other than rho = .6
 p_r(50, .5, rho=.60)
-#>       cor 
-#> 0.1635146 
+#>          cor 
+#> 0.0006483459 
 
 # return analysis model
 p_r(50, .5, return_analysis=TRUE)
@@ -104,26 +104,26 @@ p_r(50, .5, return_analysis=TRUE)
 #>  Pearson's product-moment correlation
 #> 
 #> data:  x and y
-#> t = 2.7922, df = 48, p-value = 0.007494
+#> t = 3.3509, df = 48, p-value = 0.001576
 #> alternative hypothesis: true correlation is not equal to 0
 #> 95 percent confidence interval:
-#>  0.1065421 0.5906920
+#>  0.1787245 0.6366053
 #> sample estimates:
 #>       cor 
-#> 0.3738044 
+#> 0.4354115 
 #> 
 p_r(50, .5, rho=.60, return_analysis=TRUE)
 #> 
 #>  Pearson's product-moment correlation
 #> 
 #> data:  x and y
-#> t = -2.3177, df = Inf, p-value = 0.02046
+#> t = 0.83644, df = Inf, p-value = 0.4029
 #> alternative hypothesis: true correlation is not equal to 0.6
 #> 95 percent confidence interval:
-#>  0.06907238 0.56555476
+#>  0.4848187 0.8008740
 #> sample estimates:
-#>       cor 
-#> 0.3408666 
+#>      cor 
+#> 0.672424 
 #> 
 
 # \donttest{
@@ -150,8 +150,8 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    50   0.3      0.05 NA   
 #> 
-#> Estimate of power: 0.567
-#> 95% Confidence Interval: [0.557, 0.576]
+#> Estimate of power: 0.580
+#> 95% Confidence Interval: [0.570, 0.590]
 #> Execution time (H:M:S): 00:00:07
 
     pwr::pwr.r.test(r=0.3, power=0.80)
@@ -175,9 +175,9 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA   0.3      0.05   0.8
 #> 
-#> Estimate of n: 84.0
-#> 95% Confidence Interval: [83.0, 85.0]
-#> Execution time (H:M:S): 00:00:30
+#> Estimate of n: 83.7
+#> 95% Confidence Interval: [83.1, 84.4]
+#> Execution time (H:M:S): 00:00:31
 
     pwr::pwr.r.test(r=0.1, power=0.80)
 #> 
@@ -200,9 +200,9 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA   0.1      0.05   0.8
 #> 
-#> Estimate of n: 771.5
-#> 95% Confidence Interval: [765.8, 778.4]
-#> Execution time (H:M:S): 00:00:35
+#> Estimate of n: 774.7
+#> 95% Confidence Interval: [768.1, 782.0]
+#> Execution time (H:M:S): 00:00:34
 
 # }
 ```
