@@ -1,6 +1,6 @@
 # p-value from variance test simulation
 
-Generates one or or more sets of continuous data group-level data to
+Generates one or more sets of continuous data group-level data to
 perform a variance test, and return a p-value. When two-samples are
 investigated the [`var.test`](https://rdrr.io/r/stats/var.test.html)
 function will be used, otherwise functions from the `EnvStats` package
@@ -29,7 +29,8 @@ gen_var.test(n, vars, n.ratios = rep(1, length(vars)), ...)
 
 - n:
 
-  sample size per group, assumed equal across groups
+  sample size per group. Unequal group sizes may be specified via
+  `n.ratios`
 
 - vars:
 
@@ -61,10 +62,10 @@ gen_var.test(n, vars, n.ratios = rep(1, length(vars)), ...)
 
 - gen_fun:
 
-  function used to generate the required discrete data. Object returned
-  must be a `matrix` with k rows and k columns of counts. Default uses
-  `gen_var.test`. User defined version of this function must include the
-  argument `...`
+  function used to generate the required data. Object returned must be a
+  `data.frame` with the column `"DV"` and, for multi-sample tests, the
+  column `"group"`. Default uses `gen_var.test`. User defined version of
+  this function must include the argument `...`
 
 - return_analysis:
 
@@ -94,7 +95,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # one sample
 p_var.test(100, vars=10, sigma2=9)
-#> [1] 0.7549221
+#> [1] 0.004589991
 
 # return analysis object
 p_var.test(100, vars=10, sigma2=9, return_analysis = TRUE)
@@ -108,28 +109,28 @@ p_var.test(100, vars=10, sigma2=9, return_analysis = TRUE)
 #> 
 #> Test Name:                       Chi-Squared Test on Variance
 #> 
-#> Estimated Parameter(s):          variance = 9.055554
+#> Estimated Parameter(s):          variance = 10.43463
 #> 
 #> Data:                            dat$DV
 #> 
-#> Test Statistic:                  Chi-Squared = 99.6111
+#> Test Statistic:                  Chi-Squared = 114.7809
 #> 
 #> Test Statistic Parameter:        df = 99
 #> 
-#> P-value:                         0.9277182
+#> P-value:                         0.2654068
 #> 
-#> 95% Confidence Interval:         LCL =  6.980891
-#>                                  UCL = 12.220374
+#> 95% Confidence Interval:         LCL =  8.044011
+#>                                  UCL = 14.081416
 #> 
 
 # three sample
 p_var.test(100, vars=c(10, 9, 11))
-#> [1] 0.2982827
+#> [1] 0.2064448
 p_var.test(100, vars=c(10, 9, 11), test = 'Fligner')
-#> [1] 0.8974751
+#> [1] 0.02999632
 p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
-#>      Chisq 
-#> 0.06820351 
+#>    Chisq 
+#> 0.773416 
 
 # \donttest{
   # power to detect three-group variance differences
@@ -145,9 +146,9 @@ p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1   100    10      0.05 NA   
 #> 
-#> Estimate of power: 0.120
-#> 95% Confidence Interval: [0.114, 0.127]
-#> Execution time (H:M:S): 00:00:34
+#> Estimate of power: 0.124
+#> 95% Confidence Interval: [0.118, 0.131]
+#> Execution time (H:M:S): 00:00:25
 
   # sample size per group to achieve 80% power
   p_var.test(n=interval(100, 2000), vars=c(10,9,11)) |> Spower(power=.80)
@@ -162,8 +163,8 @@ p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA    10      0.05   0.8
 #> 
-#> Estimate of n: 1094.8
-#> 95% Confidence Interval: [1083.6, 1105.6]
-#> Execution time (H:M:S): 00:02:33
+#> Estimate of n: 1101.6
+#> 95% Confidence Interval: [1079.5, 1127.6]
+#> Execution time (H:M:S): 00:02:10
 # }
 ```

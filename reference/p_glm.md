@@ -55,9 +55,9 @@ gen_glm(formula, X, betas, sigma = NULL, family = gaussian(), ...)
 
 - gen_fun:
 
-  function used to generate the required discrete data. Object returned
-  must be a `data.frame`. Default uses `gen_glm`. User defined version
-  of this function must include the argument `...`
+  function used to generate the required data. Object returned must be a
+  `data.frame`. Default uses `gen_glm`. User defined version of this
+  function must include the argument `...`
 
 - return_analysis:
 
@@ -89,17 +89,17 @@ X <- data.frame(G = factor(rep(c('control', 'treatment'), each=50)),
                 C = sample(50:100, 100, replace=TRUE))
 head(X)
 #>         G  C
-#> 1 control 58
-#> 2 control 53
-#> 3 control 81
-#> 4 control 77
-#> 5 control 74
-#> 6 control 55
+#> 1 control 96
+#> 2 control 60
+#> 3 control 70
+#> 4 control 55
+#> 5 control 97
+#> 6 control 83
 
 # ANCOVA setup
 p_glm(y ~ G + C, test="Gtreatment = 0",
   X=X, betas=c(10, .3, 1), sigma=1)
-#> [1] 0.1398996
+#> [1] 0.9498065
 
 # return analysis model
 p_glm(y ~ G + C, test="Gtreatment = 0",
@@ -110,19 +110,19 @@ p_glm(y ~ G + C, test="Gtreatment = 0",
 #> 
 #> Coefficients:
 #> (Intercept)   Gtreatment            C  
-#>      9.7355       0.3678       1.0036  
+#>   9.7788649   -0.0009015    1.0055269  
 #> 
 
 
 # ANCOVA setup with logistic regression
 p_glm(y ~ G + C, test="Gtreatment = 0",
   X=X, betas=c(-2, .5, .01), family=binomial())
-#> [1] 0.853746
+#> [1] 0.03874396
 
 # ANCOVA setup with poisson regression
 p_glm(y ~ G + C, test="Gtreatment = 0",
   X=X, betas=c(-2, .5, .01), family=poisson())
-#> [1] 0.926364
+#> [1] 0.0732307
 
 # \donttest{
 
@@ -155,8 +155,8 @@ p_glm(formula=y~X*S, test="X:S = 0",
 #>   <chr>     <chr>   <dbl> <dbl> <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1 y ~ X * S X:S = 0   0.5   100     1     2   0.2      0.05 NA   
 #> 
-#> Estimate of power: 0.953
-#> 95% Confidence Interval: [0.940, 0.966]
+#> Estimate of power: 0.933
+#> 95% Confidence Interval: [0.918, 0.948]
 #> Execution time (H:M:S): 00:00:02
 
 # }

@@ -24,7 +24,8 @@ p_ks.test(
 
 - n:
 
-  sample size per group, assumed equal across groups
+  sample size for the first group (the second group has size
+  `n * n2_n1`)
 
 - p1:
 
@@ -83,7 +84,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 p1 <- function(n) rnorm(n)
 p2 <- function(n) rnorm(n, mean=-.5)
 p_ks.test(n=100, p2, p1)
-#> [1] 0.006302223
+#> [1] 0.07832309
 
 # return analysis model
 p_ks.test(n=100, p2, p1, return_analysis=TRUE)
@@ -91,7 +92,7 @@ p_ks.test(n=100, p2, p1, return_analysis=TRUE)
 #>  Asymptotic two-sample Kolmogorov-Smirnov test
 #> 
 #> data:  dat1 and dat2
-#> D = 0.31, p-value = 0.0001341
+#> D = 0.18, p-value = 0.07832
 #> alternative hypothesis: two-sided
 #> 
 
@@ -99,7 +100,7 @@ p_ks.test(n=100, p2, p1, return_analysis=TRUE)
 #   against a standard normal distribution
 pc <- function(n, df=15) (rchisq(n, df=df) - df) / sqrt(2*df)
 p_ks.test(n=100, p1=pc, parent=pnorm, mean=0, sd=1)
-#> [1] 0.2839071
+#> [1] 0.1391619
 
 # \donttest{
   # empirical power estimates
@@ -114,9 +115,9 @@ p_ks.test(n=100, p1=pc, parent=pnorm, mean=0, sd=1)
 #>   <dbl>     <dbl> <lgl>
 #> 1   100      0.05 NA   
 #> 
-#> Estimate of power: 0.825
-#> 95% Confidence Interval: [0.817, 0.832]
-#> Execution time (H:M:S): 00:00:03
+#> Estimate of power: 0.838
+#> 95% Confidence Interval: [0.831, 0.846]
+#> Execution time (H:M:S): 00:00:02
   p_ks.test(n=100, p1=pc, parent=pnorm, mean=0, sd=1) |> Spower()
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -128,9 +129,9 @@ p_ks.test(n=100, p1=pc, parent=pnorm, mean=0, sd=1)
 #>   <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1   100     0     1      0.05 NA   
 #> 
-#> Estimate of power: 0.142
-#> 95% Confidence Interval: [0.135, 0.148]
-#> Execution time (H:M:S): 00:00:03
+#> Estimate of power: 0.141
+#> 95% Confidence Interval: [0.134, 0.147]
+#> Execution time (H:M:S): 00:00:02
 
 # }
 ```

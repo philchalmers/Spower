@@ -13,7 +13,7 @@ p_slr(
   sd_x,
   sd_y,
   beta0 = 0,
-  test = "x = 0",
+  test = paste0("x = ", beta0),
   gen_fun = gen_slr,
   return_analysis = FALSE,
   ...
@@ -42,13 +42,14 @@ gen_slr(n, beta, sd_x, sd_y, ...)
 
 - beta0:
 
-  null value to test against
+  null value of the slope to test against. Only used to construct the
+  default `test`
 
 - test:
 
   test to evaluate using
   [`lht`](https://rdrr.io/pkg/car/man/linearHypothesis.html). Default
-  evaluates the null hypothesis that the slope is equal to 0
+  evaluates the null hypothesis that the slope is equal to `beta0`
 
 - gen_fun:
 
@@ -85,7 +86,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 ``` r
 
 p_slr(n=100, beta = -0.0667, sd_x = 7.5, sd_y = 4)
-#> [1] 0.4374203
+#> [1] 0.53822
 
 if (FALSE) { # \dontrun{
 p_slr(n=100, beta = -0.0667, sd_x = 7.5, sd_y = 4) |> Spower()

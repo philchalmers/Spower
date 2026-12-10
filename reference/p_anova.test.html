@@ -4,12 +4,12 @@ a one-way ANOVA, and return a p-value.
 Uses the function oneway.test to perform the analyses.
 The data and associated
 test assume that the conditional observations are normally distributed and have
-have equal variance by default, however these may be modified."><meta property="og:description" content="Generates continuous multi-sample data to be analyzed by
+equal variance by default, however these may be modified."><meta property="og:description" content="Generates continuous multi-sample data to be analyzed by
 a one-way ANOVA, and return a p-value.
 Uses the function oneway.test to perform the analyses.
 The data and associated
 test assume that the conditional observations are normally distributed and have
-have equal variance by default, however these may be modified."></head><body>
+equal variance by default, however these may be modified."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -55,7 +55,7 @@ a one-way ANOVA, and return a p-value.
 Uses the function <code><a href="https://rdrr.io/r/stats/oneway.test.html" class="external-link">oneway.test</a></code> to perform the analyses.
 The data and associated
 test assume that the conditional observations are normally distributed and have
-have equal variance by default, however these may be modified.</p>
+equal variance by default, however these may be modified.</p>
     </div>
 
     <div class="section level2">
@@ -107,12 +107,13 @@ correction for unequal variances?</p></dd>
 
 
 <dt id="arg-sds">sds<a class="anchor" aria-label="anchor" href="#arg-sds"></a></dt>
-<dd><p>(optional) vector of SDs. When specified the input <code>f</code> is ignored</p></dd>
+<dd><p>(optional) vector of SDs used when <code>means</code> is specified.
+Defaults to a vector of 1's</p></dd>
 
 
 <dt id="arg-gen-fun">gen_fun<a class="anchor" aria-label="anchor" href="#arg-gen-fun"></a></dt>
 <dd><p>function used to generate the required data.
-Object returned must be a <code>matrix</code> with k rows and k columns of numeric data.
+Object returned must be a <code>data.frame</code> with the columns <code>"DV"</code> and <code>"group"</code>.
 Default uses <code>gen_anova.test</code>.
 User defined version of this function must include the argument <code>...</code></p></dd>
 
@@ -145,7 +146,7 @@ unless a customized <code>gen_fun</code> is defined</p></dd>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># n=50 in 3 groups, "medium" effect size</span></span></span>
 <span class="r-in"><span><span class="fu">p_anova.test</span><span class="op">(</span><span class="fl">50</span>, k<span class="op">=</span><span class="fl">3</span>, f<span class="op">=</span><span class="fl">.25</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.2169184</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.06248406</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># return analysis model</span></span></span>
 <span class="r-in"><span><span class="fu">p_anova.test</span><span class="op">(</span><span class="fl">50</span>, k<span class="op">=</span><span class="fl">3</span>, f<span class="op">=</span><span class="fl">.25</span>, return_analysis<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></span>
@@ -153,12 +154,12 @@ unless a customized <code>gen_fun</code> is defined</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	One-way analysis of means</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> data:  DV and group</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> F = 3.7992, num df = 2, denom df = 147, p-value = 0.02462</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> F = 9.8957, num df = 2, denom df = 147, p-value = 9.291e-05</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># explicit means/sds</span></span></span>
 <span class="r-in"><span><span class="fu">p_anova.test</span><span class="op">(</span><span class="fl">50</span>, <span class="fl">3</span>, means<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">1</span><span class="op">)</span>, sds<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span>,<span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.0003254892</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.04491777</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="co"># compare simulated results to pwr package</span></span></span>
@@ -185,9 +186,9 @@ unless a customized <code>gen_fun</code> is defined</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>    20     4  0.28      0.05 <span style="color: #BB0000;">NA</span>   </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Estimate of power: <span style="color: #0000BB;">0.514</span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 95% Confidence Interval: [<span style="color: #0000BB;">0.504</span>, <span style="color: #0000BB;">0.524</span>]</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:09</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Estimate of power: <span style="color: #0000BB;">0.519</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 95% Confidence Interval: [<span style="color: #0000BB;">0.510</span>, <span style="color: #0000BB;">0.529</span>]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:07</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

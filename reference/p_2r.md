@@ -2,7 +2,7 @@
 
 Function utilizes [`cocor`](https://rdrr.io/pkg/cocor/man/cocor.html) to
 perform correlation comparison for independent, overlapping, and
-non-overlapping correlation designs. Type type of correlation design is
+non-overlapping correlation designs. The type of correlation design is
 inferred based on which correlations are specified.
 
 ## Usage
@@ -85,9 +85,9 @@ gen_2r(n, R, ...)
 
 - gen_fun:
 
-  function used to generate the required discrete data. Object returned
-  must be a `matrix` with `n` rows. Default uses `gen_2r`. User defined
-  version of this function must include the argument `...`
+  function used to generate the required data. Object returned must be a
+  `matrix` with `n` rows. Default uses `gen_2r`. User defined version of
+  this function must include the argument `...`
 
 - return_analysis:
 
@@ -117,7 +117,7 @@ For overlapping correlation tests, `r.ab`, `r.ac`, and `r.bc` need to be
 specified, where the null hypothesis pertains to \\H_0:
 r\_{ab}=r\_{ac}\\.
 
-For non-overlapping correlation tests, all correlations expect for
+For non-overlapping correlation tests, all correlations except for
 `r.ab2` must be specified, where the null hypothesis pertains to \\H_0:
 r\_{ab}=r\_{cd}\\.
 
@@ -131,15 +131,15 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # independent (same x-y pairing across groups)
 p_2r(100, r.ab=.5, r.ab2=.6)
-#> [1] 0.6922011
+#> [1] 0.07976861
 
 # return cocor object for further analysis
 p_2r(100, r.ab=.5, r.ab2=.6, return_analysis = TRUE)
 #> 
 #>   Results of a comparison of two correlations based on independent groups
 #> 
-#> Comparison between r1.jk (y, x) = 0.2992 and r2.hm (y, x) = 0.5437
-#> Difference: r1.jk - r2.hm = -0.2445
+#> Comparison between r1.jk (y, x) = 0.4984 and r2.hm (y, x) = 0.5228
+#> Difference: r1.jk - r2.hm = -0.0244
 #> Data: sample1: j = y, k = x; sample2: h = y, m = x
 #> Group sizes: n1 = 100, n2 = 100
 #> Null hypothesis: r1.jk is equal to r2.hm
@@ -147,8 +147,8 @@ p_2r(100, r.ab=.5, r.ab2=.6, return_analysis = TRUE)
 #> Alpha: 0.05
 #> 
 #> fisher1925: Fisher's z (1925)
-#>   z = -2.0942, p-value = 0.0362
-#>   Null hypothesis rejected
+#>   z = -0.2302, p-value = 0.8179
+#>   Null hypothesis retained
 #> 
 
 # \donttest{
@@ -165,9 +165,9 @@ p_2r(100, r.ab=.5, r.ab2=.6, return_analysis = TRUE)
 #>   <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1   100   0.5   0.6      0.05 NA   
 #> 
-#> Estimate of power: 0.172
-#> 95% Confidence Interval: [0.165, 0.180]
-#> Execution time (H:M:S): 00:00:19
+#> Estimate of power: 0.170
+#> 95% Confidence Interval: [0.162, 0.177]
+#> Execution time (H:M:S): 00:00:15
 
    # estimate n required to reach 80% power
    p_2r(n=interval(100, 5000), r.ab=.5, r.ab2=.6) |> Spower(power=.80)
@@ -181,20 +181,20 @@ p_2r(100, r.ab=.5, r.ab2=.6, return_analysis = TRUE)
 #>   <dbl> <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA   0.5   0.6      0.05   0.8
 #> 
-#> Estimate of n: 757.2
-#> 95% Confidence Interval: [747.1, 766.8]
-#> Execution time (H:M:S): 00:01:34
+#> Estimate of n: 766.6
+#> 95% Confidence Interval: [759.5, 773.5]
+#> Execution time (H:M:S): 00:00:53
 
 # }
 
 # overlap (same y, different xs)
-# H0: r.ab = r.bc
+# H0: r.ab = r.ac
 p_2r(100, r.ab=.5, r.ac=.3, r.bc=.2)
-#> [1] 0.00233145
+#> [1] 0.753704
 
 # nonoverlap (different ys, different xs)
 # H0: r.ab = r.cd
 p_2r(100, r.ab=.5, r.ac=.3, r.bc=.2, r.ad=.2, r.bd=.4, r.cd=.2)
-#> [1] 0.001473673
+#> [1] 0.001585575
 
 ```

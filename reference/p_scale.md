@@ -1,7 +1,7 @@
 # p-value from Scale Test simulation
 
 Simulates data given one or two parent distributions and returns a
-p-value testing that the scale of the type distributions are the same.
+p-value testing that the scale of the two distributions are the same.
 Default implementation uses Gaussian distributions, however the
 distribution function may be modified to reflect other populations of
 interest. Uses [`ansari.test`](https://rdrr.io/r/stats/ansari.test.html)
@@ -80,14 +80,14 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 # n=30 per group,
 #  Distributions Gaussian with sd=1 for first group and sd=2 for second
 p_scale(30, scale=2)
-#> [1] 0.001476157
+#> [1] 0.0003199712
 p_scale(30, scale=2, test='Mood')
-#> [1] 0.003813027
+#> [1] 0.0498458
 
 # compare chi-squared distributions
 parent <- function(n, df, ...) rchisq(n, df=df) - df
 p_scale(30, scale=2, parent=parent, df=3)
-#> [1] 5.584757e-05
+#> [1] 0.0004637543
 
 # \donttest{
   # empirical power of the experiments
@@ -102,9 +102,9 @@ p_scale(30, scale=2, parent=parent, df=3)
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    30     2      0.05 NA   
 #> 
-#> Estimate of power: 0.776
-#> 95% Confidence Interval: [0.768, 0.784]
-#> Execution time (H:M:S): 00:00:19
+#> Estimate of power: 0.775
+#> 95% Confidence Interval: [0.767, 0.783]
+#> Execution time (H:M:S): 00:00:15
   p_scale(30, scale=2, test='Mood') |> Spower()
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -116,9 +116,9 @@ p_scale(30, scale=2, parent=parent, df=3)
 #>   <dbl> <dbl> <chr>     <dbl> <lgl>
 #> 1    30     2 Mood       0.05 NA   
 #> 
-#> Estimate of power: 0.860
-#> 95% Confidence Interval: [0.853, 0.866]
-#> Execution time (H:M:S): 00:00:02
+#> Estimate of power: 0.858
+#> 95% Confidence Interval: [0.851, 0.865]
+#> Execution time (H:M:S): 00:00:01
 
   p_scale(30, scale=2, parent=parent, df=3) |> Spower()
 #> 
@@ -131,9 +131,9 @@ p_scale(30, scale=2, parent=parent, df=3)
 #>   <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1    30     2     3      0.05 NA   
 #> 
-#> Estimate of power: 0.897
-#> 95% Confidence Interval: [0.891, 0.903]
-#> Execution time (H:M:S): 00:00:19
+#> Estimate of power: 0.902
+#> 95% Confidence Interval: [0.896, 0.907]
+#> Execution time (H:M:S): 00:00:16
   p_scale(30, scale=2, test='Mood', parent=parent, df=3) |> Spower()
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -145,9 +145,9 @@ p_scale(30, scale=2, parent=parent, df=3)
 #>   <dbl> <dbl> <chr> <dbl>     <dbl> <lgl>
 #> 1    30     2 Mood      3      0.05 NA   
 #> 
-#> Estimate of power: 0.952
-#> 95% Confidence Interval: [0.948, 0.956]
-#> Execution time (H:M:S): 00:00:02
+#> Estimate of power: 0.946
+#> 95% Confidence Interval: [0.942, 0.950]
+#> Execution time (H:M:S): 00:00:01
 
 # }
 ```
