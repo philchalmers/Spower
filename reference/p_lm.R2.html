@@ -11,7 +11,7 @@ R^2 statistic."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">Spower</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -27,6 +27,7 @@ R^2 statistic."></head><body>
     <li><a class="dropdown-item" href="../articles/SpowerIntro_logicals.html">Logical Vectors, Bayesian power analyses, and ROPEs</a></li>
     <li><a class="dropdown-item" href="../articles/SpowerIntro.html">Introduction to the Spower package</a></li>
   </ul></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/philchalmers/Spower/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -157,11 +158,11 @@ replacement for each data set</p></dd>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># 5 fixed IVs, R^2 = .1, sample size of 95</span></span></span>
 <span class="r-in"><span><span class="fu">p_lm.R2</span><span class="op">(</span>n<span class="op">=</span><span class="fl">95</span>, R2<span class="op">=</span><span class="fl">.1</span>, k<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.3066974</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.0446257</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># random model</span></span></span>
 <span class="r-in"><span><span class="fu">p_lm.R2</span><span class="op">(</span>n<span class="op">=</span><span class="fl">95</span>, R2<span class="op">=</span><span class="fl">.1</span>, k<span class="op">=</span><span class="fl">5</span>, fixed<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.0004367047</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.2754235</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># return analysis model</span></span></span>
 <span class="r-in"><span><span class="fu">p_lm.R2</span><span class="op">(</span>n<span class="op">=</span><span class="fl">95</span>, R2<span class="op">=</span><span class="fl">.1</span>, k<span class="op">=</span><span class="fl">5</span>, return_analysis<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></span>
@@ -171,12 +172,12 @@ replacement for each data set</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Coefficients:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)           X1           X2           X3           X4           X5  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    -0.00973      0.46011      0.12801      0.05992     -0.03821     -0.07349  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    -0.01217      0.24080      0.03491     -0.07378      0.07698      0.04454  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># nested test, H0: R2 = .3 for the model with 1 IV</span></span></span>
 <span class="r-in"><span><span class="fu">p_lm.R2</span><span class="op">(</span>n<span class="op">=</span><span class="fl">100</span>, R2<span class="op">=</span><span class="fl">.4</span>, R2_0<span class="op">=</span><span class="fl">.3</span>, k<span class="op">=</span><span class="fl">5</span>, k.R2_0<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 5.003727e-07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.01698375</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

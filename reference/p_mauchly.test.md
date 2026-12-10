@@ -72,17 +72,17 @@ sigma
 
 # H0 test that sphericity holds
 p_mauchly.test(100, sigma=sigma)
-#> [1] 0.003672601
+#> [1] 0.07437773
 
 # return analysis object
 p_mauchly.test(100, sigma=sigma, return_analysis=TRUE)
-#>           W df     p.value
-#> 1 0.8830552  2 0.002256338
+#>           W df      p.value
+#> 1 0.8614078  2 0.0006686993
 
 # Null is true
 sigma.H0 <- diag(3)
 p_mauchly.test(100, sigma=sigma.H0)
-#> [1] 0.640201
+#> [1] 0.7749272
 
 
 # \donttest{
@@ -98,9 +98,9 @@ p_mauchly.test(100, sigma=sigma.H0)
 #>   <dbl>     <dbl> <lgl>
 #> 1   100      0.05 NA   
 #> 
-#> Estimate of power: 0.620
-#> 95% Confidence Interval: [0.611, 0.630]
-#> Execution time (H:M:S): 00:00:10
+#> Estimate of power: 0.606
+#> 95% Confidence Interval: [0.597, 0.616]
+#> Execution time (H:M:S): 00:00:05
 
     # empirical Type I error estimate
     p_mauchly.test(100, sigma=sigma.H0) |> Spower()
@@ -114,8 +114,8 @@ p_mauchly.test(100, sigma=sigma.H0)
 #>   <dbl>     <dbl> <lgl>
 #> 1   100      0.05 NA   
 #> 
-#> Estimate of power: 0.051
-#> 95% Confidence Interval: [0.047, 0.056]
-#> Execution time (H:M:S): 00:00:10
+#> Estimate of power: 0.053
+#> 95% Confidence Interval: [0.049, 0.058]
+#> Execution time (H:M:S): 00:00:05
 # }
 ```

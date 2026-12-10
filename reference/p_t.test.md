@@ -139,25 +139,25 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # sample size of 50 per group, "medium" effect size
 p_t.test(n=50, d=0.5)
-#> [1] 0.003857496
+#> [1] 0.0001429709
 
 # point-biserial correlation effect size
 p_t.test(n=50, r=.3)
-#> [1] 0.02007907
+#> [1] 0.05606976
 
 # second group 2x as large as the first group
 p_t.test(n=50, d=0.5, n2_n1 = 2)
-#> [1] 0.04562077
+#> [1] 0.001176375
 
 # specify mean/SDs explicitly
 p_t.test(n=50, means = c(0,1), sds = c(2,2))
-#> [1] 0.0002341537
+#> [1] 0.2044976
 
 # paired and one-sample tests
 p_t.test(n=50, d=0.5, type = 'paired') # n = number of pairs
-#> [1] 0.03406147
+#> [1] 0.09374381
 p_t.test(n=50, d=0.5, type = 'one.sample')
-#> [1] 0.0004473926
+#> [1] 0.003535622
 
 # return analysis object
 p_t.test(n=50, d=0.5, return_analysis=TRUE)
@@ -165,13 +165,13 @@ p_t.test(n=50, d=0.5, return_analysis=TRUE)
 #>  Two Sample t-test
 #> 
 #> data:  dat[[1]] and dat[[2]]
-#> t = 2.6438, df = 98, p-value = 0.009548
+#> t = 2.3394, df = 98, p-value = 0.02134
 #> alternative hypothesis: true difference in means is not equal to 0
 #> 95 percent confidence interval:
-#>  0.1251974 0.8788923
+#>  0.05991438 0.72989591
 #> sample estimates:
 #>  mean of x  mean of y 
-#>  0.3519001 -0.1501447 
+#> 0.49138816 0.09648301 
 #> 
 
 # \donttest{
@@ -200,9 +200,9 @@ p_t.test(n=50, d=0.5, return_analysis=TRUE)
 #>   <dbl> <dbl> <chr>          <dbl> <lgl>
 #> 1    60   0.2 one.sample       0.1 NA   
 #> 
-#> Estimate of power: 0.449
-#> 95% Confidence Interval: [0.439, 0.458]
-#> Execution time (H:M:S): 00:00:02
+#> Estimate of power: 0.447
+#> 95% Confidence Interval: [0.438, 0.457]
+#> Execution time (H:M:S): 00:00:01
 
   pwr::pwr.t.test(d=0.3, power=0.80, type="two.sample",
                   alternative="greater")
@@ -229,9 +229,9 @@ p_t.test(n=50, d=0.5, return_analysis=TRUE)
 #>   <dbl> <dbl> <chr>      <chr>           <dbl> <dbl>
 #> 1    NA   0.3 two.sample greater          0.05   0.8
 #> 
-#> Estimate of n: 138.0
-#> 95% Confidence Interval: [135.8, 140.3]
-#> Execution time (H:M:S): 00:00:25
+#> Estimate of n: 138.1
+#> 95% Confidence Interval: [135.9, 140.1]
+#> Execution time (H:M:S): 00:00:11
 
 # }
 
@@ -263,12 +263,12 @@ my.gen_fun <- function(n, d, df1, df2, ...){
 # check the sample data properties
 dat <- my.gen_fun(n=10000, d=.5, df1=10, df2=5)
 sapply(dat, mean)
-#> [1] 0.002422826 0.507229120
+#> [1] 0.0001822545 0.4968728197
 sapply(dat, sd)
-#> [1] 1.017659 1.009285
+#> [1] 0.9941934 0.9977999
 
 p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5)
-#> [1] 0.0003900735
+#> [1] 3.991834e-05
 
 # \donttest{
 
@@ -284,9 +284,9 @@ p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5)
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1   100   0.5      0.05 NA   
 #> 
-#> Estimate of power: 0.941
-#> 95% Confidence Interval: [0.938, 0.943]
-#> Execution time (H:M:S): 00:00:10
+#> Estimate of power: 0.939
+#> 95% Confidence Interval: [0.936, 0.942]
+#> Execution time (H:M:S): 00:00:05
 
   # estimate power given the customized data generating function
   p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5) |>
@@ -301,9 +301,9 @@ p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5)
 #>   <dbl> <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1   100   0.5    10     5      0.05 NA   
 #> 
-#> Estimate of power: 0.955
+#> Estimate of power: 0.954
 #> 95% Confidence Interval: [0.952, 0.957]
-#> Execution time (H:M:S): 00:00:10
+#> Execution time (H:M:S): 00:00:05
 
   # evaluate Type I error rate to see if liberal/conservative given
   # assumption violations (should be close to alpha/sig.level)
@@ -319,9 +319,9 @@ p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5)
 #>   <dbl> <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1   100     0    10     5      0.05 NA   
 #> 
-#> Estimate of power: 0.052
-#> 95% Confidence Interval: [0.050, 0.055]
-#> Execution time (H:M:S): 00:00:10
+#> Estimate of power: 0.049
+#> 95% Confidence Interval: [0.047, 0.052]
+#> Execution time (H:M:S): 00:00:05
 
 # }
 ```

@@ -103,7 +103,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # one sample
 p_var.test(100, vars=10, sigma2=9)
-#> [1] 0.347431
+#> [1] 0.776951
 
 # return analysis object
 p_var.test(100, vars=10, sigma2=9, return_analysis = TRUE)
@@ -117,33 +117,33 @@ p_var.test(100, vars=10, sigma2=9, return_analysis = TRUE)
 #> 
 #> Test Name:                       Chi-Squared Test on Variance
 #> 
-#> Estimated Parameter(s):          variance = 12.01858
+#> Estimated Parameter(s):          variance = 7.670686
 #> 
 #> Data:                            dat$DV
 #> 
-#> Test Statistic:                  Chi-Squared = 132.2044
+#> Test Statistic:                  Chi-Squared = 84.37755
 #> 
 #> Test Statistic Parameter:        df = 99
 #> 
-#> P-value:                         0.02895383
+#> P-value:                         0.2949878
 #> 
-#> 95% Confidence Interval:         LCL =  9.265074
-#>                                  UCL = 16.218943
+#> 95% Confidence Interval:         LCL =  5.913301
+#>                                  UCL = 10.351509
 #> 
 
 # two sample (F-test by default)
 p_var.test(100, vars=c(10, 12))
-#> [1] 0.4926773
+#> [1] 0.4977067
 p_var.test(100, vars=c(10, 12), test = 'Levene')
-#> [1] 0.7927358
+#> [1] 0.8165232
 
 # three sample
 p_var.test(100, vars=c(10, 9, 11))
-#> [1] 0.5376915
+#> [1] 0.4101722
 p_var.test(100, vars=c(10, 9, 11), test = 'Fligner')
-#> [1] 0.2374409
+#> [1] 0.1439151
 p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
-#> [1] 0.2442182
+#> [1] 0.6594697
 
 # \donttest{
   # power to detect three-group variance differences
@@ -159,9 +159,9 @@ p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1   100    10      0.05 NA   
 #> 
-#> Estimate of power: 0.116
-#> 95% Confidence Interval: [0.109, 0.122]
-#> Execution time (H:M:S): 00:00:35
+#> Estimate of power: 0.120
+#> 95% Confidence Interval: [0.114, 0.127]
+#> Execution time (H:M:S): 00:00:19
 
   # sample size per group to achieve 80% power
   p_var.test(n=interval(100, 2000), vars=c(10,9,11)) |> Spower(power=.80)
@@ -176,8 +176,8 @@ p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA    10      0.05   0.8
 #> 
-#> Estimate of n: 1093.9
-#> 95% Confidence Interval: [1084.2, 1103.5]
-#> Execution time (H:M:S): 00:02:59
+#> Estimate of n: 1090.5
+#> 95% Confidence Interval: [1080.4, 1099.9]
+#> Execution time (H:M:S): 00:01:39
 # }
 ```
