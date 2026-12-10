@@ -116,17 +116,13 @@ SpowerCurve <- function(..., interval = NULL, power = NA,
 	}
 	if(is.null(batch)){
 		dots <- match.call(expand.dots = FALSE)$...
-		if(is.na(sig.level))
+		if(any(is.na(sig.level)))
 			stop('solving for sig.level not yet supported', call.=FALSE)
-		if(all(is.na(sig.level))){
-			interval <- c(0,1)
-			integer <- FALSE
-		}
 		expr <- dots[[1]]
 		expr <- match.call(eval(expr[[1]], envir = parent.frame(1)), expr)
 		pick <- if(length(dots) > 1) names(dots[-1]) else NULL
 		if(all(is.na(power))){
-			conditions <- do.call(SimDesign::createDesign, c(dots[-1], sig.level=sig.level, power=power))
+			conditions <- do.call(SimDesign::createDesign, c(dots[-1], sig.level=list(sig.level), power=list(power)))
 		} else {
 			if(is.null(interval))
 				stop('search interval must be included', call.=FALSE)
@@ -143,6 +139,10 @@ SpowerCurve <- function(..., interval = NULL, power = NA,
 				 call.=FALSE)
 		power <- conditions$power
 		sig.level <- conditions$sig.level
+		if(!is.na(power[1]) && length(unique(power)) == 1L &&
+		   length(unique(sig.level)) > 1L)
+			stop('varying sig.level with constant power not yet supported',
+				 call.=FALSE)
 		if(!is.na(power[1])){
 			if(missing(integer)){
 				integer <- !(has.decimals(interval) || diff(interval) < 5)
@@ -204,8 +204,8 @@ SpowerCurve <- function(..., interval = NULL, power = NA,
 		pick2 <- cnms[min(which(pick != cnms))]
 		main <- sprintf("Constant Power (%.3f)", power[1])
 		if(var(conditions$sig.level) > 0){
-
-
+			stop('varying sig.level with constant power not yet supported',
+				 call.=FALSE)
 		} else {
 			gg <- ggplot(df, aes(.data[[pick2]], .data[[pick]]))
 			if(plotCI){
