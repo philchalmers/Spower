@@ -34,7 +34,7 @@ getLastSpower <- function() .SpowerEnv$lastSim
 #'
 #'
 is.outside_CI <- function(P0, CI){
-	stopifnot(length(P0) == 1 || length(CI) == 2)
+	stopifnot(length(P0) == 1 && length(CI) == 2)
 	P0 < CI[1] || CI[2] < P0
 }
 
@@ -69,7 +69,7 @@ is.outside_CI <- function(P0, CI){
 #' is.CI_within(CI, c(-Inf, .3))  # CI is not within tolerable interval
 #'
 is.CI_within <- function(CI, interval){
-	stopifnot(length(interval) == 2 || length(CI) == 2)
+	stopifnot(length(interval) == 2 && length(CI) == 2)
 	interval[1] < CI[1] && CI[2] < interval[2]
 }
 
