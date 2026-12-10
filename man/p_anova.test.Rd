@@ -35,7 +35,8 @@ correction for unequal variances?}
 
 \item{means}{(optional) vector of means. When specified the input \code{f} is ignored}
 
-\item{sds}{(optional) vector of SDs. When specified the input \code{f} is ignored}
+\item{sds}{(optional) vector of SDs used when \code{means} is specified.
+Defaults to a vector of 1's}
 
 \item{gen_fun}{function used to generate the required data.
 Object returned must be a \code{matrix} with k rows and k columns of numeric data.
