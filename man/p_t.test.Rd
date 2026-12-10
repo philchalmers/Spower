@@ -67,8 +67,8 @@ when \code{type = 'two.sample'}}
 \item{means}{(optional) vector of means for each group.
 When specified the input \code{d} is ignored}
 
-\item{sds}{(optional) vector of SDs for each group. If not specified and \code{d}
-is used then these are set to a vector of 1's}
+\item{sds}{(optional) vector of SDs for each group. If not specified
+then these are set to a vector of 1's}
 
 \item{conf.level}{confidence interval level passed
 to \code{\link[stats]{t.test}}}

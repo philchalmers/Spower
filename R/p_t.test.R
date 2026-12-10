@@ -30,8 +30,8 @@
 #'   when \code{type = 'two.sample'}
 #' @param means (optional) vector of means for each group.
 #'   When specified the input \code{d} is ignored
-#' @param sds (optional) vector of SDs for each group. If not specified and \code{d}
-#'  is used then these are set to a vector of 1's
+#' @param sds (optional) vector of SDs for each group. If not specified
+#'  then these are set to a vector of 1's
 #' @param conf.level confidence interval level passed
 #'   to \code{\link[stats]{t.test}}
 #' @param gen_fun function used to generate the required two-sample data.
@@ -171,6 +171,8 @@ gen_t.test <- function(n, d, n2_n1 = 1, r = NULL, type = 'two.sample',
 	}
 	n.each <- n * n2_n1
 	# stopifnot(all.equal(n.each, as.integer(n.each)))
+	if(is.null(sds))
+		sds <- if(type == 'one.sample') 1 else c(1,1)
 	if(type == 'one.sample'){
 		DV <- if(!is.null(means))
 			rnorm(n, mean=means, sd=sds) else rnorm(n, mean=d)
@@ -181,7 +183,6 @@ gen_t.test <- function(n, d, n2_n1 = 1, r = NULL, type = 'two.sample',
 			group1 <- rnorm(n, mean=means[1], sd=sds[1])
 			group2 <- rnorm(n * n2_n1, mean=means[2], sd=sds[2])
 		} else {
-			if(is.null(sds)) sds <- c(1,1)
 			group1 <- rnorm(n, mean=d, sd = sds[1])
 			group2 <- rnorm(n * n2_n1, sd = sds[2])
 		}
