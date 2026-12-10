@@ -94,7 +94,7 @@ p_prop.test <- function(n, h, prop = NULL, pi = .5,
 						n.ratios = rep(1, length(prop)),
 						alternative = 'two.sided', correct=TRUE, exact=FALSE,
 						gen_fun=gen_prop.test, return_analysis = FALSE, ...) {
-	dat <- gen_prop.test(n=n, h=h, pi=pi, n.ratios=n.ratios, prop=prop, ...)
+	dat <- gen_fun(n=n, h=h, pi=pi, n.ratios=n.ratios, prop=prop, ...)
 	ret <- if(length(prop) > 1){
 		A <- dat[1,]
 		B <- dat[2,]
