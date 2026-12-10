@@ -54,7 +54,9 @@ gen_var.test(n, vars, n.ratios = rep(1, length(vars)), ...)
 - test:
 
   type of test to use in multi-sample applications. Can be either
-  `'Levene'` (default), `'Bartlett'`, or `'Fligner'`
+  `'Levene'` (default), `'Bartlett'`, or `'Fligner'`. For two-sample
+  tests [`var.test`](https://rdrr.io/r/stats/var.test.html) is used
+  unless `test = 'Fligner'`
 
 - correct:
 
@@ -95,7 +97,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # one sample
 p_var.test(100, vars=10, sigma2=9)
-#> [1] 0.004589991
+#> [1] 0.8444204
 
 # return analysis object
 p_var.test(100, vars=10, sigma2=9, return_analysis = TRUE)
@@ -109,28 +111,28 @@ p_var.test(100, vars=10, sigma2=9, return_analysis = TRUE)
 #> 
 #> Test Name:                       Chi-Squared Test on Variance
 #> 
-#> Estimated Parameter(s):          variance = 10.43463
+#> Estimated Parameter(s):          variance = 11.07728
 #> 
 #> Data:                            dat$DV
 #> 
-#> Test Statistic:                  Chi-Squared = 114.7809
+#> Test Statistic:                  Chi-Squared = 121.8501
 #> 
 #> Test Statistic Parameter:        df = 99
 #> 
-#> P-value:                         0.2654068
+#> P-value:                         0.1187545
 #> 
-#> 95% Confidence Interval:         LCL =  8.044011
-#>                                  UCL = 14.081416
+#> 95% Confidence Interval:         LCL =  8.539433
+#>                                  UCL = 14.948676
 #> 
 
 # three sample
 p_var.test(100, vars=c(10, 9, 11))
-#> [1] 0.2064448
+#> [1] 0.961834
 p_var.test(100, vars=c(10, 9, 11), test = 'Fligner')
-#> [1] 0.02999632
+#> [1] 0.9763806
 p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
-#>    Chisq 
-#> 0.773416 
+#>     Chisq 
+#> 0.7944647 
 
 # \donttest{
   # power to detect three-group variance differences
@@ -146,9 +148,9 @@ p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1   100    10      0.05 NA   
 #> 
-#> Estimate of power: 0.124
-#> 95% Confidence Interval: [0.118, 0.131]
-#> Execution time (H:M:S): 00:00:25
+#> Estimate of power: 0.118
+#> 95% Confidence Interval: [0.112, 0.125]
+#> Execution time (H:M:S): 00:00:18
 
   # sample size per group to achieve 80% power
   p_var.test(n=interval(100, 2000), vars=c(10,9,11)) |> Spower(power=.80)
@@ -163,8 +165,8 @@ p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA    10      0.05   0.8
 #> 
-#> Estimate of n: 1101.6
-#> 95% Confidence Interval: [1079.5, 1127.6]
-#> Execution time (H:M:S): 00:02:10
+#> Estimate of n: 1103.8
+#> 95% Confidence Interval: [1089.4, 1117.0]
+#> Execution time (H:M:S): 00:01:33
 # }
 ```

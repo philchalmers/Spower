@@ -131,15 +131,15 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # independent (same x-y pairing across groups)
 p_2r(100, r.ab=.5, r.ab2=.6)
-#> [1] 0.07976861
+#> [1] 0.5442922
 
 # return cocor object for further analysis
 p_2r(100, r.ab=.5, r.ab2=.6, return_analysis = TRUE)
 #> 
 #>   Results of a comparison of two correlations based on independent groups
 #> 
-#> Comparison between r1.jk (y, x) = 0.4984 and r2.hm (y, x) = 0.5228
-#> Difference: r1.jk - r2.hm = -0.0244
+#> Comparison between r1.jk (y, x) = 0.5054 and r2.hm (y, x) = 0.6485
+#> Difference: r1.jk - r2.hm = -0.1431
 #> Data: sample1: j = y, k = x; sample2: h = y, m = x
 #> Group sizes: n1 = 100, n2 = 100
 #> Null hypothesis: r1.jk is equal to r2.hm
@@ -147,7 +147,7 @@ p_2r(100, r.ab=.5, r.ab2=.6, return_analysis = TRUE)
 #> Alpha: 0.05
 #> 
 #> fisher1925: Fisher's z (1925)
-#>   z = -0.2302, p-value = 0.8179
+#>   z = -1.5055, p-value = 0.1322
 #>   Null hypothesis retained
 #> 
 
@@ -167,7 +167,7 @@ p_2r(100, r.ab=.5, r.ab2=.6, return_analysis = TRUE)
 #> 
 #> Estimate of power: 0.170
 #> 95% Confidence Interval: [0.162, 0.177]
-#> Execution time (H:M:S): 00:00:15
+#> Execution time (H:M:S): 00:00:09
 
    # estimate n required to reach 80% power
    p_2r(n=interval(100, 5000), r.ab=.5, r.ab2=.6) |> Spower(power=.80)
@@ -181,20 +181,20 @@ p_2r(100, r.ab=.5, r.ab2=.6, return_analysis = TRUE)
 #>   <dbl> <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA   0.5   0.6      0.05   0.8
 #> 
-#> Estimate of n: 766.6
-#> 95% Confidence Interval: [759.5, 773.5]
-#> Execution time (H:M:S): 00:00:53
+#> Estimate of n: 760.9
+#> 95% Confidence Interval: [752.4, 769.5]
+#> Execution time (H:M:S): 00:00:42
 
 # }
 
 # overlap (same y, different xs)
 # H0: r.ab = r.ac
 p_2r(100, r.ab=.5, r.ac=.3, r.bc=.2)
-#> [1] 0.753704
+#> [1] 0.1105135
 
 # nonoverlap (different ys, different xs)
 # H0: r.ab = r.cd
 p_2r(100, r.ab=.5, r.ac=.3, r.bc=.2, r.ad=.2, r.bd=.4, r.cd=.2)
-#> [1] 0.001585575
+#> [1] 0.05006543
 
 ```

@@ -87,9 +87,9 @@ p_r(n = 100, r = .3) |> Spower()
     ## 95% Confidence Interval: [0.854, 0.867]
     ## Execution time (H:M:S): 00:00:11
 
-Next, the sample sample size estimate required to reject
-$`H_0:\, \rho_0=0`$ in correlation analysis with $`1-\beta=.95`$
-probability when $`\rho=.3`$ is expressed as
+Next, the sample size estimate required to reject $`H_0:\, \rho_0=0`$ in
+correlation analysis with $`1-\beta=.95`$ probability when $`\rho=.3`$
+is expressed as
 
 ``` r
 

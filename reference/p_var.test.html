@@ -100,7 +100,9 @@ Default of 1 sets the groups to be the same size (n * n.ratio)</p></dd>
 
 <dt id="arg-test">test<a class="anchor" aria-label="anchor" href="#arg-test"></a></dt>
 <dd><p>type of test to use in multi-sample applications.
-Can be either <code>'Levene'</code> (default), <code>'Bartlett'</code>, or <code>'Fligner'</code></p></dd>
+Can be either <code>'Levene'</code> (default), <code>'Bartlett'</code>, or <code>'Fligner'</code>.
+For two-sample tests <code><a href="https://rdrr.io/r/stats/var.test.html" class="external-link">var.test</a></code> is used unless
+<code>test = 'Fligner'</code></p></dd>
 
 
 <dt id="arg-correct">correct<a class="anchor" aria-label="anchor" href="#arg-correct"></a></dt>
@@ -143,7 +145,7 @@ unless a customized <code>gen_fun</code> is defined</p></dd>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># one sample</span></span></span>
 <span class="r-in"><span><span class="fu">p_var.test</span><span class="op">(</span><span class="fl">100</span>, vars<span class="op">=</span><span class="fl">10</span>, sigma2<span class="op">=</span><span class="fl">9</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.004589991</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.8444204</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># return analysis object</span></span></span>
 <span class="r-in"><span><span class="fu">p_var.test</span><span class="op">(</span><span class="fl">100</span>, vars<span class="op">=</span><span class="fl">10</span>, sigma2<span class="op">=</span><span class="fl">9</span>, return_analysis <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
@@ -157,28 +159,28 @@ unless a customized <code>gen_fun</code> is defined</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Test Name:                       Chi-Squared Test on Variance</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Estimated Parameter(s):          variance = 10.43463</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Estimated Parameter(s):          variance = 11.07728</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Data:                            dat$DV</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Test Statistic:                  Chi-Squared = 114.7809</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Test Statistic:                  Chi-Squared = 121.8501</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Test Statistic Parameter:        df = 99</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> P-value:                         0.2654068</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> P-value:                         0.1187545</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 95% Confidence Interval:         LCL =  8.044011</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                  UCL = 14.081416</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 95% Confidence Interval:         LCL =  8.539433</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                  UCL = 14.948676</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># three sample</span></span></span>
 <span class="r-in"><span><span class="fu">p_var.test</span><span class="op">(</span><span class="fl">100</span>, vars<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">9</span>, <span class="fl">11</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.2064448</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.961834</span>
 <span class="r-in"><span><span class="fu">p_var.test</span><span class="op">(</span><span class="fl">100</span>, vars<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">9</span>, <span class="fl">11</span><span class="op">)</span>, test <span class="op">=</span> <span class="st">'Fligner'</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.02999632</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.9763806</span>
 <span class="r-in"><span><span class="fu">p_var.test</span><span class="op">(</span><span class="fl">100</span>, vars<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">9</span>, <span class="fl">11</span><span class="op">)</span>, test <span class="op">=</span> <span class="st">'Bartlett'</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Chisq </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.773416 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     Chisq </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.7944647 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="co"># power to detect three-group variance differences</span></span></span>
@@ -194,9 +196,9 @@ unless a customized <code>gen_fun</code> is defined</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>   100    10      0.05 <span style="color: #BB0000;">NA</span>   </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Estimate of power: <span style="color: #0000BB;">0.124</span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 95% Confidence Interval: [<span style="color: #0000BB;">0.118</span>, <span style="color: #0000BB;">0.131</span>]</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:25</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Estimate of power: <span style="color: #0000BB;">0.118</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 95% Confidence Interval: [<span style="color: #0000BB;">0.112</span>, <span style="color: #0000BB;">0.125</span>]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:18</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="co"># sample size per group to achieve 80% power</span></span></span>
 <span class="r-in"><span>  <span class="fu">p_var.test</span><span class="op">(</span>n<span class="op">=</span><span class="fu"><a href="Spower.html">interval</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">2000</span><span class="op">)</span>, vars<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>,<span class="fl">9</span>,<span class="fl">11</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="Spower.html">Spower</a></span><span class="op">(</span>power<span class="op">=</span><span class="fl">.80</span><span class="op">)</span></span></span>
@@ -211,9 +213,9 @@ unless a customized <code>gen_fun</code> is defined</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>    <span style="color: #BB0000;">NA</span>    10      0.05   0.8</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Estimate of n: <span style="color: #0000BB;">1101.6</span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 95% Confidence Interval: [<span style="color: #0000BB;">1079.5</span>, <span style="color: #0000BB;">1127.6</span>]</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:02:10</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Estimate of n: <span style="color: #0000BB;">1103.8</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 95% Confidence Interval: [<span style="color: #0000BB;">1089.4</span>, <span style="color: #0000BB;">1117.0</span>]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:01:33</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

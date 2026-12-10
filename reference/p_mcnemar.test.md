@@ -91,7 +91,7 @@ Performance <- matrix(c(794, 86, 150, 570),
 
 # one sample + test and resulting p-value
 p_mcnemar.test(n=sum(Performance), prop=prop)
-#> [1] 5.3716e-06
+#> [1] 1.637736e-05
 
 # return analysis model
 p_mcnemar.test(n=sum(Performance), prop=prop, return_analysis=TRUE)
@@ -99,7 +99,7 @@ p_mcnemar.test(n=sum(Performance), prop=prop, return_analysis=TRUE)
 #>  McNemar's Chi-squared test with continuity correction
 #> 
 #> data:  dat
-#> McNemar's chi-squared = 12.696, df = 1, p-value = 0.0003664
+#> McNemar's chi-squared = 28.037, df = 1, p-value = 1.19e-07
 #> 
 
 # \donttest{
@@ -123,8 +123,8 @@ p_mcnemar.test(n=50, OR=.25, prop.disc=disc) |>
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    50  0.25      0.05 NA   
 #> 
-#> Estimate of power: 0.227
-#> 95% Confidence Interval: [0.222, 0.232]
+#> Estimate of power: 0.231
+#> 95% Confidence Interval: [0.226, 0.235]
 #> Execution time (H:M:S): 00:00:03
 
 # }

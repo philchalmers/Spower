@@ -17,9 +17,9 @@ independent samples. Specifically:
   “statistical significance” decision, what is the probability that the
   correct *sign* was inferred?
   - Ideally Type S errors should be close to 0.
-  - As the magnitude of an effect sizes approaches $`H_0`$ (i.e., there
+  - As the magnitude of an effect size approaches $`H_0`$ (i.e., there
     is no effect) the  
-    the probability of a making a Type S error will tend to .50
+    probability of making a Type S error will tend to .50
   - Type S errors are particularly prevalent in under powered research
     studies, where the sampling variability could result in detection of
     an effect that happens to be *opposite* what should have been
