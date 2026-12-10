@@ -90,7 +90,7 @@ if(eval) store$rconst <- getLastSpower()
 print(store$rconst)
 ```
 
-Next, the sample sample size estimate required to reject
+Next, the sample size estimate required to reject
 $H_0:\, \rho_0=0$ in correlation analysis with $1-\beta=.95$ probability
 when $\rho=.3$ is expressed as
 
