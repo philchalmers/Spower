@@ -23,12 +23,19 @@ gen_r(n, r, means = c(0, 0), ...)
 
 \item{r}{correlation}
 
-\item{rho}{population coefficient to test against. Uses the
-Fisher's z-transformation approximation when non-zero (respecting
-\code{alternative})}
+\item{rho}{population coefficient to test against, expressed on the
+scale of \code{method} (i.e., Pearson's \eqn{\rho}, Spearman's
+\eqn{\rho_s}, or Kendall's \eqn{\tau}). When non-zero a
+Fisher's z-transformation test is used (respecting \code{alternative}),
+with \eqn{Var(z) = 1/(n-3)} for Pearson, \eqn{1.06/(n-3)} for Spearman,
+and \eqn{0.437/(n-4)} for Kendall (Fieller, Hartley, and Pearson, 1957).
+Note that the default \code{gen_fun} generates bivariate normal data with
+Pearson correlation \code{r}, for which the population rank correlations
+are \eqn{\rho_s = (6/\pi)\arcsin(r/2)} and
+\eqn{\tau = (2/\pi)\arcsin(r)}}
 
 \item{method}{method to use to compute the correlation
-(see \code{\link{cor.test}}). Only used when \code{rho = 0}}
+(see \code{\link{cor.test}})}
 
 \item{alternative}{character vector passed to \code{alternative} analysis function
 (most commonly, \code{'two.sided', 'greater', 'less'})}
@@ -67,6 +74,9 @@ p_r(50, r=.5, method = 'spearman')
 # test against constant other than rho = .6
 p_r(50, .5, rho=.60)
 
+# rank-based tests against non-zero null (rho on the Kendall tau scale)
+p_r(50, .5, rho=.30, method='kendall')
+
 # return analysis model
 p_r(50, .5, return_analysis=TRUE)
 p_r(50, .5, rho=.60, return_analysis=TRUE)
@@ -85,6 +95,10 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 
 }
 
+}
+\references{
+Fieller, E. C., Hartley, H. O., & Pearson, E. S. (1957). Tests for rank
+correlation coefficients. I. \emph{Biometrika, 44}(3/4), 470-481.
 }
 \seealso{
 \code{\link{gen_r}}
