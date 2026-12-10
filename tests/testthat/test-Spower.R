@@ -309,3 +309,11 @@ test_that('call_inputs', {
 						c("formula","test","sigma","n","n2_n1","sdx1","sdx2","dbeta",
 						  "sig.level","power","REPLICATIONS","SIM_TIME","SEED","COMPLETED"))
 })
+
+test_that('CI helpers', {
+	expect_false(is.outside_CI(.3, c(.2, .4)))
+	expect_true(is.outside_CI(.5, c(.2, .4)))
+	expect_error(is.outside_CI(.5, c(.2, .4, .6)))
+	expect_true(is.CI_within(c(.2, .4), c(.1, Inf)))
+	expect_error(is.CI_within(c(.2, .4), .1))
+})
