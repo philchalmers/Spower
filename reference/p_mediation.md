@@ -113,9 +113,9 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # joint test H0: a*b = 0
 p_mediation(50, a=sqrt(.35), b=sqrt(.35), cprime=.39)
-#> [1] 0.0001381795
+#> [1] 8.287463e-06
 p_mediation(50, a=sqrt(.35), b=sqrt(.35), cprime=.39, dichotomous.X=TRUE)
-#> [1] 1.790039e-10
+#> [1] 5.573395e-10
 
 # return analysis model
 p_mediation(50, a=sqrt(.35), b=sqrt(.35), cprime=.39, return_analysis=TRUE)
@@ -142,44 +142,45 @@ dat <- gen_mediation(n = N, a = .8, b = -.7, cprime = .2,
            sd.X = 2, sd.Y = 3, sd.M = 2)
 descript(dat) # specific SDs
 #> # A tibble: 3 × 11
-#>   VARIABLE     n   mean   trim median    sd   IQR    skew    kurt   min   max
-#>   <fct>    <dbl>  <dbl>  <dbl>  <dbl> <dbl> <dbl>   <dbl>   <dbl> <dbl> <dbl>
-#> 1 X         1000 0.0361 0.0571 0.118   2.01  2.84 -0.139  -0.156  -6.20  6.12
-#> 2 M         1000 0.0770 0.0843 0.101   2.03  2.61 -0.0298  0.194  -6.43  6.50
-#> 3 Y         1000 0.0796 0.0946 0.0755  2.92  3.97 -0.0327 -0.0218 -8.89  9.19
+#>   VARIABLE     n    mean      trim  median    sd   IQR    skew    kurt    min
+#>   <fct>    <dbl>   <dbl>     <dbl>   <dbl> <dbl> <dbl>   <dbl>   <dbl>  <dbl>
+#> 1 X         1000 -0.0259 -0.0114    0.0610  2.02  2.70 -0.0635  0.0863  -6.52
+#> 2 M         1000 -0.0175  0.000338  0.0481  2.02  2.75 -0.0391 -0.0277  -6.65
+#> 3 Y         1000 -0.0279 -0.0308   -0.0428  2.89  3.77  0.0149  0.134  -10.3 
+#> # ℹ 1 more variable: max <dbl>
 
 # two-step regression-based estimates (not used)
 lm(M ~ X, data=dat) |> coef()       # a
 #> (Intercept)           X 
-#>  0.04755624  0.81578782 
+#> 0.003307875 0.802949512 
 lm(Y ~ M + X, data=dat) |> coef()   # b and cprime
 #> (Intercept)           M           X 
-#>   0.1257892  -0.6739080   0.1591783 
+#> -0.03514509 -0.65669589  0.16190777 
 lm(Y ~ X, data=dat) |> coef()       # c = cprime + a*b
 #> (Intercept)           X 
-#>  0.09374065 -0.39058766 
+#> -0.03731735 -0.36538587 
 
 # same properties, but dichotomous X variable
 dat <- gen_mediation(n = N, a = .8, b = -.7, cprime = .2,
            sd.X = 2, sd.Y = 3, sd.M = 2, dichotomous.X = TRUE)
 descript(dat) # specific SDs
 #> # A tibble: 3 × 11
-#>   VARIABLE     n   mean   trim median    sd   IQR    skew    kurt    min   max
-#>   <fct>    <dbl>  <dbl>  <dbl>  <dbl> <dbl> <dbl>   <dbl>   <dbl>  <dbl> <dbl>
-#> 1 X         2000  2      2      2      2.00  4    0       -2.00     0     4   
-#> 2 M         2000  1.58   1.59   1.53   2.04  3.26 0.00408 -0.834   -3.76  7.62
-#> 3 Y         2000 -0.810 -0.823 -0.840  3.00  4.00 0.0649   0.0171 -10.5  10.2 
+#>   VARIABLE     n   mean   trim median    sd   IQR     skew   kurt    min   max
+#>   <fct>    <dbl>  <dbl>  <dbl>  <dbl> <dbl> <dbl>    <dbl>  <dbl>  <dbl> <dbl>
+#> 1 X         2000  2      2      2      2.00  4     0       -2.00    0     4   
+#> 2 M         2000  1.61   1.61   1.62   1.97  3.25 -0.00361 -0.876  -3.61  6.93
+#> 3 Y         2000 -0.712 -0.703 -0.759  3.02  4.00 -0.0492   0.103 -12.2   9.02
 
 # two-step regression-based estimates (not used)
 lm(M ~ X, data=dat) |> coef()       # a
 #> (Intercept)           X 
-#> -0.05711969  0.82062553 
+#>  0.03414794  0.78857299 
 lm(Y ~ M + X, data=dat) |> coef()   # b and cprime
 #> (Intercept)           M           X 
-#>  -0.1193286  -0.6205343   0.1461787 
+#>  0.08883134 -0.68843177  0.15403124 
 lm(Y ~ X, data=dat) |> coef()       # c = cprime + a*b
 #> (Intercept)           X 
-#> -0.08388388 -0.36304752 
+#>  0.06532281 -0.38884746 
 
 # \donttest{
 
@@ -196,8 +197,8 @@ lm(Y ~ X, data=dat) |> coef()       # c = cprime + a*b
 #>   <dbl>   <dbl>   <dbl>  <dbl>     <dbl> <lgl>
 #> 1    50 0.59161 0.59161   0.39      0.05 NA   
 #> 
-#> Estimate of power: 0.996
-#> 95% Confidence Interval: [0.992, 1.000]
+#> Estimate of power: 0.997
+#> 95% Confidence Interval: [0.994, 1.000]
 #> Execution time (H:M:S): 00:00:25
 
   # sample size estimate for .95 power
@@ -213,9 +214,9 @@ lm(Y ~ X, data=dat) |> coef()       # c = cprime + a*b
 #>   <dbl>   <dbl>   <dbl>  <dbl>     <dbl> <dbl>
 #> 1    NA 0.59161 0.59161   0.39      0.05  0.95
 #> 
-#> Estimate of n: 54.8
-#> 95% Confidence Interval: [NA, 51.0]
-#> Execution time (H:M:S): 00:23:39
+#> Estimate of n: 51.0
+#> 95% Confidence Interval: [NA, NA]
+#> Execution time (H:M:S): 00:24:26
 
 # }
 ```

@@ -102,30 +102,30 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # 100 observations, .5 correlation, tetrachoric estimate
 p_r.cat(100, r=.5, tauX=0, tauY=1)
-#>             
-#> 0.001403071 
+#>            
+#> 0.04017506 
 
 # return analysis model
 p_r.cat(100, r=.5, tauX=0, tauY=1, return_analysis=TRUE)
 #> 
-#> Polychoric Correlation, ML est. = 0.481 (0.1734)
+#> Polychoric Correlation, ML est. = 0.6696 (0.1497)
 #> 
 #>   Row Threshold
 #>   Threshold Std.Err.
-#>       1.036   0.1531
+#>       1.175   0.1624
 #> 
 #> 
 #>   Column Threshold
 #>   Threshold Std.Err.
-#>     -0.2533   0.1268
+#>     0.02507   0.1253
 
 # Wald test
 p_r.cat(100, r=.5, tauX=0, tauY=1, score=FALSE)
-#>             
-#> 0.001718902 
+#>           
+#> 0.1282915 
 
 # polyserial estimate (Y continuous)
 p_r.cat(50, r=.5, tauX=0)
 #>              
-#> 2.736567e-07 
+#> 0.0003349012 
 ```
