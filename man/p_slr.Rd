@@ -11,7 +11,7 @@ p_slr(
   sd_x,
   sd_y,
   beta0 = 0,
-  test = "x = 0",
+  test = paste0("x = ", beta0),
   gen_fun = gen_slr,
   return_analysis = FALSE,
   ...
@@ -28,10 +28,11 @@ gen_slr(n, beta, sd_x, sd_y, ...)
 
 \item{sd_y}{standard deviation of DV}
 
-\item{beta0}{null value to test against}
+\item{beta0}{null value of the slope to test against. Only used to
+construct the default \code{test}}
 
 \item{test}{test to evaluate using \code{\link[car]{lht}}.
-Default evaluates the null hypothesis that the slope is equal to 0}
+Default evaluates the null hypothesis that the slope is equal to \code{beta0}}
 
 \item{gen_fun}{function used to generate the required X-Y data.
 Object returned must be a \code{data.frame} with the columns
