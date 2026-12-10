@@ -36,7 +36,9 @@ Default of 1 sets the groups to be the same size (n * n.ratio)}
 (most commonly, \code{'two.sided', 'greater', 'less'})}
 
 \item{test}{type of test to use in multi-sample applications.
-Can be either \code{'Levene'} (default), \code{'Bartlett'}, or \code{'Fligner'}}
+Can be either \code{'Levene'} (default), \code{'Bartlett'}, or \code{'Fligner'}.
+For two-sample tests \code{\link{var.test}} is used unless
+\code{test = 'Fligner'}}
 
 \item{correct}{logical; use correction when \code{test = 'Bartlett'}?}
 

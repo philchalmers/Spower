@@ -67,7 +67,7 @@
 #'    ret
 #' }
 #'
-#' # rapper returns p-value and effect size of interest
+#' # wrapper returns p-value and effect size of interest
 #' Ice_T(n=90, d=.5)
 #'
 #' # run batch mode to get 4 mean difference combinations, selecting out only

@@ -15,7 +15,9 @@
 #' @param alternative character vector passed to \code{alternative} analysis function
 #'   (most commonly, \code{'two.sided', 'greater', 'less'})
 #' @param test type of test to use in multi-sample applications.
-#'   Can be either \code{'Levene'} (default), \code{'Bartlett'}, or \code{'Fligner'}
+#'   Can be either \code{'Levene'} (default), \code{'Bartlett'}, or \code{'Fligner'}.
+#'   For two-sample tests \code{\link{var.test}} is used unless
+#'   \code{test = 'Fligner'}
 #' @param sigma2 population variance to test against in one-sample test
 #' @param correct logical; use correction when \code{test = 'Bartlett'}?
 #' @param gen_fun function used to generate the required data.
