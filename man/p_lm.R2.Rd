@@ -2,6 +2,7 @@
 % Please edit documentation in R/p_lm.R2.R
 \name{p_lm.R2}
 \alias{p_lm.R2}
+\alias{gen_lm.R2}
 \title{p-value from global linear regression model simulation}
 \usage{
 p_lm.R2(
@@ -12,7 +13,19 @@ p_lm.R2(
   k.R2_0 = 0,
   R2.resid = 1 - R2,
   fixed = TRUE,
+  gen_fun = gen_lm.R2,
   return_analysis = FALSE,
+  ...
+)
+
+gen_lm.R2(
+  n,
+  k,
+  R2,
+  R2_0 = 0,
+  k.R2_0 = 0,
+  R2.resid = 1 - R2,
+  fixed.X = TRUE,
   ...
 )
 }
@@ -25,20 +38,34 @@ p_lm.R2(
 
 \item{R2_0}{null hypothesis for R-squared}
 
-\item{k.R2_0}{number of IVs associated with the null hypothesis model}
+\item{k.R2_0}{number of IVs associated with the null hypothesis model. Must
+be at least 1 when \code{R2_0 > 0} and less than \code{k}. Only used when
+\code{fixed = TRUE}}
 
 \item{R2.resid}{residual R-squared value, typically used when comparing
 nested models when fit sequentially (e.g., comparing model A vs B when
-model involves the structure A -> B -> C)}
+model involves the structure A -> B -> C). Only used when \code{fixed = TRUE}}
 
 \item{fixed}{logical; if FALSE then the data are random generated
-according to a joint multivariate normal distribution}
+according to a joint multivariate normal distribution. In this case
+\code{R2_0} must be 0, and \code{k.R2_0}, \code{R2.resid},
+\code{gen_fun}, and \code{...} are not supported}
+
+\item{gen_fun}{function used to generate the required data when
+\code{fixed = TRUE}. Object returned must be a \code{data.frame} with the
+dependent variable \code{y} in the first column followed by the \code{k}
+IVs. Default uses \code{\link{gen_lm.R2}}.
+User defined version of this function must include the argument \code{...}}
 
 \item{return_analysis}{logical; return the analysis object for further
-extraction and customization?}
+extraction and customization? Returns the full \code{lm} model}
 
-\item{...}{additional arguments to be passed to \code{gen_fun}. Not used
-unless a customized \code{gen_fun} is defined}
+\item{...}{additional arguments to be passed to \code{gen_fun}
+(e.g., \code{fixed.X = FALSE} for \code{\link{gen_lm.R2}})}
+
+\item{fixed.X}{logical; should the design matrix be the fixed balanced
+design (default)? If \code{FALSE} rows of the design are resampled with
+replacement for each data set}
 }
 \value{
 a single p-value
@@ -58,6 +85,9 @@ p_lm.R2(n=95, R2=.1, k=5, fixed=FALSE)
 
 # return analysis model
 p_lm.R2(n=95, R2=.1, k=5, return_analysis=TRUE)
+
+# nested test, H0: R2 = .3 for the model with 1 IV
+p_lm.R2(n=100, R2=.4, R2_0=.3, k=5, k.R2_0=1)
 
 }
 \seealso{
