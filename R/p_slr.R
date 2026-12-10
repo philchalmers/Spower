@@ -6,9 +6,10 @@
 #'
 #' @param n sample size
 #' @param beta slope parameter
-#' @param beta0 null value to test against
+#' @param beta0 null value of the slope to test against. Only used to
+#'   construct the default \code{test}
 #' @param test test to evaluate using \code{\link[car]{lht}}.
-#'   Default evaluates the null hypothesis that the slope is equal to 0
+#'   Default evaluates the null hypothesis that the slope is equal to \code{beta0}
 #' @param sd_x standard deviation of IV
 #' @param sd_y standard deviation of DV
 #' @param return_analysis logical; return the analysis object for further
@@ -31,11 +32,12 @@
 #' p_slr(n=100, beta = -0.0667, sd_x = 7.5, sd_y = 4) |> Spower()
 #' }
 #'
-p_slr <- function(n, beta, sd_x, sd_y, beta0 = 0, test = 'x = 0',
+p_slr <- function(n, beta, sd_x, sd_y, beta0 = 0, test = paste0('x = ', beta0),
 				  gen_fun=gen_slr,
 					return_analysis = FALSE, ...){
 	df <- gen_fun(n=n, beta=beta, sd_x=sd_x, sd_y=sd_y, ...)
 	mod <- lm(y ~ x, df)
+	if(return_analysis) return(mod)
 	p <- car::lht(mod, test)$`Pr`[2]
 	p
 }
