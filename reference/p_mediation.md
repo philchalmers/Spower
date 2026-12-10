@@ -113,13 +113,13 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # joint test H0: a*b = 0
 p_mediation(50, a=sqrt(.35), b=sqrt(.35), cprime=.39)
-#> [1] 2.197697e-07
+#> [1] 6.166961e-05
 p_mediation(50, a=sqrt(.35), b=sqrt(.35), cprime=.39, dichotomous.X=TRUE)
-#> [1] 3.570031e-09
+#> [1] 7.175554e-09
 
 # return analysis model
 p_mediation(50, a=sqrt(.35), b=sqrt(.35), cprime=.39, return_analysis=TRUE)
-#> lavaan 0.7-3 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -142,44 +142,45 @@ dat <- gen_mediation(n = N, a = .8, b = -.7, cprime = .2,
            sd.X = 2, sd.Y = 3, sd.M = 2)
 descript(dat) # specific SDs
 #> # A tibble: 3 × 11
-#>   VARIABLE     n    mean    trim median    sd   IQR     skew   kurt    min   max
-#>   <fct>    <dbl>   <dbl>   <dbl>  <dbl> <dbl> <dbl>    <dbl>  <dbl>  <dbl> <dbl>
-#> 1 X         1000  0.0363  0.0439 0.0342  2.00  2.80 -0.0283  -0.265  -5.81  5.73
-#> 2 M         1000  0.0765  0.0799 0.0297  1.98  2.71 -0.00700 -0.102  -7.06  6.02
-#> 3 Y         1000 -0.0748 -0.0470 0.0568  3.14  4.21 -0.102    0.100 -12.5   9.67
+#>   VARIABLE     n    mean    trim  median    sd   IQR    skew    kurt    min
+#>   <fct>    <dbl>   <dbl>   <dbl>   <dbl> <dbl> <dbl>   <dbl>   <dbl>  <dbl>
+#> 1 X         1000 0.0750   0.0544  0.102   2.07  2.79  0.0649 0.0349   -6.43
+#> 2 M         1000 0.00763 -0.0230 -0.0787  2.06  2.75  0.103  0.00923  -7.25
+#> 3 Y         1000 0.0106   0.0127  0.0326  3.03  4.19 -0.0221 0.0577  -11.4 
+#> # ℹ 1 more variable: max <dbl>
 
 # two-step regression-based estimates (not used)
 lm(M ~ X, data=dat) |> coef()       # a
 #> (Intercept)           X 
-#>  0.04769406  0.79277528 
+#> -0.05252822  0.80248990 
 lm(Y ~ M + X, data=dat) |> coef()   # b and cprime
-#> (Intercept)           M           X 
-#> -0.02465828 -0.75046339  0.19972991 
+#>   (Intercept)             M             X 
+#>  0.0003394652 -0.6794564909  0.2067061110 
 lm(Y ~ X, data=dat) |> coef()       # c = cprime + a*b
 #> (Intercept)           X 
-#> -0.06045092 -0.39521892 
+#>  0.03603011 -0.33855086 
 
 # same properties, but dichotomous X variable
 dat <- gen_mediation(n = N, a = .8, b = -.7, cprime = .2,
            sd.X = 2, sd.Y = 3, sd.M = 2, dichotomous.X = TRUE)
 descript(dat) # specific SDs
 #> # A tibble: 3 × 11
-#>   VARIABLE     n   mean   trim median    sd   IQR     skew    kurt    min   max
-#>   <fct>    <dbl>  <dbl>  <dbl>  <dbl> <dbl> <dbl>    <dbl>   <dbl>  <dbl> <dbl>
-#> 1 X         2000  2      2      2      2.00  4     0       -2.00     0     4   
-#> 2 M         2000  1.61   1.61   1.62   2.02  3.35 -0.00558 -0.904   -3.66  7.10
-#> 3 Y         2000 -0.754 -0.779 -0.893  3.00  4.16  0.0939   0.0740 -11.6   9.57
+#>   VARIABLE     n   mean   trim median    sd   IQR    skew    kurt    min   max
+#>   <fct>    <dbl>  <dbl>  <dbl>  <dbl> <dbl> <dbl>   <dbl>   <dbl>  <dbl> <dbl>
+#> 1 X         2000  2      2      2      2.00  4     0      -2.00     0     4   
+#> 2 M         2000  1.63   1.63   1.64   2.03  3.28 -0.0197 -0.874   -3.71  7.36
+#> 3 Y         2000 -0.782 -0.807 -0.828  2.97  4.02  0.0826  0.0841 -11.7   9.67
 
 # two-step regression-based estimates (not used)
 lm(M ~ X, data=dat) |> coef()       # a
 #> (Intercept)           X 
-#> -0.02721267  0.81899545 
+#> -0.01950148  0.82304607 
 lm(Y ~ M + X, data=dat) |> coef()   # b and cprime
-#> (Intercept)           M           X 
-#>  0.01499636 -0.62398456  0.11818797 
+#>  (Intercept)            M            X 
+#> -0.007004076 -0.682767333  0.167741889 
 lm(Y ~ X, data=dat) |> coef()       # c = cprime + a*b
-#> (Intercept)           X 
-#>  0.03197665 -0.39285255 
+#>  (Intercept)            X 
+#>  0.006310899 -0.394207084 
 
 # \donttest{
 
@@ -196,9 +197,9 @@ lm(Y ~ X, data=dat) |> coef()       # c = cprime + a*b
 #>   <dbl>   <dbl>   <dbl>  <dbl>     <dbl> <lgl>
 #> 1    50 0.59161 0.59161   0.39      0.05 NA   
 #> 
-#> Estimate of power: 0.995
-#> 95% Confidence Interval: [0.991, 0.999]
-#> Execution time (H:M:S): 00:00:25
+#> Estimate of power: 0.999
+#> 95% Confidence Interval: [0.997, 1.000]
+#> Execution time (H:M:S): 00:00:14
 
   # sample size estimate for .95 power
   p_mediation(n=interval(50,200), a=sqrt(.35), b=sqrt(.35), cprime=.39) |>
@@ -213,9 +214,9 @@ lm(Y ~ X, data=dat) |> coef()       # c = cprime + a*b
 #>   <dbl>   <dbl>   <dbl>  <dbl>     <dbl> <dbl>
 #> 1    NA 0.59161 0.59161   0.39      0.05  0.95
 #> 
-#> Estimate of n: 53.8
-#> 95% Confidence Interval: [52.1, NA]
-#> Execution time (H:M:S): 00:27:26
+#> Estimate of n: 51.0
+#> 95% Confidence Interval: [NA, NA]
+#> Execution time (H:M:S): 00:14:49
 
 # }
 ```

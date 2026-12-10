@@ -493,15 +493,15 @@ summary(out)   # extra information
 #> $sessionInfo
 #> ─ Session info ───────────────────────────────────────────────────────────────
 #>  setting  value
-#>  version  R version 4.6.1 (2026-06-24)
-#>  os       Ubuntu 24.04.5 LTS
+#>  version  R version 4.6.2 (2026-10-29)
+#>  os       Ubuntu 26.04.1 LTS
 #>  system   x86_64, linux-gnu
 #>  ui       X11
 #>  language en
 #>  collate  C
 #>  ctype    C.UTF-8
 #>  tz       UTC
-#>  date     2026-10-21
+#>  date     2026-12-10
 #>  pandoc   3.8.3 @ /opt/hostedtoolcache/pandoc/3.8.3/x64/ (via rmarkdown)
 #>  quarto   NA
 #> 
@@ -510,25 +510,26 @@ summary(out)   # extra information
 #>  abind          1.4-8    2024-09-12 [1] RSPM
 #>  askpass        1.2.1    2024-10-04 [1] RSPM
 #>  audio          0.1-12   2025-12-15 [1] RSPM
-#>  beepr          2.0      2024-07-06 [1] RSPM
+#>  beepr          2.0.1    2026-11-06 [1] RSPM
 #>  brio           1.1.5    2024-04-24 [1] RSPM
 #>  bslib          0.12.0   2026-08-04 [1] RSPM
 #>  cachem         1.1.0    2024-05-16 [1] RSPM
 #>  car            3.1-5    2026-02-03 [1] RSPM
 #>  carData        3.0-6    2026-01-30 [1] RSPM
-#>  class          7.3-23   2025-01-01 [3] CRAN (R 4.6.1)
+#>  charport       0.3.0    2026-11-27 [1] RSPM
+#>  class          7.3-24   2026-08-03 [3] CRAN (R 4.6.2)
 #>  cli            3.6.6    2026-04-09 [1] RSPM
 #>  clipr          0.8.1    2026-05-25 [1] RSPM
 #>  cocor          1.1-4    2022-06-28 [1] RSPM
-#>  codetools      0.2-20   2024-03-31 [3] CRAN (R 4.6.1)
-#>  curl           8.1.0    2026-10-14 [1] RSPM
+#>  codetools      0.2-20   2024-03-31 [3] CRAN (R 4.6.2)
+#>  curl           8.2.0    2026-11-23 [1] RSPM
 #>  data.table     1.18.6.1 2026-08-24 [1] RSPM
 #>  desc           1.4.3    2023-12-10 [1] RSPM
 #>  digest         0.6.39   2025-11-19 [1] RSPM
 #>  downlit        0.4.5    2025-11-14 [1] RSPM
 #>  dplyr          1.2.1    2026-04-03 [1] RSPM
 #>  e1071          1.7-17   2025-12-18 [1] RSPM
-#>  EnvStats       3.1.0    2025-04-24 [1] RSPM
+#>  EnvStats       4.0.0    2026-11-29 [1] RSPM
 #>  evaluate       1.0.5    2025-08-27 [1] RSPM
 #>  fansi          1.0.7    2025-11-19 [1] RSPM
 #>  farver         2.1.2    2024-05-13 [1] RSPM
@@ -536,10 +537,10 @@ summary(out)   # extra information
 #>  fontawesome    0.5.3    2024-11-16 [1] RSPM
 #>  Formula        1.2-6    2026-08-03 [1] RSPM
 #>  fs             2.1.0    2026-04-18 [1] RSPM
-#>  future         1.80.0   2026-10-16 [1] RSPM
+#>  future         1.83.0   2026-12-05 [1] RSPM
 #>  future.apply   1.21.0   2026-10-16 [1] RSPM
 #>  generics       0.1.4    2025-05-09 [1] RSPM
-#>  ggplot2        4.0.3    2026-04-22 [1] RSPM
+#>  ggplot2        4.0.5    2026-12-03 [1] RSPM
 #>  globals        0.20.0   2026-10-11 [1] RSPM
 #>  glue           1.8.1    2026-04-17 [1] RSPM
 #>  gtable         0.3.6    2024-10-25 [1] RSPM
@@ -550,17 +551,17 @@ summary(out)   # extra information
 #>  jquerylib      0.1.4    2021-04-26 [1] RSPM
 #>  jsonlite       2.0.0    2025-03-27 [1] RSPM
 #>  knitr          1.52     2026-09-06 [1] RSPM
-#>  lavaan         0.7-3    2026-10-08 [1] RSPM
+#>  lavaan         0.7-4    2026-12-05 [1] RSPM
 #>  lifecycle      1.0.5    2026-01-08 [1] RSPM
 #>  listenv        1.1.0    2026-10-04 [1] RSPM
 #>  magrittr       2.0.5    2026-04-04 [1] RSPM
 #>  memoise        2.0.1    2021-11-26 [1] RSPM
-#>  mirai          2.7.3    2026-09-24 [1] RSPM
+#>  mirai          2.7.4    2026-11-02 [1] RSPM
 #>  mnormt         2.1.2    2026-01-27 [1] RSPM
-#>  nanonext       1.10.3   2026-09-23 [1] RSPM
-#>  openssl        2.4.2    2026-06-09 [1] RSPM
-#>  otel           0.2.0    2025-08-29 [1] RSPM
-#>  parallelly     1.48.0   2026-06-29 [1] RSPM
+#>  nanonext       1.10.4   2026-10-30 [1] RSPM
+#>  openssl        3.0.0    2026-12-07 [1] RSPM
+#>  otel           0.3.0    2026-11-07 [1] RSPM
+#>  parallelly     1.50.0   2026-10-31 [1] RSPM
 #>  pbapply        1.7-5    2026-09-01 [1] RSPM
 #>  pbivnorm       0.6.0    2015-01-23 [1] RSPM
 #>  pillar         1.11.1   2025-09-17 [1] RSPM
@@ -570,7 +571,7 @@ summary(out)   # extra information
 #>  progressr      1.1.0    2026-10-18 [1] RSPM
 #>  proxy          0.4-29   2025-12-29 [1] RSPM
 #>  purrr          1.2.2    2026-04-10 [1] RSPM
-#>  qs2            0.3.1    2026-08-21 [1] RSPM
+#>  qs2            0.5.0    2026-11-28 [1] RSPM
 #>  quadprog       1.5-8    2019-11-20 [1] RSPM
 #>  R.methodsS3    1.8.2    2022-06-13 [1] RSPM
 #>  R.oo           1.27.1   2025-05-02 [1] RSPM
@@ -582,16 +583,15 @@ summary(out)   # extra information
 #>  RcppParallel   6.2.1    2026-08-27 [1] RSPM
 #>  rlang          1.3.0    2026-07-05 [1] RSPM
 #>  rmarkdown      2.32     2026-09-01 [1] RSPM
-#>  S7             0.2.2    2026-04-22 [1] RSPM
-#>  sass           0.4.10   2025-04-11 [1] RSPM
+#>  S7             1.0.1    2026-12-04 [1] RSPM
+#>  sass           0.5.0    2026-11-20 [1] RSPM
 #>  scales         1.4.0    2025-04-24 [1] RSPM
 #>  sessioninfo    1.2.4    2026-06-04 [1] RSPM
 #>  SimDesign    * 2.28     2026-10-06 [1] RSPM
-#>  Spower       * 0.7.1    2026-10-21 [1] local
-#>  stringfish     0.19.2   2026-08-04 [1] RSPM
-#>  systemfonts    1.3.2    2026-03-05 [1] RSPM
+#>  Spower       * 0.7.1    2026-12-10 [1] local
+#>  systemfonts    1.3.5    2026-12-03 [1] RSPM
 #>  testthat       3.3.2    2026-01-11 [1] RSPM
-#>  textshaping    1.0.5    2026-03-06 [1] RSPM
+#>  textshaping    1.1.0    2026-11-20 [1] RSPM
 #>  tibble         3.3.1    2026-01-11 [1] RSPM
 #>  tidyr          1.3.2    2025-12-19 [1] RSPM
 #>  tidyselect     1.2.1    2024-03-11 [1] RSPM
@@ -599,13 +599,13 @@ summary(out)   # extra information
 #>  viridisLite    0.4.3    2026-02-04 [1] RSPM
 #>  whisker        0.4.1    2022-12-05 [1] RSPM
 #>  withr          3.0.3    2026-06-19 [1] RSPM
-#>  xfun           0.62     2026-10-16 [1] RSPM
+#>  xfun           0.63     2026-11-30 [1] RSPM
 #>  xml2           1.6.0    2026-06-22 [1] RSPM
 #>  yaml           2.3.12   2025-12-10 [1] RSPM
 #> 
 #>  [1] /home/runner/work/_temp/Library
-#>  [2] /opt/R/4.6.1/lib/R/site-library
-#>  [3] /opt/R/4.6.1/lib/R/library
+#>  [2] /opt/R/4.6.2/lib/R/site-library
+#>  [3] /opt/R/4.6.2/lib/R/library
 #>  * ── Packages attached to the search path.
 #> 
 #> ──────────────────────────────────────────────────────────────────────────────
@@ -621,10 +621,10 @@ summary(out)   # extra information
 #> [1] 1
 #> 
 #> $date_completed
-#> [1] Wed Oct 21 19:26:39 2026
+#> [1] Thu Dec 10 02:47:41 2026
 #> 
 #> $total_elapsed_time
-#> [1] 2.76s
+#> [1] 1.30s
 #> 
 #> $fixed_objects
 #> $fixed_objects$sig.level
@@ -640,7 +640,7 @@ summary(out)   # extra information
 #> character(0)
 #> 
 #> $fixed_objects$parent_frame
-#> <environment: 0x556224258750>
+#> <environment: 0x557414e5bdd0>
 #> 
 #> 
 #> $SEED_history
@@ -679,7 +679,7 @@ out   # as though it were stored from Spower()
 #> 
 #> Estimate of power: 0.702
 #> 95% Confidence Interval: [0.697, 0.707]
-#> Execution time (H:M:S): 00:00:05
+#> Execution time (H:M:S): 00:00:02
 
 # Same as above, but executed with multiple cores (not run)
 p_t.test(n = 50, d = .5) |>
@@ -696,7 +696,7 @@ p_t.test(n = 50, d = .5) |>
 #> 
 #> Estimate of power: 0.698
 #> 95% Confidence Interval: [0.692, 0.703]
-#> Execution time (H:M:S): 00:00:06
+#> Execution time (H:M:S): 00:00:03
 
 # Solve N to get .80 power (a priori power analysis)
 p_t.test(n = interval(2,500), d = .5) |> Spower(power=.8) -> out
@@ -718,7 +718,7 @@ summary(out)  # extra information
 #> [1] TRUE
 #> 
 #> $time
-#> [1] 20.41s
+#> [1] 11.59s
 #> 
 #> $iterations
 #> [1] 97
@@ -758,7 +758,7 @@ p_t.test(n = NA, d = .5) |> Spower(power=.8, interval=c(2,500))
 #> 
 #> Estimate of n: 64.1
 #> 95% Confidence Interval: [63.2, 65.0]
-#> Execution time (H:M:S): 00:00:18
+#> Execution time (H:M:S): 00:00:09
 
 # same as above, but in parallel with 2 cores
 out.par <- p_t.test(n = interval(2,500), d = .5) |>
@@ -781,7 +781,7 @@ summary(out.par)
 #> [1] FALSE
 #> 
 #> $time
-#> [1] 44.95s
+#> [1] 33.28s
 #> 
 #> $iterations
 #> [1] 150
@@ -834,9 +834,9 @@ p_t.test(n = interval(2,500), d = .5) |>
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA   0.5      0.05   0.8
 #> 
-#> Estimate of n: 63.5
-#> 95% Confidence Interval: [62.9, 64.1]
-#> Execution time (H:M:S): 00:01:02
+#> Estimate of n: 63.7
+#> 95% Confidence Interval: [63.3, 64.2]
+#> Execution time (H:M:S): 00:01:01
 
 # Similar to above for precision improvements, however letting
 #  the root solver continue searching from an early search history.
@@ -854,9 +854,9 @@ p_t.test(n = interval(2,500), d = .5) |>
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA   0.5      0.05   0.8
 #> 
-#> Estimate of n: 63.7
-#> 95% Confidence Interval: [63.1, 64.4]
-#> Execution time (H:M:S): 00:00:16
+#> Estimate of n: 63.4
+#> 95% Confidence Interval: [62.8, 64.1]
+#> Execution time (H:M:S): 00:00:06
 
 # Solve d to get .80 power (sensitivity power analysis)
 p_t.test(n = 50, d = interval(.1, 2)) |> Spower(power=.8)
@@ -870,9 +870,9 @@ p_t.test(n = 50, d = interval(.1, 2)) |> Spower(power=.8)
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    50    NA      0.05   0.8
 #> 
-#> Estimate of d: 0.567
-#> 95% Confidence Interval: [0.564, 0.570]
-#> Execution time (H:M:S): 00:00:17
+#> Estimate of d: 0.564
+#> 95% Confidence Interval: [0.560, 0.567]
+#> Execution time (H:M:S): 00:00:09
 pwr::pwr.t.test(n=50, power=.80) # compare
 #> 
 #>      Two-sample t test power calculation 
@@ -899,9 +899,9 @@ p_t.test(n = 50, d = .5) |> Spower(power=.80, sig.level=NA)
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    50   0.5        NA   0.8
 #> 
-#> Estimate of sig.level: 0.102
-#> 95% Confidence Interval: [0.099, 0.105]
-#> Execution time (H:M:S): 00:00:20
+#> Estimate of sig.level: 0.100
+#> 95% Confidence Interval: [0.099, 0.102]
+#> Execution time (H:M:S): 00:00:11
 
 # Solve beta/alpha ratio to specific error trade-off constant
 #   (compromise power analysis)
@@ -921,12 +921,12 @@ with(out, (1-power)/sig.level)   # solved ratio
 #>   <dbl> <dbl>     <dbl> <lgl>      <dbl>
 #> 1    50   0.5        NA NA             4
 #> 
-#> Estimate of Type I error rate (alpha/sig.level): 0.066
-#> 95% Confidence Interval: [0.061, 0.071]
+#> Estimate of Type I error rate (alpha/sig.level): 0.065
+#> 95% Confidence Interval: [0.060, 0.070]
 #> 
-#> Estimate of power (1-beta): 0.736
-#> 95% Confidence Interval: [0.728, 0.745]
-#> Execution time (H:M:S): 00:00:02
+#> Estimate of power (1-beta): 0.740
+#> 95% Confidence Interval: [0.731, 0.748]
+#> Execution time (H:M:S): 00:00:01
 with(out2, (1-power)/sig.level)   # solved ratio
 #> [1] 4
 
@@ -957,9 +957,9 @@ curve(dprior, -1, 2, main=expression(d %~% N(0.5, 1/8)),
 # For Spower, define prior sampler for specific parameter(s)
 d_prior <- function() rnorm(1, mean=.5, sd=1/8)
 d_prior(); d_prior(); d_prior()
-#> [1] 0.5637772
-#> [1] 0.4742318
-#> [1] 0.5392438
+#> [1] 0.507658
+#> [1] 0.3952496
+#> [1] 0.45378
 
 # Replace d constant with d_prior to compute expected power
 p_t.test(n = 50, d = d_prior()) |> Spower()
@@ -1017,7 +1017,7 @@ p_my_t.test(n = interval(2,500), d = .5, n2_n1=2) |>
 
 # total sample size required
 with(out, ceiling(n) + ceiling(n * 2))
-#> [1] 150
+#> [1] 152
 
 # Solve N to get .80 power (a priori power analysis), assuming
 #   equal variances, group2 2x as large as group1, large skewness
@@ -1026,7 +1026,7 @@ p_my_t.test(n = interval(30,100), d=.5, var.equal=TRUE, n2_n1=2, df=3) |>
 
 # total sample size required
 with(out2, ceiling(n) + ceiling(n * 2))
-#> [1] 146
+#> [1] 147
 
 # prospective power, can be used to extract the adjacent information
 p_my_t.test(n = 100, d = .5) |> Spower() -> post
@@ -1045,9 +1045,9 @@ ci_ind.t.test <- function(n, d, psi0=0, conf.level=.95){
 
 # returns logical
 ci_ind.t.test(n=100, d=.2)
-#> [1] TRUE
-ci_ind.t.test(n=100, d=.2)
 #> [1] FALSE
+ci_ind.t.test(n=100, d=.2)
+#> [1] TRUE
 
 # simulated prospective power
 ci_ind.t.test(n=100, d=.2) |> Spower()
@@ -1061,9 +1061,9 @@ ci_ind.t.test(n=100, d=.2) |> Spower()
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1   100   0.2      0.05 NA   
 #> 
-#> Estimate of power: 0.289
-#> 95% Confidence Interval: [0.280, 0.298]
-#> Execution time (H:M:S): 00:00:02
+#> Estimate of power: 0.282
+#> 95% Confidence Interval: [0.273, 0.290]
+#> Execution time (H:M:S): 00:00:01
 
 # compare to pwr package
 pwr::pwr.t.test(n=100, d=.2)
@@ -1095,7 +1095,7 @@ ci_equiv.t.test <- function(n, d, tol, conf.level=.95){
 
 # evaluate if CI is within tolerable interval (tol)
 ci_equiv.t.test(n=1000, d=.2, tol=c(.1, .3))
-#> [1] TRUE
+#> [1] FALSE
 
 # simulated prospective power
 ci_equiv.t.test(n=1000, d=.2, tol=c(.1, .3)) |> Spower()
@@ -1110,9 +1110,9 @@ ci_equiv.t.test(n=1000, d=.2, tol=c(.1, .3)) |> Spower()
 #>   <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1  1000   0.2   0.1      0.05 NA   
 #> 
-#> Estimate of power: 0.213
-#> 95% Confidence Interval: [0.205, 0.221]
-#> Execution time (H:M:S): 00:00:04
+#> Estimate of power: 0.209
+#> 95% Confidence Interval: [0.201, 0.217]
+#> Execution time (H:M:S): 00:00:02
 
 # higher power with larger N (more precision) or wider tol interval
 ci_equiv.t.test(n=2000, d=.2, tol=c(.1, .3)) |> Spower()
@@ -1127,9 +1127,9 @@ ci_equiv.t.test(n=2000, d=.2, tol=c(.1, .3)) |> Spower()
 #>   <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1  2000   0.2   0.1      0.05 NA   
 #> 
-#> Estimate of power: 0.774
-#> 95% Confidence Interval: [0.766, 0.782]
-#> Execution time (H:M:S): 00:00:05
+#> Estimate of power: 0.768
+#> 95% Confidence Interval: [0.760, 0.776]
+#> Execution time (H:M:S): 00:00:02
 ci_equiv.t.test(n=1000, d=.2, tol=c(.1, .5)) |> Spower()
 #> Warning: number of items to replace is not a multiple of replacement length
 #> 
@@ -1142,9 +1142,9 @@ ci_equiv.t.test(n=1000, d=.2, tol=c(.1, .5)) |> Spower()
 #>   <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1  1000   0.2   0.1      0.05 NA   
 #> 
-#> Estimate of power: 0.603
-#> 95% Confidence Interval: [0.594, 0.613]
-#> Execution time (H:M:S): 00:00:04
+#> Estimate of power: 0.610
+#> 95% Confidence Interval: [0.600, 0.619]
+#> Execution time (H:M:S): 00:00:02
 
 ####
 # superiority test (one-tailed)
@@ -1167,8 +1167,8 @@ ci_equiv.t.test(n=1000, d=.2, tol=c(.1, Inf), conf.level=.90) |>
 #> 1  1000   0.2   0.1        0.9      0.05 NA   
 #> 
 #> Estimate of power: 0.718
-#> 95% Confidence Interval: [0.709, 0.727]
-#> Execution time (H:M:S): 00:00:04
+#> 95% Confidence Interval: [0.709, 0.726]
+#> Execution time (H:M:S): 00:00:02
 
 # higher LB means greater requirement for defining superiority (less power)
 ci_equiv.t.test(n=1000, d=.2, tol=c(.15, Inf), conf.level=.90) |>
@@ -1184,9 +1184,9 @@ ci_equiv.t.test(n=1000, d=.2, tol=c(.15, Inf), conf.level=.90) |>
 #>   <dbl> <dbl> <dbl>      <dbl>     <dbl> <lgl>
 #> 1  1000   0.2  0.15        0.9      0.05 NA   
 #> 
-#> Estimate of power: 0.306
-#> 95% Confidence Interval: [0.297, 0.315]
-#> Execution time (H:M:S): 00:00:04
+#> Estimate of power: 0.302
+#> 95% Confidence Interval: [0.293, 0.311]
+#> Execution time (H:M:S): 00:00:01
 
 # }
 
@@ -1326,12 +1326,12 @@ p_t.test() |> SpowerCurve(n=c(30, 90, 270, 550),
 build <- ggplot_build(last_plot())
 build
 #> <ggplot2::ggplot_built>
-#>  @ data  :List of 3
+#>  @ data  : List of 3
 #>  .. $ :'data.frame': 12 obs. of  12 variables:
-#>  ..  ..$ ymin       : num [1:12] 0.0981 0.2436 0.6301 0.8925 0.4644 ...
-#>  ..  ..$ ymax       : num [1:12] 0.123 0.278 0.668 0.916 0.504 ...
+#>  ..  ..$ ymin       : num [1:12] 0.11 0.237 0.617 0.906 0.458 ...
+#>  ..  ..$ ymax       : num [1:12] 0.136 0.271 0.655 0.928 0.498 ...
 #>  ..  ..$ x          : num [1:12] 30 90 270 550 30 90 270 550 30 90 ...
-#>  ..  ..$ y          : num [1:12] 0.0981 0.2436 0.6301 0.8925 0.4644 ...
+#>  ..  ..$ y          : num [1:12] 0.11 0.237 0.617 0.906 0.458 ...
 #>  ..  ..$ colour     : chr [1:12] "#F8766D" "#F8766D" "#F8766D" "#F8766D" ...
 #>  ..  ..$ fill       : chr [1:12] "#F8766D" "#F8766D" "#F8766D" "#F8766D" ...
 #>  ..  ..$ PANEL      : Factor w/ 1 level "1": 1 1 1 1 1 1 1 1 1 1 ...
@@ -1342,7 +1342,7 @@ build
 #>  ..  ..$ alpha      : num [1:12] 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 ...
 #>  .. $ :'data.frame': 12 obs. of  10 variables:
 #>  ..  ..$ x          : num [1:12] 30 90 270 550 30 90 270 550 30 90 ...
-#>  ..  ..$ y          : num [1:12] 0.11 0.261 0.649 0.904 0.484 ...
+#>  ..  ..$ y          : num [1:12] 0.123 0.254 0.636 0.917 0.478 ...
 #>  ..  ..$ colour     : chr [1:12] "#F8766D" "#F8766D" "#F8766D" "#F8766D" ...
 #>  ..  ..$ fill       : chr [1:12] "#F8766D" "#F8766D" "#F8766D" "#F8766D" ...
 #>  ..  ..$ PANEL      : Factor w/ 1 level "1": 1 1 1 1 1 1 1 1 1 1 ...
@@ -1353,7 +1353,7 @@ build
 #>  ..  ..$ alpha      : logi [1:12] NA NA NA NA NA NA ...
 #>  .. $ :'data.frame': 12 obs. of  10 variables:
 #>  ..  ..$ x     : num [1:12] 30 90 270 550 30 90 270 550 30 90 ...
-#>  ..  ..$ y     : num [1:12] 0.11 0.261 0.649 0.904 0.484 ...
+#>  ..  ..$ y     : num [1:12] 0.123 0.254 0.636 0.917 0.478 ...
 #>  ..  ..$ colour: chr [1:12] "#F8766D" "#F8766D" "#F8766D" "#F8766D" ...
 #>  ..  ..$ fill  : chr [1:12] "#F8766D" "#F8766D" "#F8766D" "#F8766D" ...
 #>  ..  ..$ PANEL : Factor w/ 1 level "1": 1 1 1 1 1 1 1 1 1 1 ...
@@ -1363,7 +1363,7 @@ build
 #>  ..  ..$ size  : num [1:12] 1.5 1.5 1.5 1.5 1.5 1.5 1.5 1.5 1.5 1.5 ...
 #>  ..  ..$ alpha : logi [1:12] NA NA NA NA NA NA ...
 #>  ..  ..$ stroke: num [1:12] 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 ...
-#>  @ layout:Classes 'Layout', 'ggproto', 'gg' <ggproto object: Class Layout, gg>
+#>  @ layout: Classes 'Layout', 'ggproto', 'gg' <ggproto object: Class Layout, gg>
 #>     coord: <ggproto object: Class CoordCartesian, Coord, gg>
 #>         aspect: function
 #>         backtransform_range: function
@@ -1434,16 +1434,16 @@ build
 #>     train_position: function
 #>     super:  <ggproto object: Class Layout, gg> 
 #>  @ plot  : <ggplot2::ggplot>
-#>  .. @ data       :'data.frame':  12 obs. of  8 variables:
+#>  .. @ data       : 'data.frame': 12 obs. of  8 variables:
 #>  .. .. $ n        : num  30 90 270 550 30 90 270 550 30 90 ...
 #>  .. .. $ d        : Factor w/ 3 levels "0.2","0.5","0.8": 1 1 1 1 2 2 2 2 3 3 ...
 #>  .. .. $ sig.level: num  0.05 0.05 0.05 0.05 0.05 0.05 0.05 0.05 0.05 0.05 ...
-#>  .. .. $ power    : num  0.11 0.261 0.649 0.904 0.484 ...
-#>  .. .. $ CI_2.5   : num  0.0981 0.2436 0.6301 0.8925 0.4644 ...
-#>  .. .. $ CI_97.5  : num  0.123 0.278 0.668 0.916 0.504 ...
-#>  .. .. $ CI.low   : num  0.0981 0.2436 0.6301 0.8925 0.4644 ...
-#>  .. .. $ CI.high  : num  0.123 0.278 0.668 0.916 0.504 ...
-#>  .. @ layers     :List of 3
+#>  .. .. $ power    : num  0.123 0.254 0.636 0.917 0.478 ...
+#>  .. .. $ CI_2.5   : num  0.11 0.237 0.617 0.906 0.458 ...
+#>  .. .. $ CI_97.5  : num  0.136 0.271 0.655 0.928 0.498 ...
+#>  .. .. $ CI.low   : num  0.11 0.237 0.617 0.906 0.458 ...
+#>  .. .. $ CI.high  : num  0.136 0.271 0.655 0.928 0.498 ...
+#>  .. @ layers     : List of 3
 #>  .. .. $ geom_ribbon:Classes 'LayerInstance', 'Layer', 'ggproto', 'gg' <ggproto object: Class LayerInstance, Layer, gg>
 #>     aes_params: list
 #>     compute_aesthetics: function
@@ -1657,7 +1657,7 @@ build
 #>         super:  <ggproto object: Class Stat, gg>
 #>     stat_params: list
 #>     super:  <ggproto object: Class Layer, gg> 
-#>  .. @ scales     :Classes 'ScalesList', 'ggproto', 'gg' <ggproto object: Class ScalesList, gg>
+#>  .. @ scales     : Classes 'ScalesList', 'ggproto', 'gg' <ggproto object: Class ScalesList, gg>
 #>     add: function
 #>     add_defaults: function
 #>     add_missing: function
@@ -1675,7 +1675,7 @@ build
 #>     train_df: function
 #>     transform_df: function
 #>     super:  <ggproto object: Class ScalesList, gg> 
-#>  .. @ guides     :Classes 'Guides', 'ggproto', 'gg' <ggproto object: Class Guides, gg>
+#>  .. @ guides     : Classes 'Guides', 'ggproto', 'gg' <ggproto object: Class Guides, gg>
 #>     add: function
 #>     aesthetics: colour
 #>     assemble: function
@@ -1723,16 +1723,17 @@ build
 #>     train: function
 #>     update_params: function
 #>     super:  <ggproto object: Class Guides, gg> 
-#>  .. @ mapping    : <ggplot2::mapping> List of 4
+#>  .. @ mapping    : <ggplot2::mapping>List of 4
 #>  .. .. $ x     : language ~.data[["n"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55622ae5a460> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55741ae88890> 
 #>  .. .. $ y     : language ~power
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55622ae5a460> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55741ae88890> 
 #>  .. .. $ colour: language ~.data[["d"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55622ae5a460> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55741ae88890> 
 #>  .. .. $ fill  : language ~.data[["d"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55622ae5a460> 
-#>  .. @ theme      : <theme> List of 144
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55741ae88890> 
+#>  .. .. - attr(*, "class")= chr [1:2] "uneval" "gg"
+#>  .. @ theme      : <theme>List of 144
 #>  .. .. $ line                            : <ggplot2::element_line>
 #>  .. ..  ..@ colour       : chr "black"
 #>  .. ..  ..@ linewidth    : num 0.5
@@ -1761,7 +1762,8 @@ build
 #>  .. ..  ..@ vjust        : num 0.5
 #>  .. ..  ..@ angle        : num 0
 #>  .. ..  ..@ lineheight   : num 0.9
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 0 0 0
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 0points 0points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : logi FALSE
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ title                           : <ggplot2::element_text>
@@ -1809,7 +1811,8 @@ build
 #>  .. ..  ..@ fill       : NULL
 #>  .. .. $ spacing                         : 'simpleUnit' num 5.5points
 #>  .. ..  ..- attr(*, "unit")= int 8
-#>  .. .. $ margins                         : <ggplot2::margin> num [1:4] 5.5 5.5 5.5 5.5
+#>  .. .. $ margins                         : <ggplot2::margin> 'simpleUnit' num [1:4] 5.5points 5.5points 5.5points 5.5points
+#>  .. .. .. - attr(*, "unit")= int 8
 #>  .. .. $ aspect.ratio                    : NULL
 #>  .. .. $ axis.title                      : NULL
 #>  .. .. $ axis.title.x                    : <ggplot2::element_text>
@@ -1824,7 +1827,8 @@ build
 #>  .. ..  ..@ vjust        : num 1
 #>  .. ..  ..@ angle        : NULL
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 2.75 0 0 0
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 2.75points 0points 0points 0points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.title.x.top                : <ggplot2::element_text>
@@ -1839,7 +1843,8 @@ build
 #>  .. ..  ..@ vjust        : num 0
 #>  .. ..  ..@ angle        : NULL
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 0 2.75 0
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 2.75points 0points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.title.x.bottom             : NULL
@@ -1855,7 +1860,8 @@ build
 #>  .. ..  ..@ vjust        : num 1
 #>  .. ..  ..@ angle        : num 90
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 2.75 0 0
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 2.75points 0points 0points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.title.y.left               : NULL
@@ -1871,7 +1877,8 @@ build
 #>  .. ..  ..@ vjust        : num 1
 #>  .. ..  ..@ angle        : num -90
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 0 0 2.75
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 0points 2.75points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.text                       : <ggplot2::element_text>
@@ -1901,7 +1908,8 @@ build
 #>  .. ..  ..@ vjust        : num 1
 #>  .. ..  ..@ angle        : NULL
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 2.2 0 0 0
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 2.2points 0points 0points 0points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.text.x.top                 : <ggplot2::element_text>
@@ -1916,7 +1924,8 @@ build
 #>  .. ..  ..@ vjust        : num 0
 #>  .. ..  ..@ angle        : NULL
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 0 2.2 0
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 2.2points 0points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.text.x.bottom              : NULL
@@ -1932,7 +1941,8 @@ build
 #>  .. ..  ..@ vjust        : NULL
 #>  .. ..  ..@ angle        : NULL
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 2.2 0 0
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 2.2points 0points 0points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.text.y.left                : NULL
@@ -1948,7 +1958,8 @@ build
 #>  .. ..  ..@ vjust        : NULL
 #>  .. ..  ..@ angle        : NULL
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 0 0 2.2
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 0points 2.2points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.text.theta                 : NULL
@@ -1964,7 +1975,8 @@ build
 #>  .. ..  ..@ vjust        : NULL
 #>  .. ..  ..@ angle        : NULL
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 2.2 0 2.2
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 2.2points 0points 2.2points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.ticks                      : <ggplot2::element_line>
@@ -2084,9 +2096,10 @@ build
 #>  .. .. $ legend.justification.right      : NULL
 #>  .. .. $ legend.justification.inside     : NULL
 #>  .. ..  [list output truncated]
+#>  .. .. - attr(*, "class")= chr "gg"
 #>  .. .. @ complete: logi TRUE
 #>  .. .. @ validate: logi TRUE
-#>  .. @ coordinates:Classes 'CoordCartesian', 'Coord', 'ggproto', 'gg' <ggproto object: Class CoordCartesian, Coord, gg>
+#>  .. @ coordinates: Classes 'CoordCartesian', 'Coord', 'ggproto', 'gg' <ggproto object: Class CoordCartesian, Coord, gg>
 #>     aspect: function
 #>     backtransform_range: function
 #>     clip: on
@@ -2114,7 +2127,7 @@ build
 #>     train_panel_guides: function
 #>     transform: function
 #>     super:  <ggproto object: Class CoordCartesian, Coord, gg> 
-#>  .. @ facet      :Classes 'FacetNull', 'Facet', 'ggproto', 'gg' <ggproto object: Class FacetNull, Facet, gg>
+#>  .. @ facet      : Classes 'FacetNull', 'Facet', 'ggproto', 'gg' <ggproto object: Class FacetNull, Facet, gg>
 #>     attach_axes: function
 #>     attach_strips: function
 #>     compute_layout: function
@@ -2137,7 +2150,7 @@ build
 #>     train_scales: function
 #>     vars: function
 #>     super:  <ggproto object: Class FacetNull, Facet, gg> 
-#>  .. @ layout     :Classes 'Layout', 'ggproto', 'gg' <ggproto object: Class Layout, gg>
+#>  .. @ layout     : Classes 'Layout', 'ggproto', 'gg' <ggproto object: Class Layout, gg>
 #>     coord: NULL
 #>     coord_params: list
 #>     facet: NULL
@@ -2158,7 +2171,7 @@ build
 #>     setup_panel_params: function
 #>     train_position: function
 #>     super:  <ggproto object: Class Layout, gg> 
-#>  .. @ labels     : <ggplot2::labels> List of 8
+#>  .. @ labels     : <ggplot2::labels>List of 8
 #>  .. .. $ title : chr "Power Curve"
 #>  .. .. $ ymin  : chr "CI.low"
 #>  .. .. $ ymax  : chr "CI.high"
@@ -2167,18 +2180,19 @@ build
 #>  .. .. $ colour: chr "d"
 #>  .. .. $ fill  : chr "d"
 #>  .. .. $ alt   : chr ""
+#>  .. .. - attr(*, "class")= chr "gg"
 #>  .. @ meta       : list()
-#>  .. @ plot_env   :<environment: 0x55622ae5a460> 
+#>  .. @ plot_env   : <environment: 0x55741ae88890> 
 
 df <- build$plot$data
 head(df)
-#>     n   d sig.level  power     CI_2.5   CI_97.5     CI.low   CI.high
-#> 1  30 0.2      0.05 0.1104 0.09811543 0.1226846 0.09811543 0.1226846
-#> 2  90 0.2      0.05 0.2608 0.24358873 0.2780113 0.24358873 0.2780113
-#> 3 270 0.2      0.05 0.6488 0.63008841 0.6675116 0.63008841 0.6675116
-#> 4 550 0.2      0.05 0.9040 0.89245224 0.9155478 0.89245224 0.9155478
-#> 5  30 0.5      0.05 0.4840 0.46441040 0.5035896 0.46441040 0.5035896
-#> 6  90 0.5      0.05 0.9188 0.90809303 0.9295070 0.90809303 0.9295070
+#>     n   d sig.level  power    CI_2.5   CI_97.5    CI.low   CI.high
+#> 1  30 0.2      0.05 0.1232 0.1103165 0.1360835 0.1103165 0.1360835
+#> 2  90 0.2      0.05 0.2540 0.2369366 0.2710634 0.2369366 0.2710634
+#> 3 270 0.2      0.05 0.6360 0.6171393 0.6548607 0.6171393 0.6548607
+#> 4 550 0.2      0.05 0.9172 0.9063975 0.9280025 0.9063975 0.9280025
+#> 5  30 0.5      0.05 0.4780 0.4584193 0.4975807 0.4584193 0.4975807
+#> 6  90 0.5      0.05 0.9232 0.9127623 0.9336377 0.9127623 0.9336377
 ggplot(df, aes(n, power, linetype=d)) + geom_line()
 
 
@@ -2205,8 +2219,8 @@ nbatch
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    30   0.2      0.05 NA   
 #> 
-#> Estimate of power: 0.104
-#> 95% Confidence Interval: [0.085, 0.123]
+#> Estimate of power: 0.107
+#> 95% Confidence Interval: [0.088, 0.126]
 #> Execution time (H:M:S): 00:00:00
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -2218,8 +2232,8 @@ nbatch
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    90   0.2      0.05 NA   
 #> 
-#> Estimate of power: 0.259
-#> 95% Confidence Interval: [0.232, 0.286]
+#> Estimate of power: 0.269
+#> 95% Confidence Interval: [0.242, 0.296]
 #> Execution time (H:M:S): 00:00:00
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -2231,8 +2245,8 @@ nbatch
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1   270   0.2      0.05 NA   
 #> 
-#> Estimate of power: 0.610
-#> 95% Confidence Interval: [0.580, 0.640]
+#> Estimate of power: 0.609
+#> 95% Confidence Interval: [0.579, 0.639]
 #> Execution time (H:M:S): 00:00:00
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -2244,15 +2258,15 @@ nbatch
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1   550   0.2      0.05 NA   
 #> 
-#> Estimate of power: 0.902
-#> 95% Confidence Interval: [0.884, 0.920]
+#> Estimate of power: 0.905
+#> 95% Confidence Interval: [0.887, 0.923]
 #> Execution time (H:M:S): 00:00:00
 as.data.frame(nbatch)
-#>     n   d sig.level power    CI_2.5   CI_97.5
-#> 1  30 0.2      0.05 0.104 0.0850801 0.1229199
-#> 2  90 0.2      0.05 0.259 0.2318477 0.2861523
-#> 3 270 0.2      0.05 0.610 0.5797695 0.6402305
-#> 4 550 0.2      0.05 0.902 0.8835726 0.9204274
+#>     n   d sig.level power     CI_2.5   CI_97.5
+#> 1  30 0.2      0.05 0.107 0.08784131 0.1261587
+#> 2  90 0.2      0.05 0.269 0.24151581 0.2964842
+#> 3 270 0.2      0.05 0.609 0.57875559 0.6392444
+#> 4 550 0.2      0.05 0.905 0.88682668 0.9231733
 
 # plot the results, but avoid further computations
 SpowerCurve(batch=nbatch)
