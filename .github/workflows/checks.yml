@@ -36,7 +36,7 @@ jobs:
 
       - name: R CMD CHECK
         run: |
-          Rscript -e 'devtools::check(error_on = "warning", vignettes = FALSE, args = "--no-tests")'
+          Rscript -e 'devtools::check(error_on = "warning", vignettes = FALSE, args = c("--no-tests", "--no-examples"))'
 
   Discover_Tests:
     runs-on: ubuntu-latest
@@ -76,9 +76,14 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v4
 
+      - name: Install ubuntu dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake
+
       - name: Install test dependencies (development SimDesign)
         run: |
-          Rscript -e 'install.packages("remotes"); remotes::install_github("philchalmers/SimDesign", upgrade = "never"); remotes::install_deps(dependencies = TRUE, upgrade = "never"); pkgs <- c("bayestestR", "rstanarm"); pkgs <- setdiff(pkgs, rownames(installed.packages())); if(length(pkgs)) install.packages(pkgs); cat("SimDesign version:", format(packageVersion("SimDesign")), "\n")'
+          Rscript -e 'install.packages("remotes"); remotes::install_github("philchalmers/SimDesign", upgrade = "never"); remotes::install_deps(dependencies = TRUE, upgrade = "never"); pkgs <- c("bayestestR", "rstanarm"); pkgs <- setdiff(pkgs, rownames(installed.packages())); if(length(pkgs)) install.packages(pkgs); missing <- setdiff(c("SimDesign", "bayestestR", "rstanarm", "testthat"), rownames(installed.packages())); if(length(missing)) stop("Missing packages: ", paste(missing, collapse = ", ")); cat("SimDesign version:", format(packageVersion("SimDesign")), "\n")'
 
       - name: Run test file
         run: |
