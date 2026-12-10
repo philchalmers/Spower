@@ -100,7 +100,7 @@
 #'
 SpowerCurve <- function(..., interval = NULL, power = NA,
 					   sig.level=.05, sig.direction = 'below', replications=2500, integer,
-					   plotCI=TRUE, plotly=TRUE, parallel = FALSE, cl = NULL,
+					   plotCI=TRUE, plotly=TRUE, parallel = FALSE, cl = NULL, packages = NULL,
 					   ncores = parallelly::availableCores(omit = 1L),
 					   predCI = 0.95, predCI.tol = .01, verbose = interactive(),
 					   check.interval=FALSE, maxiter=50, wait.time = NULL,
@@ -160,7 +160,7 @@ SpowerCurve <- function(..., interval = NULL, power = NA,
 			out[[i]] <- do.call(Spower, c(tmpexpr,
 										  list(power=power[i], sig.level=sig.level[i], beta_alpha=NULL,
 										  interval=interval, integer=integer, replications=replications,
-										  parallel=parallel, cl=cl, predCI=predCI, predCI.tol=predCI.tol,
+										  parallel=parallel, cl=cl, packages=packages, predCI=predCI, predCI.tol=predCI.tol,
 										  verbose=verbose, check.interval=check.interval, sig.direction=sig.direction,
 										  maxiter=maxiter, wait.time=wait.time, select=select, control=control)))
 		}
