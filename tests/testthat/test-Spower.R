@@ -31,6 +31,7 @@ test_that('Spower', {
 				   maxiter = 40, verbose=FALSE)
 	expect_class(out2, 'Spower')
 	expect_equal(out2$n, 31.76245, tolerance=.01)
+	expect_error(update(out2, sig.level=.10), 'only supports')
 
 	set.seed(42)
 	out <- Spower(p_t.test(n = 50, d = .5), beta_alpha = 2,
@@ -45,6 +46,16 @@ test_that('Spower', {
 	CI <- attr(out2, 'extra_info')$power.CI
 	expect_equal(unname(CI[1, ]), out2$power + qnorm(c(.025, .975)) *
 				 	sqrt(out2$power * (1 - out2$power) / out2$REPLICATIONS))
+
+	# update() argument checks and switching off the compromise analysis
+	expect_error(update(out), 'Must specify')
+	expect_error(update(out, sig.level=.10, beta_alpha=2), 'not both')
+	out3 <- update(out, sig.level=.05)
+	expect_null(attr(out3, 'Spower_extra')$beta_alpha)
+	expect_false('beta_alpha' %in% names(attr(out3, 'Spower_extra')$conditions))
+	expect_equal(attr(out3, 'Spower_extra')$conditions$sig.level, .05)
+	expect_equal(out3$sig.level, .05)
+	expect_equal(out3$power, mean(SimResults(out)$V1 < .05))
 
 	set.seed(90210)
 	out <- p_t.test(n = 50, d = .5) |>

@@ -5,14 +5,16 @@
 #' update the compromise or power criteria without the need for re-simulating
 #' the experiment. For compromise analyses a \code{beta_alpha} criteria
 #' must be supplied, while for prospective/post-hoc power analyses the \code{sig.level}
-#' must be supplied.
+#' must be supplied (exactly one of the two). Supplying \code{sig.level} to
+#' an object from a compromise analysis converts it into a
+#' prospective/post-hoc power result at that fixed \code{sig.level}.
 #'
 #' @param object object returned from \code{\link{Spower}} where \code{power}
 #'   was estimated or the \code{beta_alpha} criteria were supplied
 #' @param beta_alpha Type II/Type I error ratio
 #' @param sig.level Type I error rate (alpha)
 #' @param predCI confidence interval precision (see \code{\link{Spower}} for
-#'   similar input)
+#'   similar input). Defaults to the value stored in \code{object}
 #' @param ... arguments to be passed
 #' @return object of class \code{Spower} with updated information
 #'
@@ -54,16 +56,27 @@
 
 #' @rdname update
 #' @export
-update.Spower <- function(object, sig.level = .05, beta_alpha = NULL, predCI=.95, ...){
+update.Spower <- function(object, sig.level, beta_alpha = NULL, predCI, ...){
+	if(inherits(object, 'SimSolve'))
+		stop('update() only supports prospective/post-hoc or compromise analyses',
+			 call.=FALSE)
+	if(missing(predCI)){
+		predCI <- attr(object, 'Spower_extra')$predCI
+		if(is.null(predCI)) predCI <- .95
+	}
+	if(!is.null(beta_alpha) && !missing(sig.level))
+		stop('Supply either sig.level or beta_alpha, not both', call.=FALSE)
+	if(is.null(beta_alpha) && missing(sig.level))
+		stop('Must specify either sig.level or beta_alpha', call.=FALSE)
 	ret <- if(!is.null(beta_alpha)){
-		updateCompromise(object, beta_alpha=beta_alpha)
+		updateCompromise(object, beta_alpha=beta_alpha, predCI=predCI)
 	} else {
 		update_sig.level(object, sig.level=sig.level, predCI=predCI)
 	}
 	ret
 }
 
-updateCompromise <- function(x,  beta_alpha = NULL){
+updateCompromise <- function(x,  beta_alpha = NULL, predCI = .95){
 	ret <- x
 	conditions <- attr(x, 'Spower_extra')$conditions
 	conditions$beta_alpha <- NULL
@@ -75,9 +88,8 @@ updateCompromise <- function(x,  beta_alpha = NULL){
 	conditions$beta_alpha <- beta_alpha
 	attr(ret, 'Spower_extra')$conditions <- conditions
 	attr(ret, 'Spower_extra')$beta_alpha <- beta_alpha
+	attr(ret, 'Spower_extra')$predCI <- predCI
 	# update stored power CI to reflect the compromise solution
-	predCI <- attr(x, 'Spower_extra')$predCI
-	if(is.null(predCI)) predCI <- .95
 	alpha <- 1 - predCI
 	CI <- ret$power + qnorm(c(alpha/2, predCI+alpha/2)) *
 		sqrt((ret$power * (1-ret$power))/ret$REPLICATIONS)
@@ -88,10 +100,11 @@ updateCompromise <- function(x,  beta_alpha = NULL){
 }
 
 update_sig.level <- function(x, sig.level, predCI=.95){
-	if(missing(sig.level))
-		stop('Must specify sig.level')
-	stopifnot(sig.level > 0 && sig.level < 1)
+	stopifnot(length(sig.level) == 1L && sig.level > 0 && sig.level < 1)
 	x$sig.level <- attr(x, "Spower_extra")$conditions$sig.level <- sig.level
+	# no longer a compromise analysis
+	attr(x, "Spower_extra")$conditions$beta_alpha <- NULL
+	attr(x, "Spower_extra")$beta_alpha <- NULL
 	tmp <- SimDesign::reSummarise(Internal_Summarise.Full, results=x)
 	alpha <- 1 - predCI
 	replications <- x$REPLICATIONS

@@ -4,7 +4,7 @@
 \alias{update.Spower}
 \title{Update compromise or prospective/post-hoc power analysis without re-simulating}
 \usage{
-\method{update}{Spower}(object, sig.level = 0.05, beta_alpha = NULL, predCI = 0.95, ...)
+\method{update}{Spower}(object, sig.level, beta_alpha = NULL, predCI, ...)
 }
 \arguments{
 \item{object}{object returned from \code{\link{Spower}} where \code{power}
@@ -15,7 +15,7 @@ was estimated or the \code{beta_alpha} criteria were supplied}
 \item{beta_alpha}{Type II/Type I error ratio}
 
 \item{predCI}{confidence interval precision (see \code{\link{Spower}} for
-similar input)}
+similar input). Defaults to the value stored in \code{object}}
 
 \item{...}{arguments to be passed}
 }
@@ -28,7 +28,9 @@ When a power or compromise analysis was performed in
 update the compromise or power criteria without the need for re-simulating
 the experiment. For compromise analyses a \code{beta_alpha} criteria
 must be supplied, while for prospective/post-hoc power analyses the \code{sig.level}
-must be supplied.
+must be supplied (exactly one of the two). Supplying \code{sig.level} to
+an object from a compromise analysis converts it into a
+prospective/post-hoc power result at that fixed \code{sig.level}.
 }
 \examples{
 \donttest{
