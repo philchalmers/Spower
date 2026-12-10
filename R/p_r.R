@@ -7,7 +7,8 @@
 #' @param n sample size
 #' @param r correlation
 #' @param rho population coefficient to test against. Uses the
-#'   Fisher's z-transformation approximation when non-zero
+#'   Fisher's z-transformation approximation when non-zero (respecting
+#'   \code{alternative})
 #' @param method method to use to compute the correlation
 #'   (see \code{\link{cor.test}}). Only used when \code{rho = 0}
 #' @param alternative character vector passed to \code{alternative} analysis function
@@ -56,6 +57,7 @@
 #' @export
 p_r <- function(n, r, rho = 0, method = 'pearson', alternative = 'two.sided',
 				gen_fun=gen_r, return_analysis = FALSE, ...) {
+	alternative <- match.arg(alternative, c('two.sided', 'less', 'greater'))
 	dat <- gen_fun(n=n, r=r, ...)
 	colnames(dat) <- c('x', 'y')
 	out <- cor.test(~ x + y, dat, method=method, alternative=alternative)
@@ -67,7 +69,10 @@ p_r <- function(n, r, rho = 0, method = 'pearson', alternative = 'two.sided',
 		out$null.value[] <- rho
 		out$statistic[] <- t
 		out$parameter[] <- Inf
-		out$p.value <- pnorm(abs(t), lower.tail=FALSE)*2
+		out$p.value <- switch(alternative,
+			two.sided = pnorm(abs(t), lower.tail=FALSE)*2,
+			greater = pnorm(t, lower.tail=FALSE),
+			less = pnorm(t, lower.tail=TRUE))
 	}
 	if(return_analysis) return(out)
 	p <- out$p.value

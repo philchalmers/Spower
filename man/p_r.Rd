@@ -24,7 +24,8 @@ gen_r(n, r, means = c(0, 0), ...)
 \item{r}{correlation}
 
 \item{rho}{population coefficient to test against. Uses the
-Fisher's z-transformation approximation when non-zero}
+Fisher's z-transformation approximation when non-zero (respecting
+\code{alternative})}
 
 \item{method}{method to use to compute the correlation
 (see \code{\link{cor.test}}). Only used when \code{rho = 0}}
