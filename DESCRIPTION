@@ -55,4 +55,4 @@ Maintainer: Phil Chalmers <rphilip.chalmers@gmail.com>
 URL: https://philchalmers.github.io/Spower/, https://github.com/philchalmers/Spower
 BugReports: https://github.com/philchalmers/Spower/issues?state=open
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

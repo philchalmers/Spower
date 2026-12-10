@@ -341,7 +341,7 @@ population with $\pi = .80$ and tested against the null hypothesis
 $H_0:\pi_0\le.65$ with $n=20$ is presented in the following. Note that
 G\*power requires a term $g$ to be specified as the proportion
 *difference* from the null instead (hence, $g = .80-.65=.15$), though
-`p_prop.teset()` accepts the null and alternative probability values
+`p_prop.test()` accepts the null and alternative probability values
 as-is.
 
 ```{r eval=eval}
@@ -755,7 +755,7 @@ G\*power gives sample size of 81.
 For a two-sample equality of variance test with equal sample sizes,
 
 ```{r eval=eval}
-# solve n for variance ratio of 1/1.5 = 2/3, two.tailed, 80% power
+# solve n for variance ratio of 1/1.5 = 2/3, two-sided, 80% power
 p_var.test(n=interval(50, 300), vars=c(1, 1.5)) |> 
 	Spower(power=.80)
 ```
