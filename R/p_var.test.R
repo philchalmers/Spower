@@ -60,10 +60,8 @@ p_var.test <- function(n, vars, n.ratios = rep(1, length(vars)),
 					   ...){
 	stopifnot(test %in% c('Levene', 'Bartlett', 'Fligner'))
 	dat <- gen_fun(n=n, n.ratios=n.ratios, vars=vars, ...)
-	if(test == 'Flinger' && alternative != 'two.sided')
-		stop('flinger.test() does not have an alternative option')
-	if(test == 'Flinger' && alternative != 'two.sided')
-		stop('flinger.test() does not have an alternative option')
+	if(test == 'Fligner' && alternative != 'two.sided')
+		stop('fligner.test() does not have an alternative option')
 	if(length(vars) > 2 && alternative != 'two.sided')
 		stop('One-sided tests not meaningful for three or more groups')
 	res <- if(length(vars) == 1){

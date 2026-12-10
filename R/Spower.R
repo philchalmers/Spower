@@ -620,6 +620,13 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 				sim=ret, Design=conditions, Summarise=Internal_Summarise4Compromise)
 		ret$sig.level <- out$root
 		ret$power <- 1 - beta_alpha * out$root
+		# update stored power CI to reflect the compromise solution
+		alpha <- 1 - predCI
+		CI <- ret$power + qnorm(c(alpha/2, predCI+alpha/2)) *
+			sqrt((ret$power * (1-ret$power))/ret$REPLICATIONS)
+		CI <- matrix(clip_CI(CI), nrow=1L,
+					 dimnames=list('power', paste0('CI_', c(alpha/2, predCI+alpha/2)*100)))
+		attr(ret, 'extra_info')$power.CI <- CI
 		conditions$sig.level <- as.numeric(NA)
 		conditions$beta_alpha <- beta_alpha
 	}

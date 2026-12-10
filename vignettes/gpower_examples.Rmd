@@ -739,7 +739,7 @@ Solve $n$ for variance ratio of $1/1.5 = 2/3$ using a one-tailed
 variance ratio test, assuming that the target power is $1-\beta=.80$.
 
 ```{r eval=eval}
-p_var.test(n=interval(10, 200), vars=1, sigma2=1.5, alternative='greater') |> 
+p_var.test(n=interval(10, 200), vars=1, sigma2=1.5, alternative='less') |> 
 	Spower(power=.80)
 ```
 
