@@ -1084,7 +1084,7 @@ variance ratio test, assuming that the target power is $`1-\beta=.80`$.
 
 ``` r
 
-p_var.test(n=interval(10, 200), vars=1, sigma2=1.5, alternative='greater') |> 
+p_var.test(n=interval(10, 200), vars=1, sigma2=1.5, alternative='less') |> 
     Spower(power=.80)
 ```
 
