@@ -10,7 +10,12 @@
 #'   this corresponds to the number of pairs (hence, half the number of data points
 #'   observed)
 #' @param d Cohen's standardized effect size \code{d}. For the generated data this standardized
-#'   mean appears in the first group (two-sample)/first time point (paired samples)
+#'   mean appears in the first group (two-sample)/first time point (paired samples).
+#'   Note that for paired samples the default \code{gen_fun} draws the two time points
+#'   independently (i.e., a within-pair correlation of 0), so the effect size for the
+#'   difference scores is \eqn{d_z = d/\sqrt{2}}. To match software that is
+#'   parameterized in terms of \eqn{d_z} (e.g., G*Power) use \code{d = dz * sqrt(2)}
+#'   or supply a custom \code{gen_fun}
 #' @param mu population mean to test against
 #' @param r (optional) instead of specifying \code{d} specify
 #'   a point-biserial correlation. Internally this is transformed

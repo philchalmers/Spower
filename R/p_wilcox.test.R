@@ -6,7 +6,10 @@
 #'
 #' @param n sample size per group. For paired samples this corresponds to the
 #'   number of pairings (hence, half of the data points observed)
-#' @param d effect size passed to \code{parent} functions
+#' @param d effect size passed to \code{parent} functions. For paired samples
+#'   the two \code{parent} functions are sampled independently (i.e., a within-pair
+#'   correlation of 0), so the effect on the difference scores is not equal to \code{d}
+#'   unless the \code{parent} functions are adjusted accordingly
 #' @param n2_n1 sample size ratio
 #' @param type type of analysis to use (two-sample, one-sample, or paired)
 #' @param mu parameter used to form the null hypothesis
