@@ -103,7 +103,7 @@ prospective/post-hoc power.
 This corresponds to the \code{alpha} value used to flag samples
 as 'significant' when evaluating the null hypothesis
 (via p-values; \eqn{P(D|H_0)}),
-where any returned p-value less that \code{sig.level} indicates
+where any returned p-value less than \code{sig.level} indicates
 significance. However, if \code{sig.direction = 'above'} then only values
 above \code{sig.level} are flagged as significant, which is useful
 in Bayesian posterior probability contexts that focus on the alternative
@@ -239,7 +239,7 @@ Note that if the object was not stored use \code{\link{getLastSpower}}
 to obtain the last estimated power object}
 
 \item{select}{a character vector indicating which elements to
-extract from the provided stimulation experiment function. By default,
+extract from the provided simulation experiment function. By default,
 all elements from the provided function will be used, however if the
 provided function contains information not relevant to the power
 computations (e.g., parameter estimates, standard errors, etc) then these
@@ -251,7 +251,7 @@ stored results (applicable only with prospective/post-hoc power)}
 \code{\link[SimDesign]{runSimulation}} or \code{\link[SimDesign]{SimSolve}}}
 
 \item{x}{object of class \code{'Spower'}. If \code{\link{SpowerBatch}} were used
-the this will be a \code{list}}
+then this will be a \code{list}}
 
 \item{fully.crossed}{logical; should the supplied conditions to
 \code{SpowerBatch} be fully crossed? Passed to the same

@@ -53,7 +53,7 @@ used in the non-overlapping hypothesis test, comparing this input to \code{r.ab}
 \item{test}{hypothesis testing method to use. Defaults to \code{'fisher1925'}
 for the independent groups test and \code{'steiger1980'} for overlap/non-overlap tests}
 
-\item{gen_fun}{function used to generate the required discrete data.
+\item{gen_fun}{function used to generate the required data.
 Object returned must be a \code{matrix} with \code{n} rows.
 Default uses \code{\link{gen_2r}}.
 User defined version of this function must include the argument \code{...}}
@@ -73,7 +73,7 @@ a single p-value
 \description{
 Function utilizes \code{\link[cocor]{cocor}} to perform correlation
 comparison for independent, overlapping, and non-overlapping correlation designs.
-Type type of correlation design is inferred based on which correlations are
+The type of correlation design is inferred based on which correlations are
 specified.
 }
 \details{
@@ -83,7 +83,7 @@ where the null hypothesis pertains to \eqn{H_0: r_{ab}=r_{ab2}}.
 For overlapping correlation tests, \code{r.ab}, \code{r.ac}, and \code{r.bc}
 need to be specified, where the null hypothesis pertains to \eqn{H_0: r_{ab}=r_{ac}}.
 
-For non-overlapping correlation tests, all correlations expect for \code{r.ab2} must be
+For non-overlapping correlation tests, all correlations except for \code{r.ab2} must be
 specified, where the null hypothesis pertains to \eqn{H_0: r_{ab}=r_{cd}}.
 }
 \examples{
@@ -105,7 +105,7 @@ p_2r(100, r.ab=.5, r.ab2=.6, return_analysis = TRUE)
 }
 
 # overlap (same y, different xs)
-# H0: r.ab = r.bc
+# H0: r.ab = r.ac
 p_2r(100, r.ab=.5, r.ac=.3, r.bc=.2)
 
 # nonoverlap (different ys, different xs)

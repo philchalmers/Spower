@@ -14,9 +14,9 @@
 #'  were dichotomous? If TRUE then \code{n} represents the sample size per group
 #' @param method type of inferential method to use. Default uses the Wald
 #'    (a.k.a., Sobel) test
-#' @param gen_fun function used to generate the required two-sample data.
+#' @param gen_fun function used to generate the required data.
 #'   Object returned must be a \code{data.frame} with the columns
-#'   \code{"DV"} and \code{"group"}. Default uses \code{\link{gen_mediation}}
+#'   \code{"X"}, \code{"M"}, and \code{"Y"}. Default uses \code{\link{gen_mediation}}
 #'   to generate conditionally Gaussian distributed samples.
 #'   User defined version of this function must include the argument \code{...}
 #' @param sd.X standard deviation for X

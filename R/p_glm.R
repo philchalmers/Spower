@@ -14,7 +14,7 @@
 #' @param sigma residual standard deviation for linear model. Only
 #'  used when \code{family = 'gaussian'}
 #' @param family family of distributions to use (see \code{\link{family}})
-#' @param gen_fun function used to generate the required discrete data.
+#' @param gen_fun function used to generate the required data.
 #'   Object returned must be a \code{data.frame}. Default uses \code{\link{gen_glm}}.
 #'   User defined version of this function must include the argument \code{...}
 #' @param return_analysis logical; return the analysis object for further

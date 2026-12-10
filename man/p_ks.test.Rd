@@ -16,7 +16,8 @@ p_ks.test(
 )
 }
 \arguments{
-\item{n}{sample size per group, assumed equal across groups}
+\item{n}{sample size for the first group (the second group
+has size \code{n * n2_n1})}
 
 \item{p1}{a function indicating how the data were generated for group 1}
 

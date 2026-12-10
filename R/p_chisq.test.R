@@ -3,7 +3,7 @@
 #' Generates multinomial data suitable for analysis with
 #' \code{\link{chisq.test}}.
 #'
-#' @param n sample size per group
+#' @param n total sample size
 #' @param w Cohen's w effect size
 #' @param df degrees of freedom
 #' @param correct logical; apply continuity correction?
