@@ -482,15 +482,17 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 	control$useAnalyseHandler <- FALSE
 	nparent <- control$nparent
 	control$nparent <- NULL
+	# SpowerCurve()/SpowerBatch() set nparent and print the cluster size themselves
+	internal_call <- !is.null(nparent)
 	if(is.null(nparent)) nparent <- 1
 	pf <- parent.frame(nparent)
 	export_funs <- ls(envir = pf)
 	if(parallel){
-		print_cores <- verbose
+		print_cores <- verbose && !internal_call
 		if(is.null(cl)){
 			cl <- mirai::make_cluster(ncores)
 			on.exit(mirai::stop_cluster(cl), add = TRUE)
-		} else print_cores <- FALSE
+		}
 		parallel::clusterExport(cl=cl, export_funs, envir = pf)
 		if(print_cores)
 			message(sprintf("\nNumber of cores used in cluster: %i", length(cl)))
@@ -569,11 +571,13 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 				seed <- SimDesign::genSeeds(conditions)
 			}
 		}
-		tmp <- SimDesign::runSimulation(conditions, replications=replications,
+		# runSimulation() reports the cluster size itself; muffle it as Spower
+		# (or SpowerCurve/SpowerBatch) has already printed it once
+		tmp <- muffle_cores_message(SimDesign::runSimulation(conditions, replications=replications,
 					  analyse=sim_function_aug, summarise=summarise,
 					  fixed_objects=fixed_objects, save=FALSE, resume=FALSE,
 					  cl=cl, parallel=parallel, ncores=ncores, seed=seed,
-					  verbose=verbose, packages=packages, control=control)
+					  verbose=verbose, packages=packages, control=control))
 		attr(tmp, 'extra_info')$SEED_history <- seed
 		if(!is.null(lastSpower))
 			attr(tmp, 'extra_info')$SEED_history <-
@@ -723,3 +727,9 @@ as.data.frame.Spower <- function(x, ...){
 	x <- data.frame(x, CI)
 	x
 }
+
+muffle_cores_message <- function(expr)
+	withCallingHandlers(expr, message = function(m){
+		if(grepl('Number of cores used in cluster', conditionMessage(m), fixed = TRUE))
+			invokeRestart("muffleMessage")
+	})
