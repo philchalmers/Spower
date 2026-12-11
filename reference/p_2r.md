@@ -167,7 +167,7 @@ p_2r(100, r.ab=.5, r.ab2=.6, return_analysis = TRUE)
 #> 
 #> Estimate of power: 0.168
 #> 95% Confidence Interval: [0.160, 0.175]
-#> Execution time (H:M:S): 00:00:19
+#> Execution time (H:M:S): 00:00:18
 
    # estimate n required to reach 80% power
    p_2r(n=interval(100, 5000), r.ab=.5, r.ab2=.6) |> Spower(power=.80)
@@ -183,7 +183,7 @@ p_2r(100, r.ab=.5, r.ab2=.6, return_analysis = TRUE)
 #> 
 #> Estimate of n: 751.6
 #> 95% Confidence Interval: [742.1, 761.2]
-#> Execution time (H:M:S): 00:01:21
+#> Execution time (H:M:S): 00:01:18
 
 # }
 

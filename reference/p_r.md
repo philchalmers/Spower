@@ -168,7 +168,7 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #> 
 #> Estimate of power: 0.577
 #> 95% Confidence Interval: [0.568, 0.587]
-#> Execution time (H:M:S): 00:00:08
+#> Execution time (H:M:S): 00:00:07
 
     pwr::pwr.r.test(r=0.3, power=0.80)
 #> 

@@ -65,7 +65,7 @@ p_shapiro.test(rchisq(50, df=100))
 #> 
 #> Estimate of power: 0.047
 #> 95% Confidence Interval: [0.043, 0.051]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:01
 
     # power
     p_shapiro.test(rchisq(50, df=100)) |> Spower()
@@ -81,6 +81,6 @@ p_shapiro.test(rchisq(50, df=100))
 #> 
 #> Estimate of power: 0.105
 #> 95% Confidence Interval: [0.099, 0.111]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:01
 # }
 ```

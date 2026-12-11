@@ -251,7 +251,7 @@ p_t.test(n=50, d=0.5, return_analysis=TRUE)
 #> 
 #> Estimate of n: 139.4
 #> 95% Confidence Interval: [136.2, 142.3]
-#> Execution time (H:M:S): 00:00:40
+#> Execution time (H:M:S): 00:00:38
 
 # }
 
@@ -306,7 +306,7 @@ p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5)
 #> 
 #> Estimate of power: 0.942
 #> 95% Confidence Interval: [0.939, 0.944]
-#> Execution time (H:M:S): 00:00:09
+#> Execution time (H:M:S): 00:00:07
 
   # estimate power given the customized data generating function
   p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5) |>
@@ -323,7 +323,7 @@ p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5)
 #> 
 #> Estimate of power: 0.957
 #> 95% Confidence Interval: [0.954, 0.959]
-#> Execution time (H:M:S): 00:00:10
+#> Execution time (H:M:S): 00:00:08
 
   # evaluate Type I error rate to see if liberal/conservative given
   # assumption violations (should be close to alpha/sig.level)
@@ -341,7 +341,7 @@ p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5)
 #> 
 #> Estimate of power: 0.050
 #> 95% Confidence Interval: [0.048, 0.053]
-#> Execution time (H:M:S): 00:00:10
+#> Execution time (H:M:S): 00:00:08
 
 # }
 ```

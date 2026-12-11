@@ -118,7 +118,7 @@ Spower(p_mcnemar.test(n=sum(Performance), prop=prop))
 #> 
 #> Estimate of power: 0.981
 #> 95% Confidence Interval: [0.978, 0.984]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:01
 
 # odds ratio + discordant proportions supplied instead
 OR <- prop[1,2] / prop[2,1]
@@ -137,7 +137,7 @@ p_mcnemar.test(n=50, OR=.25, prop.disc=disc) |>
 #> 
 #> Estimate of power: 0.228
 #> 95% Confidence Interval: [0.224, 0.233]
-#> Execution time (H:M:S): 00:00:06
+#> Execution time (H:M:S): 00:00:04
 
 # }
 ```

@@ -623,10 +623,10 @@ summary(out)   # extra information
 #> [1] 1
 #> 
 #> $date_completed
-#> [1] Fri Dec 11 03:27:29 2026
+#> [1] Fri Dec 11 04:16:15 2026
 #> 
 #> $total_elapsed_time
-#> [1] 2.85s
+#> [1] 2.14s
 #> 
 #> $fixed_objects
 #> $fixed_objects$sig.level
@@ -642,7 +642,7 @@ summary(out)   # extra information
 #> character(0)
 #> 
 #> $fixed_objects$parent_frame
-#> <environment: 0x652bfd9ded50>
+#> <environment: 0x5f3237e38940>
 #> 
 #> 
 #> $SEED_history
@@ -681,7 +681,7 @@ out   # as though it were stored from Spower()
 #> 
 #> Estimate of power: 0.702
 #> 95% Confidence Interval: [0.697, 0.707]
-#> Execution time (H:M:S): 00:00:05
+#> Execution time (H:M:S): 00:00:04
 
 # Same as above, but executed with multiple cores (not run)
 if (FALSE) { # \dontrun{
@@ -709,7 +709,7 @@ summary(out)  # extra information
 #> [1] TRUE
 #> 
 #> $time
-#> [1] 19.60s
+#> [1] 16.46s
 #> 
 #> $iterations
 #> [1] 95
@@ -751,7 +751,7 @@ p_t.test(n = NA, d = .5) |> Spower(power=.8, interval=c(2,500))
 #> 
 #> Estimate of n: 64.2
 #> 95% Confidence Interval: [63.3, 65.0]
-#> Execution time (H:M:S): 00:00:19
+#> Execution time (H:M:S): 00:00:16
 
 # same as above, but in parallel with 2 cores
 out.par <- p_t.test(n = interval(2,500), d = .5) |>
@@ -774,7 +774,7 @@ summary(out.par)
 #> [1] TRUE
 #> 
 #> $time
-#> [1] 21.97s
+#> [1] 20.14s
 #> 
 #> $iterations
 #> [1] 94
@@ -837,7 +837,7 @@ p_t.test(n = interval(2,500), d = .5) |>
 #> 
 #> Estimate of n: 64.2
 #> 95% Confidence Interval: [63.5, 65.0]
-#> Execution time (H:M:S): 00:00:11
+#> Execution time (H:M:S): 00:00:10
 
 # Solve d to get .80 power (sensitivity power analysis)
 p_t.test(n = 50, d = interval(.1, 2)) |> Spower(power=.8)
@@ -853,7 +853,7 @@ p_t.test(n = 50, d = interval(.1, 2)) |> Spower(power=.8)
 #> 
 #> Estimate of d: 0.565
 #> 95% Confidence Interval: [0.562, 0.568]
-#> Execution time (H:M:S): 00:00:17
+#> Execution time (H:M:S): 00:00:14
 pwr::pwr.t.test(n=50, power=.80) # compare
 #> 
 #>      Two-sample t test power calculation 
@@ -882,7 +882,7 @@ p_t.test(n = 50, d = .5) |> Spower(power=.80, sig.level=NA)
 #> 
 #> Estimate of sig.level: 0.102
 #> 95% Confidence Interval: [0.099, 0.104]
-#> Execution time (H:M:S): 00:00:17
+#> Execution time (H:M:S): 00:00:14
 
 # Solve beta/alpha ratio to specific error trade-off constant
 #   (compromise power analysis)
@@ -907,7 +907,7 @@ with(out, (1-power)/sig.level)   # solved ratio
 #> 
 #> Estimate of power (1-beta): 0.738
 #> 95% Confidence Interval: [0.730, 0.747]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:02
 with(out2, (1-power)/sig.level)   # solved ratio
 #> [1] 4
 
@@ -956,7 +956,7 @@ p_t.test(n = 50, d = d_prior()) |> Spower()
 #> 
 #> Estimate of power: 0.663
 #> 95% Confidence Interval: [0.654, 0.673]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:02
 
 # A priori power analysis using expected power
 p_t.test(n = interval(2,500), d = d_prior()) |> Spower(power=.8)
@@ -972,7 +972,7 @@ p_t.test(n = interval(2,500), d = d_prior()) |> Spower(power=.8)
 #> 
 #> Estimate of n: 74.2
 #> 95% Confidence Interval: [72.9, 75.6]
-#> Execution time (H:M:S): 00:00:26
+#> Execution time (H:M:S): 00:00:22
 pwr::pwr.t.test(d=.5, power=.80) # expected power result higher than fixed d
 #> 
 #>      Two-sample t test power calculation 
@@ -1068,7 +1068,7 @@ ci_ind.t.test(n=100, d=.2) |> Spower()
 #> 
 #> Estimate of power: 0.291
 #> 95% Confidence Interval: [0.282, 0.299]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:02
 
 # compare to pwr package
 pwr::pwr.t.test(n=100, d=.2)
@@ -1116,7 +1116,7 @@ ci_equiv.t.test(n=1000, d=.2, tol=c(.1, .3)) |> Spower()
 #> 
 #> Estimate of power: 0.216
 #> 95% Confidence Interval: [0.208, 0.224]
-#> Execution time (H:M:S): 00:00:04
+#> Execution time (H:M:S): 00:00:02
 
 # higher power with larger N (more precision) or wider tol interval
 ci_equiv.t.test(n=2000, d=.2, tol=c(.1, .3)) |> Spower()
@@ -1132,7 +1132,7 @@ ci_equiv.t.test(n=2000, d=.2, tol=c(.1, .3)) |> Spower()
 #> 
 #> Estimate of power: 0.782
 #> 95% Confidence Interval: [0.774, 0.790]
-#> Execution time (H:M:S): 00:00:05
+#> Execution time (H:M:S): 00:00:03
 ci_equiv.t.test(n=1000, d=.2, tol=c(.1, .5)) |> Spower()
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -1169,7 +1169,7 @@ ci_equiv.t.test(n=1000, d=.2, tol=c(.1, Inf), conf.level=.90) |>
 #> 
 #> Estimate of power: 0.724
 #> 95% Confidence Interval: [0.715, 0.732]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:02
 
 # higher LB means greater requirement for defining superiority (less power)
 ci_equiv.t.test(n=1000, d=.2, tol=c(.15, Inf), conf.level=.90) |>
@@ -1186,7 +1186,7 @@ ci_equiv.t.test(n=1000, d=.2, tol=c(.15, Inf), conf.level=.90) |>
 #> 
 #> Estimate of power: 0.301
 #> 95% Confidence Interval: [0.292, 0.310]
-#> Execution time (H:M:S): 00:00:04
+#> Execution time (H:M:S): 00:00:03
 
 # }
 
@@ -1731,13 +1731,13 @@ build
 #>     super:  <ggproto object: Class Guides, gg> 
 #>  .. @ mapping    : <ggplot2::mapping>List of 4
 #>  .. .. $ x     : language ~.data[["n"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x652c06f56200> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5f324604a920> 
 #>  .. .. $ y     : language ~power
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x652c06f56200> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5f324604a920> 
 #>  .. .. $ colour: language ~.data[["d"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x652c06f56200> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5f324604a920> 
 #>  .. .. $ fill  : language ~.data[["d"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x652c06f56200> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5f324604a920> 
 #>  .. .. - attr(*, "class")= chr [1:2] "uneval" "gg"
 #>  .. @ theme      : <theme>List of 144
 #>  .. .. $ line                            : <ggplot2::element_line>
@@ -2188,7 +2188,7 @@ build
 #>  .. .. $ alt   : chr ""
 #>  .. .. - attr(*, "class")= chr "gg"
 #>  .. @ meta       : list()
-#>  .. @ plot_env   : <environment: 0x652c06f56200> 
+#>  .. @ plot_env   : <environment: 0x5f324604a920> 
 
 df <- build$plot$data
 head(df)

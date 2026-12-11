@@ -100,7 +100,7 @@ p_mauchly.test(100, sigma=sigma.H0)
 #> 
 #> Estimate of power: 0.605
 #> 95% Confidence Interval: [0.596, 0.615]
-#> Execution time (H:M:S): 00:00:09
+#> Execution time (H:M:S): 00:00:10
 
     # empirical Type I error estimate
     p_mauchly.test(100, sigma=sigma.H0) |> Spower()
@@ -116,6 +116,6 @@ p_mauchly.test(100, sigma=sigma.H0)
 #> 
 #> Estimate of power: 0.050
 #> 95% Confidence Interval: [0.046, 0.055]
-#> Execution time (H:M:S): 00:00:10
+#> Execution time (H:M:S): 00:00:08
 # }
 ```

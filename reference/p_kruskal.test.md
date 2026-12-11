@@ -110,7 +110,7 @@ p_kruskal.test(n=30, k=3, means=c(0, 1, 2),
 #> 
 #> Estimate of power: 0.555
 #> 95% Confidence Interval: [0.545, 0.564]
-#> Execution time (H:M:S): 00:00:07
+#> Execution time (H:M:S): 00:00:06
   p_kruskal.test(n=30, k=3, means=c(0, 1, 2), gen_fun=gen_chisq,
          dfs = c(10, 15, 20)) |> Spower()
 #> 
@@ -125,7 +125,7 @@ p_kruskal.test(n=30, k=3, means=c(0, 1, 2),
 #> 
 #> Estimate of power: 0.188
 #> 95% Confidence Interval: [0.181, 0.196]
-#> Execution time (H:M:S): 00:00:08
+#> Execution time (H:M:S): 00:00:07
 
 # }
 ```
