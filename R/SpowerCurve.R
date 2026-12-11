@@ -63,6 +63,11 @@
 #' p_t.test(n=50, d=NA) |>
 #'   SpowerCurve(power=c(.2, .4, .6, .8), interval=c(.01, 1))
 #'
+#' # estimate n at constant power, varying d and alternative (colour)
+#' p_t.test(n=NA) |>
+#'   SpowerCurve(d=c(.3, .5, .8), alternative=c('two.sided', 'greater'),
+#'               power=.80, interval=c(10, 500))
+#'
 #'
 #' #####
 #'
@@ -207,13 +212,30 @@ SpowerCurve <- function(..., interval = NULL, power = NA,
 		CI <- unname(t(sapply(out, \(x) summary(x)$predCIs_root)))
 		df <- cbind(do.call(rbind, out), CI.low=CI[,1], CI.high=CI[,2])
 		pick <- cnms[is.na(conditions[1,])]
-		pick2 <- cnms[min(which(pick != cnms))]
 		main <- sprintf("Constant Power (%.3f)", power[1])
-		if(var(conditions$sig.level) > 0){
+		if(var(conditions$sig.level) > 0)
 			stop('varying sig.level with constant power not yet supported',
 				 call.=FALSE)
-		} else {
-			gg <- ggplot(df, aes(.data[[pick2]], .data[[pick]]))
+		# inputs that actually vary (fixed inputs from the expression are dropped)
+		vnms <- setdiff(cnms, c(pick, 'sig.level', 'power'))
+		vnms <- vnms[sapply(vnms, \(nm) length(unique(conditions[[nm]])) > 1L)]
+		if(!length(vnms))
+			vnms <- cnms[min(which(pick != cnms))]
+		if(length(vnms) > 1L){  # more than one varying
+			df[[vnms[2]]] <- factor(df[[vnms[2]]])
+			gg <- ggplot(df, aes(.data[[vnms[1]]], .data[[pick]],
+								 color=.data[[vnms[2]]],
+								 fill=.data[[vnms[2]]]))
+			if(plotCI){
+				gg <- gg + geom_ribbon(aes(ymin=CI.low, ymax=CI.high),
+									   alpha=.2, linetype='dashed')
+			}
+			gg <- gg + geom_line() + geom_point() +
+				ggtitle(main) +	theme_bw()
+			if(length(vnms) > 2L)  # more than two varying
+				gg <- gg + facet_wrap( ~ .data[[vnms[3]]])
+		} else {   # one varying
+			gg <- ggplot(df, aes(.data[[vnms[1]]], .data[[pick]]))
 			if(plotCI){
 				gg <- gg + geom_ribbon(aes(ymin=CI.low, ymax=CI.high), alpha=.2) +
 					geom_line(aes(y=CI.low), linetype='dashed') +

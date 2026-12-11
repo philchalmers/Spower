@@ -20,6 +20,10 @@
 
 - `SpowerBatch()` and `SpowerCurve()` now accept vector `sig.level` inputs
 
+- `SpowerCurve()` at constant `power` now plots the second and third varying
+  inputs with colour and facets, as when `power = NA`. Previously only the
+  first input was used, and could be a fixed input from the expression
+
 - `p_var.test()` gains `test = 'F'`. The default (`test = NULL`) uses the
   F-test for two groups and Levene's test for three or more; Levene and
   Bartlett are now also available for two groups

@@ -27,6 +27,17 @@ test_that('SpowerCurve', {
 		SpowerCurve(d=c(.2, .5, .8), power=.80, interval=c(10, 1000), verbose=F, plotly = FALSE) -> out
 	expect_class(out, 'gg')
 
+	# constant power, two varying inputs: second uses colour, fixed var.equal is ignored
+	p_t.test(n=NA, var.equal=TRUE) |>
+		SpowerCurve(d=c(.5, .8), alternative=c('two.sided', 'greater'),
+					power=.80, interval=c(10, 500), replications=300,
+					verbose=FALSE, plotly=FALSE) -> out
+	expect_class(out, 'gg')
+	expect_equal(ggplot2::as_label(out$mapping$x), 'd')
+	expect_equal(ggplot2::as_label(out$mapping$y), 'n')
+	expect_true(is.factor(out$data$alternative))
+	expect_equal(nrow(out$data), 4L)
+
 	# p_t.test(n=250) |>
 	# 	SpowerCurve(d=c(.2, .5, .6), power=.80, sig.level=NA, verbose=F) -> out
 	# expect_class(out, 'gg')

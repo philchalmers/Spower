@@ -723,6 +723,11 @@ p_t.test(n=50) |> SpowerCurve(d=seq(.1, 1, by=.2))
 p_t.test(n=50, d=NA) |>
   SpowerCurve(power=c(.2, .4, .6, .8), interval=c(.01, 1))
 
+# estimate n at constant power, varying d and alternative (colour)
+p_t.test(n=NA) |>
+  SpowerCurve(d=c(.3, .5, .8), alternative=c('two.sided', 'greater'),
+              power=.80, interval=c(10, 500))
+
 
 #####
 
