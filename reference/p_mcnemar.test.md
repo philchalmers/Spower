@@ -91,7 +91,7 @@ Performance <- matrix(c(794, 86, 150, 570),
 
 # one sample + test and resulting p-value
 p_mcnemar.test(n=sum(Performance), prop=prop)
-#> [1] 2.936209e-05
+#> [1] 4.734097e-08
 
 # return analysis model
 p_mcnemar.test(n=sum(Performance), prop=prop, return_analysis=TRUE)
@@ -99,14 +99,26 @@ p_mcnemar.test(n=sum(Performance), prop=prop, return_analysis=TRUE)
 #>  McNemar's Chi-squared test with continuity correction
 #> 
 #> data:  dat
-#> McNemar's chi-squared = 40.209, df = 1, p-value = 2.281e-10
+#> McNemar's chi-squared = 16.126, df = 1, p-value = 5.927e-05
 #> 
 
 # \donttest{
 
 # post-hoc power (not recommended)
 Spower(p_mcnemar.test(n=sum(Performance), prop=prop))
-#> Error in eval(x, parent.frame()): object 'Performance' not found
+#> 
+#> ── Spower Results ──────────────────────────────────────────────────────────────
+#> 
+#> Design conditions:
+#> 
+#> # A tibble: 1 × 3
+#>       n sig.level power
+#>   <dbl>     <dbl> <lgl>
+#> 1  1600      0.05 NA   
+#> 
+#> Estimate of power: 0.988
+#> 95% Confidence Interval: [0.985, 0.990]
+#> Execution time (H:M:S): 00:00:01
 
 # odds ratio + discordant proportions supplied instead
 OR <- prop[1,2] / prop[2,1]
@@ -123,9 +135,9 @@ p_mcnemar.test(n=50, OR=.25, prop.disc=disc) |>
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    50  0.25      0.05 NA   
 #> 
-#> Estimate of power: 0.227
-#> 95% Confidence Interval: [0.222, 0.232]
-#> Execution time (H:M:S): 00:00:04
+#> Estimate of power: 0.226
+#> 95% Confidence Interval: [0.221, 0.230]
+#> Execution time (H:M:S): 00:00:03
 
 # }
 ```

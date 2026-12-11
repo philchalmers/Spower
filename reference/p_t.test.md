@@ -139,25 +139,25 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # sample size of 50 per group, "medium" effect size
 p_t.test(n=50, d=0.5)
-#> [1] 0.0001429709
+#> [1] 0.0009174372
 
 # point-biserial correlation effect size
 p_t.test(n=50, r=.3)
-#> [1] 0.05606976
+#> [1] 0.02005004
 
 # second group 2x as large as the first group
 p_t.test(n=50, d=0.5, n2_n1 = 2)
-#> [1] 0.001176375
+#> [1] 5.121086e-05
 
 # specify mean/SDs explicitly
 p_t.test(n=50, means = c(0,1), sds = c(2,2))
-#> [1] 0.2044976
+#> [1] 0.009744351
 
 # paired and one-sample tests
 p_t.test(n=50, d=0.5, type = 'paired') # n = number of pairs
-#> [1] 0.09374381
+#> [1] 0.007413054
 p_t.test(n=50, d=0.5, type = 'one.sample')
-#> [1] 0.003535622
+#> [1] 0.0008111817
 
 # return analysis object
 p_t.test(n=50, d=0.5, return_analysis=TRUE)
@@ -165,13 +165,13 @@ p_t.test(n=50, d=0.5, return_analysis=TRUE)
 #>  Two Sample t-test
 #> 
 #> data:  dat[[1]] and dat[[2]]
-#> t = 2.3394, df = 98, p-value = 0.02134
+#> t = 3.7695, df = 98, p-value = 0.0002796
 #> alternative hypothesis: true difference in means is not equal to 0
 #> 95 percent confidence interval:
-#>  0.05991438 0.72989591
+#>  0.3769063 1.2149362
 #> sample estimates:
-#>  mean of x  mean of y 
-#> 0.49138816 0.09648301 
+#>   mean of x   mean of y 
+#>  0.71368479 -0.08223644 
 #> 
 
 # \donttest{
@@ -200,9 +200,9 @@ p_t.test(n=50, d=0.5, return_analysis=TRUE)
 #>   <dbl> <dbl> <chr>          <dbl> <lgl>
 #> 1    60   0.2 one.sample       0.1 NA   
 #> 
-#> Estimate of power: 0.447
-#> 95% Confidence Interval: [0.438, 0.457]
-#> Execution time (H:M:S): 00:00:02
+#> Estimate of power: 0.460
+#> 95% Confidence Interval: [0.450, 0.470]
+#> Execution time (H:M:S): 00:00:01
 
   pwr::pwr.t.test(d=0.3, power=0.80, type="two.sample",
                   alternative="greater")
@@ -229,9 +229,9 @@ p_t.test(n=50, d=0.5, return_analysis=TRUE)
 #>   <dbl> <dbl> <chr>      <chr>           <dbl> <dbl>
 #> 1    NA   0.3 two.sample greater          0.05   0.8
 #> 
-#> Estimate of n: 138.1
-#> 95% Confidence Interval: [135.9, 140.1]
-#> Execution time (H:M:S): 00:00:14
+#> Estimate of n: 137.8
+#> 95% Confidence Interval: [136.1, 139.6]
+#> Execution time (H:M:S): 00:00:15
 
 # }
 
@@ -263,12 +263,12 @@ my.gen_fun <- function(n, d, df1, df2, ...){
 # check the sample data properties
 dat <- my.gen_fun(n=10000, d=.5, df1=10, df2=5)
 sapply(dat, mean)
-#> [1] 0.0001822545 0.4968728197
+#> [1] -0.005189737  0.485235098
 sapply(dat, sd)
-#> [1] 0.9941934 0.9977999
+#> [1] 0.9931886 0.9909023
 
 p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5)
-#> [1] 3.991834e-05
+#> [1] 6.20997e-07
 
 # \donttest{
 
@@ -284,9 +284,9 @@ p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5)
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1   100   0.5      0.05 NA   
 #> 
-#> Estimate of power: 0.939
-#> 95% Confidence Interval: [0.936, 0.942]
-#> Execution time (H:M:S): 00:00:07
+#> Estimate of power: 0.940
+#> 95% Confidence Interval: [0.938, 0.943]
+#> Execution time (H:M:S): 00:00:05
 
   # estimate power given the customized data generating function
   p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5) |>
@@ -301,9 +301,9 @@ p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5)
 #>   <dbl> <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1   100   0.5    10     5      0.05 NA   
 #> 
-#> Estimate of power: 0.954
-#> 95% Confidence Interval: [0.952, 0.957]
-#> Execution time (H:M:S): 00:00:07
+#> Estimate of power: 0.955
+#> 95% Confidence Interval: [0.953, 0.958]
+#> Execution time (H:M:S): 00:00:06
 
   # evaluate Type I error rate to see if liberal/conservative given
   # assumption violations (should be close to alpha/sig.level)
@@ -319,9 +319,9 @@ p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5)
 #>   <dbl> <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1   100     0    10     5      0.05 NA   
 #> 
-#> Estimate of power: 0.049
-#> 95% Confidence Interval: [0.047, 0.052]
-#> Execution time (H:M:S): 00:00:07
+#> Estimate of power: 0.053
+#> 95% Confidence Interval: [0.050, 0.055]
+#> Execution time (H:M:S): 00:00:06
 
 # }
 ```

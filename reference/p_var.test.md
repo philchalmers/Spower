@@ -103,7 +103,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # one sample
 p_var.test(100, vars=10, sigma2=9)
-#> [1] 0.776951
+#> [1] 0.9968296
 
 # return analysis object
 p_var.test(100, vars=10, sigma2=9, return_analysis = TRUE)
@@ -117,67 +117,65 @@ p_var.test(100, vars=10, sigma2=9, return_analysis = TRUE)
 #> 
 #> Test Name:                       Chi-Squared Test on Variance
 #> 
-#> Estimated Parameter(s):          variance = 7.670686
+#> Estimated Parameter(s):          variance = 8.258414
 #> 
 #> Data:                            dat$DV
 #> 
-#> Test Statistic:                  Chi-Squared = 84.37755
+#> Test Statistic:                  Chi-Squared = 90.84256
 #> 
 #> Test Statistic Parameter:        df = 99
 #> 
-#> P-value:                         0.2949878
+#> P-value:                         0.583194
 #> 
-#> 95% Confidence Interval:         LCL =  5.913301
-#>                                  UCL = 10.351509
+#> 95% Confidence Interval:         LCL =  6.366379
+#>                                  UCL = 11.144642
 #> 
 
 # two sample (F-test by default)
 p_var.test(100, vars=c(10, 12))
-#> [1] 0.4977067
+#> [1] 0.8742737
 p_var.test(100, vars=c(10, 12), test = 'Levene')
-#> [1] 0.8165232
+#> [1] 0.4842515
 
 # three sample
 p_var.test(100, vars=c(10, 9, 11))
-#> [1] 0.4101722
+#> [1] 0.00934383
 p_var.test(100, vars=c(10, 9, 11), test = 'Fligner')
-#> [1] 0.1439151
+#> [1] 0.4660139
 p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
-#> [1] 0.6594697
+#> [1] 0.2138202
 
 # \donttest{
   # power to detect three-group variance differences
   p_var.test(n=100, vars=c(10,9,11)) |> Spower()
-#> Warning: number of items to replace is not a multiple of replacement length
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
 #> 
 #> Design conditions:
 #> 
-#> # A tibble: 1 × 4
-#>       n  vars sig.level power
-#>   <dbl> <dbl>     <dbl> <lgl>
-#> 1   100    10      0.05 NA   
+#> # A tibble: 1 × 3
+#>       n sig.level power
+#>   <dbl>     <dbl> <lgl>
+#> 1   100      0.05 NA   
 #> 
-#> Estimate of power: 0.120
-#> 95% Confidence Interval: [0.114, 0.127]
-#> Execution time (H:M:S): 00:00:26
+#> Estimate of power: 0.123
+#> 95% Confidence Interval: [0.116, 0.129]
+#> Execution time (H:M:S): 00:00:20
 
   # sample size per group to achieve 80% power
   p_var.test(n=interval(100, 2000), vars=c(10,9,11)) |> Spower(power=.80)
-#> Warning: number of items to replace is not a multiple of replacement length
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
 #> 
 #> Design conditions:
 #> 
-#> # A tibble: 1 × 4
-#>       n  vars sig.level power
-#>   <dbl> <dbl>     <dbl> <dbl>
-#> 1    NA    10      0.05   0.8
+#> # A tibble: 1 × 3
+#>       n sig.level power
+#>   <dbl>     <dbl> <dbl>
+#> 1    NA      0.05   0.8
 #> 
-#> Estimate of n: 1090.5
-#> 95% Confidence Interval: [1080.4, 1099.9]
-#> Execution time (H:M:S): 00:02:13
+#> Estimate of n: 1084.5
+#> 95% Confidence Interval: [1068.1, 1107.3]
+#> Execution time (H:M:S): 00:01:32
 # }
 ```

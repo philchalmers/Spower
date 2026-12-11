@@ -90,11 +90,11 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # with normal distributions defaults d is standardized
 p_wilcox.test(100, .5)
-#> [1] 0.001447753
+#> [1] 0.000790801
 p_wilcox.test(100, .5, type = 'paired')  # n = number of pairs
-#> [1] 0.0005119452
+#> [1] 0.006041833
 p_wilcox.test(100, .5, type = 'one.sample')
-#> [1] 0.0001401266
+#> [1] 1.13531e-07
 
 # return analysis object
 p_wilcox.test(100, .5, return_analysis = TRUE)
@@ -102,16 +102,16 @@ p_wilcox.test(100, .5, return_analysis = TRUE)
 #>  Wilcoxon rank sum test with continuity correction
 #> 
 #> data:  dat1 and dat2
-#> W = 6658, p-value = 5.124e-05
+#> W = 5845, p-value = 0.03907
 #> alternative hypothesis: true location shift is not equal to 0
 #> 
 
 # using chi-squared distributions (standardizing to 0-1)
 p_wilcox.test(100, .5, type = 'one.sample',
    parent1 = function(n, d) rchisq(n, df=10) - 10 + d)
-#> [1] 0.9958849
+#> [1] 0.9301332
 p_wilcox.test(100, .5,
    parent1 = function(n, d) (rchisq(n, df=10) - 10)/sqrt(20) + d,
    parent2 = function(n, d) (rchisq(n, df=10) - 10)/sqrt(20))
-#> [1] 0.0005837166
+#> [1] 1.436302e-05
 ```

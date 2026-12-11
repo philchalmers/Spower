@@ -131,15 +131,15 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # independent (same x-y pairing across groups)
 p_2r(100, r.ab=.5, r.ab2=.6)
-#> [1] 0.1533604
+#> [1] 0.6440196
 
 # return cocor object for further analysis
 p_2r(100, r.ab=.5, r.ab2=.6, return_analysis = TRUE)
 #> 
 #>   Results of a comparison of two correlations based on independent groups
 #> 
-#> Comparison between r1.jk (y, x) = 0.4728 and r2.hm (y, x) = 0.6252
-#> Difference: r1.jk - r2.hm = -0.1523
+#> Comparison between r1.jk (y, x) = 0.5424 and r2.hm (y, x) = 0.4591
+#> Difference: r1.jk - r2.hm = 0.0833
 #> Data: sample1: j = y, k = x; sample2: h = y, m = x
 #> Group sizes: n1 = 100, n2 = 100
 #> Null hypothesis: r1.jk is equal to r2.hm
@@ -147,7 +147,7 @@ p_2r(100, r.ab=.5, r.ab2=.6, return_analysis = TRUE)
 #> Alpha: 0.05
 #> 
 #> fisher1925: Fisher's z (1925)
-#>   z = -1.5301, p-value = 0.1260
+#>   z = 0.7753, p-value = 0.4381
 #>   Null hypothesis retained
 #> 
 
@@ -165,9 +165,9 @@ p_2r(100, r.ab=.5, r.ab2=.6, return_analysis = TRUE)
 #>   <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1   100   0.5   0.6      0.05 NA   
 #> 
-#> Estimate of power: 0.175
-#> 95% Confidence Interval: [0.167, 0.182]
-#> Execution time (H:M:S): 00:00:14
+#> Estimate of power: 0.172
+#> 95% Confidence Interval: [0.165, 0.180]
+#> Execution time (H:M:S): 00:00:10
 
    # estimate n required to reach 80% power
    p_2r(n=interval(100, 5000), r.ab=.5, r.ab2=.6) |> Spower(power=.80)
@@ -181,20 +181,20 @@ p_2r(100, r.ab=.5, r.ab2=.6, return_analysis = TRUE)
 #>   <dbl> <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA   0.5   0.6      0.05   0.8
 #> 
-#> Estimate of n: 758.7
-#> 95% Confidence Interval: [748.7, 768.1]
-#> Execution time (H:M:S): 00:01:05
+#> Estimate of n: 754.2
+#> 95% Confidence Interval: [745.9, 762.1]
+#> Execution time (H:M:S): 00:00:47
 
 # }
 
 # overlap (same y, different xs)
 # H0: r.ab = r.ac
 p_2r(100, r.ab=.5, r.ac=.3, r.bc=.2)
-#> [1] 0.009094417
+#> [1] 0.2331743
 
 # nonoverlap (different ys, different xs)
 # H0: r.ab = r.cd
 p_2r(100, r.ab=.5, r.ac=.3, r.bc=.2, r.ad=.2, r.bd=.4, r.cd=.2)
-#> [1] 0.001268186
+#> [1] 0.001970134
 
 ```

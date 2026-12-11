@@ -503,7 +503,7 @@ summary(out)   # extra information
 #>  collate  C
 #>  ctype    C.UTF-8
 #>  tz       UTC
-#>  date     2026-12-10
+#>  date     2026-12-11
 #>  pandoc   3.8.3 @ /opt/hostedtoolcache/pandoc/3.8.3/x64/ (via rmarkdown)
 #>  quarto   NA
 #> 
@@ -590,7 +590,7 @@ summary(out)   # extra information
 #>  scales         1.4.0    2025-04-24 [1] RSPM
 #>  sessioninfo    1.2.4    2026-06-04 [1] RSPM
 #>  SimDesign    * 2.28     2026-10-06 [1] RSPM
-#>  Spower       * 0.8      2026-12-10 [1] local
+#>  Spower       * 0.8      2026-12-11 [1] local
 #>  systemfonts    1.3.5    2026-12-03 [1] RSPM
 #>  testthat       3.3.2    2026-01-11 [1] RSPM
 #>  textshaping    1.1.0    2026-11-20 [1] RSPM
@@ -623,10 +623,10 @@ summary(out)   # extra information
 #> [1] 1
 #> 
 #> $date_completed
-#> [1] Thu Dec 10 23:34:24 2026
+#> [1] Fri Dec 11 02:04:51 2026
 #> 
 #> $total_elapsed_time
-#> [1] 1.88s
+#> [1] 1.42s
 #> 
 #> $fixed_objects
 #> $fixed_objects$sig.level
@@ -642,7 +642,7 @@ summary(out)   # extra information
 #> character(0)
 #> 
 #> $fixed_objects$parent_frame
-#> <environment: 0x652b3647b960>
+#> <environment: 0x65312fd45f30>
 #> 
 #> 
 #> $SEED_history
@@ -709,7 +709,7 @@ summary(out)  # extra information
 #> [1] TRUE
 #> 
 #> $time
-#> [1] 13.81s
+#> [1] 11.51s
 #> 
 #> $iterations
 #> [1] 95
@@ -751,7 +751,7 @@ p_t.test(n = NA, d = .5) |> Spower(power=.8, interval=c(2,500))
 #> 
 #> Estimate of n: 64.2
 #> 95% Confidence Interval: [63.3, 65.0]
-#> Execution time (H:M:S): 00:00:13
+#> Execution time (H:M:S): 00:00:11
 
 # same as above, but in parallel with 2 cores
 out.par <- p_t.test(n = interval(2,500), d = .5) |>
@@ -774,7 +774,7 @@ summary(out.par)
 #> [1] TRUE
 #> 
 #> $time
-#> [1] 16.87s
+#> [1] 14.40s
 #> 
 #> $iterations
 #> [1] 94
@@ -837,7 +837,7 @@ p_t.test(n = interval(2,500), d = .5) |>
 #> 
 #> Estimate of n: 64.2
 #> 95% Confidence Interval: [63.5, 65.0]
-#> Execution time (H:M:S): 00:00:08
+#> Execution time (H:M:S): 00:00:07
 
 # Solve d to get .80 power (sensitivity power analysis)
 p_t.test(n = 50, d = interval(.1, 2)) |> Spower(power=.8)
@@ -853,7 +853,7 @@ p_t.test(n = 50, d = interval(.1, 2)) |> Spower(power=.8)
 #> 
 #> Estimate of d: 0.565
 #> 95% Confidence Interval: [0.562, 0.568]
-#> Execution time (H:M:S): 00:00:11
+#> Execution time (H:M:S): 00:00:09
 pwr::pwr.t.test(n=50, power=.80) # compare
 #> 
 #>      Two-sample t test power calculation 
@@ -882,7 +882,7 @@ p_t.test(n = 50, d = .5) |> Spower(power=.80, sig.level=NA)
 #> 
 #> Estimate of sig.level: 0.102
 #> 95% Confidence Interval: [0.099, 0.104]
-#> Execution time (H:M:S): 00:00:12
+#> Execution time (H:M:S): 00:00:10
 
 # Solve beta/alpha ratio to specific error trade-off constant
 #   (compromise power analysis)
@@ -944,11 +944,35 @@ d_prior(); d_prior(); d_prior()
 
 # Replace d constant with d_prior to compute expected power
 p_t.test(n = 50, d = d_prior()) |> Spower()
-#> Error in d_prior(): could not find function "d_prior"
+#> 
+#> ── Spower Results ──────────────────────────────────────────────────────────────
+#> 
+#> Design conditions:
+#> 
+#> # A tibble: 1 × 4
+#>       n       d sig.level power
+#>   <dbl>   <dbl>     <dbl> <lgl>
+#> 1    50 0.71941      0.05 NA   
+#> 
+#> Estimate of power: 0.663
+#> 95% Confidence Interval: [0.654, 0.673]
+#> Execution time (H:M:S): 00:00:01
 
 # A priori power analysis using expected power
 p_t.test(n = interval(2,500), d = d_prior()) |> Spower(power=.8)
-#> Error in d_prior(): could not find function "d_prior"
+#> 
+#> ── Spower Results ──────────────────────────────────────────────────────────────
+#> 
+#> Design conditions:
+#> 
+#> # A tibble: 1 × 4
+#>       n       d sig.level power
+#>   <dbl>   <dbl>     <dbl> <dbl>
+#> 1    NA 0.28775      0.05   0.8
+#> 
+#> Estimate of n: 74.2
+#> 95% Confidence Interval: [72.9, 75.6]
+#> Execution time (H:M:S): 00:00:16
 pwr::pwr.t.test(d=.5, power=.80) # expected power result higher than fixed d
 #> 
 #>      Two-sample t test power calculation 
@@ -1043,8 +1067,8 @@ ci_ind.t.test(n=100, d=.2) |> Spower()
 #> 1   100   0.2      0.05 NA   
 #> 
 #> Estimate of power: 0.291
-#> 95% Confidence Interval: [0.282, 0.300]
-#> Execution time (H:M:S): 00:00:02
+#> 95% Confidence Interval: [0.282, 0.299]
+#> Execution time (H:M:S): 00:00:01
 
 # compare to pwr package
 pwr::pwr.t.test(n=100, d=.2)
@@ -1076,55 +1100,52 @@ ci_equiv.t.test <- function(n, d, tol, conf.level=.95){
 
 # evaluate if CI is within tolerable interval (tol)
 ci_equiv.t.test(n=1000, d=.2, tol=c(.1, .3))
-#> [1] TRUE
+#> [1] FALSE
 
 # simulated prospective power
 ci_equiv.t.test(n=1000, d=.2, tol=c(.1, .3)) |> Spower()
-#> Warning: number of items to replace is not a multiple of replacement length
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
 #> 
 #> Design conditions:
 #> 
-#> # A tibble: 1 × 5
-#>       n     d   tol sig.level power
-#>   <dbl> <dbl> <dbl>     <dbl> <lgl>
-#> 1  1000   0.2   0.1      0.05 NA   
+#> # A tibble: 1 × 4
+#>       n     d sig.level power
+#>   <dbl> <dbl>     <dbl> <lgl>
+#> 1  1000   0.2      0.05 NA   
 #> 
-#> Estimate of power: 0.218
-#> 95% Confidence Interval: [0.210, 0.226]
+#> Estimate of power: 0.216
+#> 95% Confidence Interval: [0.208, 0.224]
 #> Execution time (H:M:S): 00:00:02
 
 # higher power with larger N (more precision) or wider tol interval
 ci_equiv.t.test(n=2000, d=.2, tol=c(.1, .3)) |> Spower()
-#> Warning: number of items to replace is not a multiple of replacement length
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
 #> 
 #> Design conditions:
 #> 
-#> # A tibble: 1 × 5
-#>       n     d   tol sig.level power
-#>   <dbl> <dbl> <dbl>     <dbl> <lgl>
-#> 1  2000   0.2   0.1      0.05 NA   
+#> # A tibble: 1 × 4
+#>       n     d sig.level power
+#>   <dbl> <dbl>     <dbl> <lgl>
+#> 1  2000   0.2      0.05 NA   
 #> 
-#> Estimate of power: 0.768
-#> 95% Confidence Interval: [0.759, 0.776]
-#> Execution time (H:M:S): 00:00:03
+#> Estimate of power: 0.782
+#> 95% Confidence Interval: [0.774, 0.790]
+#> Execution time (H:M:S): 00:00:02
 ci_equiv.t.test(n=1000, d=.2, tol=c(.1, .5)) |> Spower()
-#> Warning: number of items to replace is not a multiple of replacement length
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
 #> 
 #> Design conditions:
 #> 
-#> # A tibble: 1 × 5
-#>       n     d   tol sig.level power
-#>   <dbl> <dbl> <dbl>     <dbl> <lgl>
-#> 1  1000   0.2   0.1      0.05 NA   
+#> # A tibble: 1 × 4
+#>       n     d sig.level power
+#>   <dbl> <dbl>     <dbl> <lgl>
+#> 1  1000   0.2      0.05 NA   
 #> 
-#> Estimate of power: 0.614
-#> 95% Confidence Interval: [0.605, 0.624]
+#> Estimate of power: 0.612
+#> 95% Confidence Interval: [0.602, 0.621]
 #> Execution time (H:M:S): 00:00:02
 
 ####
@@ -1136,37 +1157,35 @@ ci_equiv.t.test(n=1000, d=.2, tol=c(.1, .5)) |> Spower()
 #   to reflect one-tailed test
 ci_equiv.t.test(n=1000, d=.2, tol=c(.1, Inf), conf.level=.90) |>
   Spower()
-#> Warning: number of items to replace is not a multiple of replacement length
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
 #> 
 #> Design conditions:
 #> 
-#> # A tibble: 1 × 6
-#>       n     d   tol conf.level sig.level power
-#>   <dbl> <dbl> <dbl>      <dbl>     <dbl> <lgl>
-#> 1  1000   0.2   0.1        0.9      0.05 NA   
+#> # A tibble: 1 × 5
+#>       n     d conf.level sig.level power
+#>   <dbl> <dbl>      <dbl>     <dbl> <lgl>
+#> 1  1000   0.2        0.9      0.05 NA   
 #> 
 #> Estimate of power: 0.724
-#> 95% Confidence Interval: [0.715, 0.733]
-#> Execution time (H:M:S): 00:00:03
+#> 95% Confidence Interval: [0.715, 0.732]
+#> Execution time (H:M:S): 00:00:02
 
 # higher LB means greater requirement for defining superiority (less power)
 ci_equiv.t.test(n=1000, d=.2, tol=c(.15, Inf), conf.level=.90) |>
   Spower()
-#> Warning: number of items to replace is not a multiple of replacement length
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
 #> 
 #> Design conditions:
 #> 
-#> # A tibble: 1 × 6
-#>       n     d   tol conf.level sig.level power
-#>   <dbl> <dbl> <dbl>      <dbl>     <dbl> <lgl>
-#> 1  1000   0.2  0.15        0.9      0.05 NA   
+#> # A tibble: 1 × 5
+#>       n     d conf.level sig.level power
+#>   <dbl> <dbl>      <dbl>     <dbl> <lgl>
+#> 1  1000   0.2        0.9      0.05 NA   
 #> 
-#> Estimate of power: 0.295
-#> 95% Confidence Interval: [0.286, 0.304]
+#> Estimate of power: 0.301
+#> 95% Confidence Interval: [0.292, 0.310]
 #> Execution time (H:M:S): 00:00:02
 
 # }
@@ -1309,10 +1328,10 @@ build
 #> <ggplot2::ggplot_built>
 #>  @ data  : List of 3
 #>  .. $ :'data.frame': 12 obs. of  12 variables:
-#>  ..  ..$ ymin       : num [1:12] 0.103 0.246 0.614 0.9 0.459 ...
-#>  ..  ..$ ymax       : num [1:12] 0.128 0.281 0.652 0.922 0.498 ...
+#>  ..  ..$ ymin       : num [1:12] 0.103 0.233 0.61 0.9 0.476 ...
+#>  ..  ..$ ymax       : num [1:12] 0.129 0.267 0.648 0.923 0.515 ...
 #>  ..  ..$ x          : num [1:12] 30 90 270 550 30 90 270 550 30 90 ...
-#>  ..  ..$ y          : num [1:12] 0.103 0.246 0.614 0.9 0.459 ...
+#>  ..  ..$ y          : num [1:12] 0.103 0.233 0.61 0.9 0.476 ...
 #>  ..  ..$ colour     : chr [1:12] "#F8766D" "#F8766D" "#F8766D" "#F8766D" ...
 #>  ..  ..$ fill       : chr [1:12] "#F8766D" "#F8766D" "#F8766D" "#F8766D" ...
 #>  ..  ..$ PANEL      : Factor w/ 1 level "1": 1 1 1 1 1 1 1 1 1 1 ...
@@ -1323,7 +1342,7 @@ build
 #>  ..  ..$ alpha      : num [1:12] 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 ...
 #>  .. $ :'data.frame': 12 obs. of  10 variables:
 #>  ..  ..$ x          : num [1:12] 30 90 270 550 30 90 270 550 30 90 ...
-#>  ..  ..$ y          : num [1:12] 0.115 0.264 0.633 0.911 0.479 ...
+#>  ..  ..$ y          : num [1:12] 0.116 0.25 0.629 0.912 0.496 ...
 #>  ..  ..$ colour     : chr [1:12] "#F8766D" "#F8766D" "#F8766D" "#F8766D" ...
 #>  ..  ..$ fill       : chr [1:12] "#F8766D" "#F8766D" "#F8766D" "#F8766D" ...
 #>  ..  ..$ PANEL      : Factor w/ 1 level "1": 1 1 1 1 1 1 1 1 1 1 ...
@@ -1334,7 +1353,7 @@ build
 #>  ..  ..$ alpha      : logi [1:12] NA NA NA NA NA NA ...
 #>  .. $ :'data.frame': 12 obs. of  10 variables:
 #>  ..  ..$ x     : num [1:12] 30 90 270 550 30 90 270 550 30 90 ...
-#>  ..  ..$ y     : num [1:12] 0.115 0.264 0.633 0.911 0.479 ...
+#>  ..  ..$ y     : num [1:12] 0.116 0.25 0.629 0.912 0.496 ...
 #>  ..  ..$ colour: chr [1:12] "#F8766D" "#F8766D" "#F8766D" "#F8766D" ...
 #>  ..  ..$ fill  : chr [1:12] "#F8766D" "#F8766D" "#F8766D" "#F8766D" ...
 #>  ..  ..$ PANEL : Factor w/ 1 level "1": 1 1 1 1 1 1 1 1 1 1 ...
@@ -1419,11 +1438,11 @@ build
 #>  .. .. $ n        : num  30 90 270 550 30 90 270 550 30 90 ...
 #>  .. .. $ d        : Factor w/ 3 levels "0.2","0.5","0.8": 1 1 1 1 2 2 2 2 3 3 ...
 #>  .. .. $ sig.level: num  0.05 0.05 0.05 0.05 0.05 0.05 0.05 0.05 0.05 0.05 ...
-#>  .. .. $ power    : num  0.115 0.264 0.633 0.911 0.479 ...
-#>  .. .. $ CI_2.5   : num  0.103 0.246 0.614 0.9 0.459 ...
-#>  .. .. $ CI_97.5  : num  0.128 0.281 0.652 0.922 0.498 ...
-#>  .. .. $ CI.low   : num  0.103 0.246 0.614 0.9 0.459 ...
-#>  .. .. $ CI.high  : num  0.128 0.281 0.652 0.922 0.498 ...
+#>  .. .. $ power    : num  0.116 0.25 0.629 0.912 0.496 ...
+#>  .. .. $ CI_2.5   : num  0.103 0.233 0.61 0.9 0.476 ...
+#>  .. .. $ CI_97.5  : num  0.129 0.267 0.648 0.923 0.515 ...
+#>  .. .. $ CI.low   : num  0.103 0.233 0.61 0.9 0.476 ...
+#>  .. .. $ CI.high  : num  0.129 0.267 0.648 0.923 0.515 ...
 #>  .. @ layers     : List of 3
 #>  .. .. $ geom_ribbon:Classes 'LayerInstance', 'Layer', 'ggproto', 'gg' <ggproto object: Class LayerInstance, Layer, gg>
 #>     aes_params: list
@@ -1706,13 +1725,13 @@ build
 #>     super:  <ggproto object: Class Guides, gg> 
 #>  .. @ mapping    : <ggplot2::mapping>List of 4
 #>  .. .. $ x     : language ~.data[["n"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x652b3b7f62e0> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x65313a255a70> 
 #>  .. .. $ y     : language ~power
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x652b3b7f62e0> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x65313a255a70> 
 #>  .. .. $ colour: language ~.data[["d"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x652b3b7f62e0> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x65313a255a70> 
 #>  .. .. $ fill  : language ~.data[["d"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x652b3b7f62e0> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x65313a255a70> 
 #>  .. .. - attr(*, "class")= chr [1:2] "uneval" "gg"
 #>  .. @ theme      : <theme>List of 144
 #>  .. .. $ line                            : <ggplot2::element_line>
@@ -2163,17 +2182,17 @@ build
 #>  .. .. $ alt   : chr ""
 #>  .. .. - attr(*, "class")= chr "gg"
 #>  .. @ meta       : list()
-#>  .. @ plot_env   : <environment: 0x652b3b7f62e0> 
+#>  .. @ plot_env   : <environment: 0x65313a255a70> 
 
 df <- build$plot$data
 head(df)
 #>     n   d sig.level  power    CI_2.5   CI_97.5    CI.low   CI.high
-#> 1  30 0.2      0.05 0.1152 0.1026851 0.1277149 0.1026851 0.1277149
-#> 2  90 0.2      0.05 0.2636 0.2463294 0.2808706 0.2463294 0.2808706
-#> 3 270 0.2      0.05 0.6328 0.6139043 0.6516957 0.6139043 0.6516957
-#> 4 550 0.2      0.05 0.9112 0.9000496 0.9223504 0.9000496 0.9223504
-#> 5  30 0.5      0.05 0.4788 0.4592180 0.4983820 0.4592180 0.4983820
-#> 6  90 0.5      0.05 0.9192 0.9085171 0.9298829 0.9085171 0.9298829
+#> 1  30 0.2      0.05 0.1160 0.1034474 0.1285526 0.1034474 0.1285526
+#> 2  90 0.2      0.05 0.2496 0.2326353 0.2665647 0.2326353 0.2665647
+#> 3 270 0.2      0.05 0.6292 0.6102660 0.6481340 0.6102660 0.6481340
+#> 4 550 0.2      0.05 0.9116 0.9004723 0.9227277 0.9004723 0.9227277
+#> 5  30 0.5      0.05 0.4956 0.4760011 0.5151989 0.4760011 0.5151989
+#> 6  90 0.5      0.05 0.9100 0.8987819 0.9212181 0.8987819 0.9212181
 ggplot(df, aes(n, power, linetype=d)) + geom_line()
 
 
@@ -2200,8 +2219,8 @@ nbatch
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    30   0.2      0.05 NA   
 #> 
-#> Estimate of power: 0.112
-#> 95% Confidence Interval: [0.092, 0.132]
+#> Estimate of power: 0.109
+#> 95% Confidence Interval: [0.090, 0.128]
 #> Execution time (H:M:S): 00:00:00
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -2213,8 +2232,8 @@ nbatch
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    90   0.2      0.05 NA   
 #> 
-#> Estimate of power: 0.269
-#> 95% Confidence Interval: [0.242, 0.296]
+#> Estimate of power: 0.292
+#> 95% Confidence Interval: [0.264, 0.320]
 #> Execution time (H:M:S): 00:00:00
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -2226,8 +2245,8 @@ nbatch
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1   270   0.2      0.05 NA   
 #> 
-#> Estimate of power: 0.604
-#> 95% Confidence Interval: [0.574, 0.634]
+#> Estimate of power: 0.660
+#> 95% Confidence Interval: [0.631, 0.689]
 #> Execution time (H:M:S): 00:00:00
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -2239,15 +2258,15 @@ nbatch
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1   550   0.2      0.05 NA   
 #> 
-#> Estimate of power: 0.925
-#> 95% Confidence Interval: [0.909, 0.941]
+#> Estimate of power: 0.907
+#> 95% Confidence Interval: [0.889, 0.925]
 #> Execution time (H:M:S): 00:00:00
 as.data.frame(nbatch)
 #>     n   d sig.level power     CI_2.5   CI_97.5
-#> 1  30 0.2      0.05 0.112 0.09245374 0.1315463
-#> 2  90 0.2      0.05 0.269 0.24151581 0.2964842
-#> 3 270 0.2      0.05 0.604 0.57368803 0.6343120
-#> 4 550 0.2      0.05 0.925 0.90867514 0.9413249
+#> 1  30 0.2      0.05 0.109 0.08968476 0.1283152
+#> 2  90 0.2      0.05 0.292 0.26381902 0.3201810
+#> 3 270 0.2      0.05 0.660 0.63063977 0.6893602
+#> 4 550 0.2      0.05 0.907 0.88899914 0.9250009
 
 # plot the results, but avoid further computations
 SpowerCurve(batch=nbatch)

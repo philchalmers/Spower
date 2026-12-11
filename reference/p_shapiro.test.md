@@ -35,7 +35,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # 50 observations drawn from normal distribution (null is true)
 p_shapiro.test(rnorm(50))
-#> [1] 0.5899759
+#> [1] 0.7202482
 
 # return analysis object
 p_shapiro.test(rnorm(50), TRUE)
@@ -43,46 +43,44 @@ p_shapiro.test(rnorm(50), TRUE)
 #>  Shapiro-Wilk normality test
 #> 
 #> data:  dist
-#> W = 0.99037, p-value = 0.9544
+#> W = 0.98245, p-value = 0.6588
 #> 
 
 # 50 observations from slightly skewed chi-squared distribution (power)
 p_shapiro.test(rchisq(50, df=100))
-#> [1] 0.1667151
+#> [1] 0.1037453
 
 # \donttest{
     # empirical Type I error rate estimate
     p_shapiro.test(rnorm(50)) |> Spower()
-#> Warning: number of items to replace is not a multiple of replacement length
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
 #> 
 #> Design conditions:
 #> 
-#> # A tibble: 1 × 3
-#>       dist sig.level power
-#>      <dbl>     <dbl> <lgl>
-#> 1 -0.67064      0.05 NA   
+#> # A tibble: 1 × 2
+#>   sig.level power
+#>       <dbl> <lgl>
+#> 1      0.05 NA   
 #> 
-#> Estimate of power: 0.050
-#> 95% Confidence Interval: [0.046, 0.054]
+#> Estimate of power: 0.052
+#> 95% Confidence Interval: [0.048, 0.056]
 #> Execution time (H:M:S): 00:00:01
 
     # power
     p_shapiro.test(rchisq(50, df=100)) |> Spower()
-#> Warning: number of items to replace is not a multiple of replacement length
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
 #> 
 #> Design conditions:
 #> 
-#> # A tibble: 1 × 3
-#>     dist sig.level power
-#>    <dbl>     <dbl> <lgl>
-#> 1 95.969      0.05 NA   
+#> # A tibble: 1 × 2
+#>   sig.level power
+#>       <dbl> <lgl>
+#> 1      0.05 NA   
 #> 
 #> Estimate of power: 0.101
-#> 95% Confidence Interval: [0.095, 0.107]
+#> 95% Confidence Interval: [0.095, 0.106]
 #> Execution time (H:M:S): 00:00:01
 # }
 ```

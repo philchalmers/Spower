@@ -196,36 +196,36 @@ number state is restored afterwards</p></dd>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># 100 observations, .5 correlation, tetrachoric estimate</span></span></span>
 <span class="r-in"><span><span class="fu">p_r.cat</span><span class="op">(</span><span class="fl">100</span>, r<span class="op">=</span><span class="fl">.5</span>, tauX<span class="op">=</span><span class="fl">0</span>, tauY<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2.82707e-09</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.004115305</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># return analysis model</span></span></span>
 <span class="r-in"><span><span class="fu">p_r.cat</span><span class="op">(</span><span class="fl">100</span>, r<span class="op">=</span><span class="fl">.5</span>, tauX<span class="op">=</span><span class="fl">0</span>, tauY<span class="op">=</span><span class="fl">1</span>, return_analysis<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Polychoric Correlation, ML est. = 0.2104 (0.1905)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Polychoric Correlation, ML est. = 0.3383 (0.1676)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Row Threshold</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Threshold Std.Err.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        1.08   0.1559</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      0.8779   0.1446</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Column Threshold</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Threshold Std.Err.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    -0.02507   0.1253</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     0.02507   0.1253</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># polyserial estimate (Y continuous)</span></span></span>
 <span class="r-in"><span><span class="fu">p_r.cat</span><span class="op">(</span><span class="fl">50</span>, r<span class="op">=</span><span class="fl">.5</span>, tauX<span class="op">=</span><span class="fl">0</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.0004682718</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 8.896484e-06</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># score test (null SE simulated once, then cached)</span></span></span>
 <span class="r-in"><span><span class="fu">p_r.cat</span><span class="op">(</span><span class="fl">100</span>, r<span class="op">=</span><span class="fl">.5</span>, tauX<span class="op">=</span><span class="fl">0</span>, tauY<span class="op">=</span><span class="fl">1</span>, score<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.001160598</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.05450315</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># null SE computed explicitly and supplied</span></span></span>
 <span class="r-in"><span><span class="va">SE0</span> <span class="op">&lt;-</span> <span class="fu">SE_r.cat</span><span class="op">(</span><span class="fl">100</span>, rho<span class="op">=</span><span class="fl">0</span>, tauX<span class="op">=</span><span class="fl">0</span>, tauY<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">p_r.cat</span><span class="op">(</span><span class="fl">100</span>, r<span class="op">=</span><span class="fl">.5</span>, tauX<span class="op">=</span><span class="fl">0</span>, tauY<span class="op">=</span><span class="fl">1</span>, score<span class="op">=</span><span class="cn">TRUE</span>, SE.H0<span class="op">=</span><span class="va">SE0</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.0006242181</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.004934661</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
