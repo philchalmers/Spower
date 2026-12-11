@@ -17,6 +17,8 @@ p_t.test(
   means = NULL,
   sds = NULL,
   conf.level = 0.95,
+  dz = NULL,
+  r_pre_post = 0,
   gen_fun = gen_t.test,
   return_analysis = FALSE,
   ...
@@ -30,6 +32,7 @@ gen_t.test(
   type = "two.sample",
   means = NULL,
   sds = NULL,
+  r_pre_post = 0,
   ...
 )
 }
@@ -41,10 +44,10 @@ observed)}
 \item{d}{Cohen's standardized effect size \code{d}. For the generated data this standardized
 mean appears in the first group (two-sample)/first time point (paired samples).
 Note that for paired samples the default \code{gen_fun} draws the two time points
-independently (i.e., a within-pair correlation of 0), so the effect size for the
-difference scores is \eqn{d_z = d/\sqrt{2}}. To match software that is
-parameterized in terms of \eqn{d_z} (e.g., G*Power) use \code{d = dz * sqrt(2)}
-or supply a custom \code{gen_fun}}
+with a within-pair correlation of \code{r_pre_post} (0 by default), so the
+effect size for the difference scores is \eqn{d_z = d/\sqrt{2(1-\rho)}}.
+To match software that is parameterized in terms of \eqn{d_z}
+(e.g., G*Power) use the \code{dz} argument instead}
 
 \item{mu}{population mean to test against}
 
@@ -72,6 +75,16 @@ then these are set to a vector of 1's}
 
 \item{conf.level}{confidence interval level passed
 to \code{\link[stats]{t.test}}}
+
+\item{dz}{(optional) for paired samples, the standardized mean of the
+difference scores, \eqn{d_z}. Used instead of \code{d}, and internally
+transformed to
+\code{d = dz * sqrt(sds[1]^2 + sds[2]^2 - 2 * r_pre_post * sds[1] * sds[2])}.
+Only applicable when \code{type = 'paired'}}
+
+\item{r_pre_post}{population correlation between the two time points
+when \code{type = 'paired'}. The default of 0 draws the time points
+independently. Passed to \code{gen_fun}}
 
 \item{gen_fun}{function used to generate the required two-sample data.
 Object returned must be a \code{list} containing one (one-sample) or
@@ -112,6 +125,8 @@ p_t.test(n=50, means = c(0,1), sds = c(2,2))
 
 # paired and one-sample tests
 p_t.test(n=50, d=0.5, type = 'paired') # n = number of pairs
+p_t.test(n=50, d=0.5, type = 'paired', r_pre_post = .6) # correlated time points
+p_t.test(n=50, dz=0.5, type = 'paired') # effect size of difference scores
 p_t.test(n=50, d=0.5, type = 'one.sample')
 
 # return analysis object

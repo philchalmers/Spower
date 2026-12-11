@@ -45,6 +45,7 @@ Suggests:
     extraDistr,
     copula,
         effectsize,
+	MASS,
 	pwr
 VignetteBuilder: knitr
 ByteCompile: yes

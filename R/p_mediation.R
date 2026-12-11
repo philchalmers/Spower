@@ -12,8 +12,18 @@
 #' @param cprime partial regression coefficient for the path X -> Y
 #' @param dichotomous.X logical; should the X variable be generated as though it
 #'  were dichotomous? If TRUE then \code{n} represents the sample size per group
-#' @param method type of inferential method to use. Default uses the Wald
-#'    (a.k.a., Sobel) test
+#' @param method type of inferential method to use for the indirect
+#'    effect \code{a*b}. Default \code{'wald'} uses the Wald
+#'    (a.k.a., Sobel) test. Alternatively, \code{'boot'} uses a nonparametric
+#'    percentile bootstrap of the two regressions, while \code{'MC'} uses the
+#'    Monte Carlo method, drawing \code{a} and \code{b} from their asymptotic
+#'    sampling distribution. For both, the returned p-value is
+#'    \code{2 * min(P(ab <= 0), P(ab >= 0))} over the \code{R} draws, so
+#'    \code{p < sig.level} when the percentile \code{1 - sig.level}
+#'    confidence interval excludes 0. These methods are more powerful than the
+#'    Wald test, but \code{'boot'} in particular is much slower
+#' @param R number of bootstrap or Monte Carlo draws when
+#'    \code{method = 'boot'} or \code{'MC'}. Ignored when \code{method = 'wald'}
 #' @param gen_fun function used to generate the required data.
 #'   Object returned must be a \code{data.frame} with the columns
 #'   \code{"X"}, \code{"M"}, and \code{"Y"}. Default uses \code{\link{gen_mediation}}
@@ -36,6 +46,10 @@
 #' # joint test H0: a*b = 0
 #' p_mediation(50, a=sqrt(.35), b=sqrt(.35), cprime=.39)
 #' p_mediation(50, a=sqrt(.35), b=sqrt(.35), cprime=.39, dichotomous.X=TRUE)
+#'
+#' # Monte Carlo and bootstrap tests of a*b
+#' p_mediation(50, a=sqrt(.35), b=sqrt(.35), cprime=.39, method='MC')
+#' p_mediation(50, a=sqrt(.35), b=sqrt(.35), cprime=.39, method='boot')
 #'
 #' # return analysis model
 #' p_mediation(50, a=sqrt(.35), b=sqrt(.35), cprime=.39, return_analysis=TRUE)
@@ -75,8 +89,9 @@
 #'
 #' @export
 p_mediation <- function(n, a, b, cprime, dichotomous.X=FALSE, method = 'wald',
-						sd.X=1, sd.Y=1, sd.M=1,
+						sd.X=1, sd.Y=1, sd.M=1, R = 1000,
 						gen_fun=gen_mediation, return_analysis = FALSE, ...){
+	method <- match.arg(method, c('wald', 'boot', 'MC'))
 	dat <- gen_fun(n, a=a, b=b, cprime=cprime,
 				   sd.X=sd.X, sd.Y=sd.Y, sd.M=sd.M,
 				   dichotomous.X=dichotomous.X, ...)
@@ -93,12 +108,33 @@ p_mediation <- function(n, a, b, cprime, dichotomous.X=FALSE, method = 'wald',
 	if(!lavaan::lavInspect(fit, 'converged'))
 		stop('Model did not converge')
 	if(return_analysis) return(fit)
-	PE <- lavaan::parameterEstimates(fit)
-	if(method == 'wald')
+	if(method == 'wald'){
+		PE <- lavaan::parameterEstimates(fit)
 		p <- PE$pvalue[PE$lhs == 'ab']   # joint test
-	else stop('other methods not yet supported')
+	} else if(method == 'MC'){
+		est <- lavaan::coef(fit)[c('a', 'b')]
+		vc <- lavaan::vcov(fit)[c('a', 'b'), c('a', 'b')]
+		draws <- matrix(rnorm(R*2), R, 2) %*% chol(vc)
+		ab <- (draws[,1] + est[1]) * (draws[,2] + est[2])
+		p <- p_percentile(ab)
+	} else if(method == 'boot'){
+		X1 <- cbind(1, dat$X)
+		X2 <- cbind(1, dat$M, dat$X)
+		N <- nrow(dat)
+		ab <- vapply(seq_len(R), \(i){
+			pick <- sample.int(N, N, replace=TRUE)
+			a <- .lm.fit(X1[pick, , drop=FALSE], dat$M[pick])$coefficients[2L]
+			b <- .lm.fit(X2[pick, , drop=FALSE], dat$Y[pick])$coefficients[2L]
+			a * b
+		}, numeric(1L))
+		p <- p_percentile(ab)
+	}
 	p
 }
+
+# two-sided percentile p-value for H0: theta = 0 given draws of theta
+p_percentile <- function(draws)
+	min(1, 2 * min(mean(draws <= 0), mean(draws >= 0)))
 
 #' @rdname p_mediation
 #' @export

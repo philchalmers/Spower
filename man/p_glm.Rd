@@ -12,12 +12,21 @@ p_glm(
   test,
   sigma = NULL,
   family = gaussian(),
+  dispersion = NULL,
   gen_fun = gen_glm,
   return_analysis = FALSE,
   ...
 )
 
-gen_glm(formula, X, betas, sigma = NULL, family = gaussian(), ...)
+gen_glm(
+  formula,
+  X,
+  betas,
+  sigma = NULL,
+  family = gaussian(),
+  dispersion = NULL,
+  ...
+)
 }
 \arguments{
 \item{formula}{formula passed to either \code{\link{lm}} or
@@ -35,7 +44,20 @@ to evaluate multiple tests}
 \item{sigma}{residual standard deviation for linear model. Only
 used when \code{family = 'gaussian'}}
 
-\item{family}{family of distributions to use (see \code{\link{family}})}
+\item{family}{family of distributions to use (see \code{\link{family}}).
+Data generation is supported for \code{gaussian()}, \code{binomial()},
+\code{poisson()}, \code{Gamma()}, and \code{MASS::negative.binomial(theta)}
+(any link function). Negative binomial models are analysed with
+\code{\link[MASS]{glm.nb}}, which estimates \code{theta}, while the
+remaining families use \code{\link{glm}}. Other families may be used
+if the family object is given a \code{sample} element, which must be a
+function of the form \code{function(mus)} returning one draw for each
+conditional mean}
+
+\item{dispersion}{dispersion parameter for \code{family = Gamma()},
+where the shape parameter is \code{1/dispersion} (hence, the
+coefficient of variation is \code{sqrt(dispersion)}). This matches the
+dispersion reported by \code{summary.glm()}}
 
 \item{gen_fun}{function used to generate the required data.
 Object returned must be a \code{data.frame}. Default uses \code{\link{gen_glm}}.
@@ -76,6 +98,14 @@ p_glm(y ~ G + C, test="Gtreatment = 0",
 # ANCOVA setup with poisson regression
 p_glm(y ~ G + C, test="Gtreatment = 0",
   X=X, betas=c(-2, .5, .01), family=poisson())
+
+# ANCOVA setup with Gamma regression (log link, shape = 1/dispersion = 2)
+p_glm(y ~ G + C, test="Gtreatment = 0",
+  X=X, betas=c(1, .5, .01), family=Gamma(link='log'), dispersion=.5)
+
+# ANCOVA setup with negative binomial regression (theta = 2)
+p_glm(y ~ G + C, test="Gtreatment = 0",
+  X=X, betas=c(-2, .5, .01), family=MASS::negative.binomial(2))
 
 \donttest{
 

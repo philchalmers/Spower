@@ -170,6 +170,29 @@ test_that('rerun', {
 
 })
 
+test_that('p_t.test paired r_pre_post and dz', {
+
+	# default draws unchanged by the new inputs
+	set.seed(1); p0 <- p_t.test(n=20, d=.5, type='paired')
+	set.seed(1); p1 <- p_t.test(n=20, d=.5, type='paired', r_pre_post=0)
+	expect_equal(p0, p1)
+
+	set.seed(1)
+	dat <- gen_t.test(n=5000, d=.5, type='paired', r_pre_post=.6)
+	expect_equal(cor(dat[[1]], dat[[2]]), .6, tolerance=.05)
+	expect_equal(sapply(dat, sd), c(1, 1), tolerance=.05)
+
+	# dz with correlated, unequal SD time points; pwr gives 0.808
+	set.seed(1)
+	out <- p_t.test(n=34, dz=.5, r_pre_post=.7, sds=c(1, 2), type='paired') |>
+		Spower(replications=2000, verbose=FALSE)
+	expect_equal(out$power, .808, tolerance=.03)
+
+	expect_error(p_t.test(n=34, dz=.5), 'paired')
+	expect_error(p_t.test(n=34, d=.5, r_pre_post=.3), 'paired')
+	expect_error(p_t.test(n=34, d=.5, dz=.5, type='paired'), 'only one')
+})
+
 test_that('scope', {
 
 	mygen_fun <- function(n, n2_n1, d, df, ...){
@@ -285,6 +308,41 @@ test_that('scope', {
 	expect_is(out, 'Spower')
 })
 
+test_that('p_glm families', {
+
+	set.seed(1)
+	X <- data.frame(G = factor(rep(c('control', 'treatment'), each=500)),
+					C = sample(50:100, 1000, replace=TRUE))
+
+	# Gamma: shape = 1/dispersion
+	dat <- gen_glm(y ~ G + C, X=X, betas=c(1, .5, .01),
+				   family=Gamma(link='log'), dispersion=.5)
+	mod <- glm(y ~ G + C, data=dat, family=Gamma(link='log'))
+	expect_equal(unname(coef(mod)), c(1, .5, .01), tolerance=.2)
+	expect_equal(summary(mod)$dispersion, .5, tolerance=.1)
+	p <- p_glm(y ~ G + C, test="Gtreatment = 0", X=X, betas=c(1, .5, .01),
+			   family=Gamma(link='log'), dispersion=.5)
+	expect_true(p < .05)
+	expect_error(p_glm(y ~ G + C, test="Gtreatment = 0", X=X, betas=c(1, .5, .01),
+					   family=Gamma()), 'dispersion')
+
+	# negative binomial, analysed with glm.nb (theta estimated)
+	mod <- p_glm(y ~ G + C, test="Gtreatment = 0", X=X, betas=c(-2, .5, .02),
+				 family=MASS::negative.binomial(2), return_analysis=TRUE)
+	expect_true(inherits(mod, 'negbin'))
+	expect_equal(mod$theta, 2, tolerance=.2)
+	expect_equal(unname(coef(mod)), c(-2, .5, .02), tolerance=.2)
+
+	# unsupported families, unless a sample() element is supplied
+	expect_error(p_glm(y ~ G + C, test="Gtreatment = 0", X=X, betas=c(1, .5, .01),
+					   family=inverse.gaussian()), 'not yet supported')
+	fam <- quasipoisson()
+	fam$sample <- function(mus) rpois(length(mus), lambda=mus)
+	p <- p_glm(y ~ G + C, test="Gtreatment = 0", X=X, betas=c(-2, .5, .01),
+			   family=fam)
+	expect_true(p >= 0 && p <= 1)
+})
+
 test_that('call_inputs', {
 
 	library(bayestestR)
@@ -334,6 +392,25 @@ test_that('CI helpers', {
 	expect_error(is.outside_CI(.5, c(.2, .4, .6)))
 	expect_true(is.CI_within(c(.2, .4), c(.1, Inf)))
 	expect_error(is.CI_within(c(.2, .4), .1))
+})
+
+test_that('p_mediation methods', {
+
+	set.seed(1)
+	for(m in c('wald', 'MC', 'boot')){
+		p <- p_mediation(50, a=.3, b=.3, cprime=.2, method=m, R=200)
+		expect_true(p >= 0 && p <= 1)
+	}
+	expect_equal(Spower:::p_percentile(c(-1, 1:9)), .2)
+	expect_equal(Spower:::p_percentile(1:10), 0)
+	expect_error(p_mediation(50, a=.3, b=.3, cprime=.2, method='sobel'))
+
+	# MC more powerful than Wald for small a*b
+	set.seed(1)
+	pw <- sapply(c('wald', 'MC'), \(m)
+		 Spower(p_mediation(n=100, a=.25, b=.25, cprime=.2, method=m, R=500),
+		 	   replications=200, verbose=FALSE)$power)
+	expect_true(all(pw[-1] > pw[1]))
 })
 
 test_that('keep sig.direction', {

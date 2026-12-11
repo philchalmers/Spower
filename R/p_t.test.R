@@ -12,10 +12,18 @@
 #' @param d Cohen's standardized effect size \code{d}. For the generated data this standardized
 #'   mean appears in the first group (two-sample)/first time point (paired samples).
 #'   Note that for paired samples the default \code{gen_fun} draws the two time points
-#'   independently (i.e., a within-pair correlation of 0), so the effect size for the
-#'   difference scores is \eqn{d_z = d/\sqrt{2}}. To match software that is
-#'   parameterized in terms of \eqn{d_z} (e.g., G*Power) use \code{d = dz * sqrt(2)}
-#'   or supply a custom \code{gen_fun}
+#'   with a within-pair correlation of \code{r_pre_post} (0 by default), so the
+#'   effect size for the difference scores is \eqn{d_z = d/\sqrt{2(1-\rho)}}.
+#'   To match software that is parameterized in terms of \eqn{d_z}
+#'   (e.g., G*Power) use the \code{dz} argument instead
+#' @param dz (optional) for paired samples, the standardized mean of the
+#'   difference scores, \eqn{d_z}. Used instead of \code{d}, and internally
+#'   transformed to
+#'   \code{d = dz * sqrt(sds[1]^2 + sds[2]^2 - 2 * r_pre_post * sds[1] * sds[2])}.
+#'   Only applicable when \code{type = 'paired'}
+#' @param r_pre_post population correlation between the two time points
+#'   when \code{type = 'paired'}. The default of 0 draws the time points
+#'   independently. Passed to \code{gen_fun}
 #' @param mu population mean to test against
 #' @param r (optional) instead of specifying \code{d} specify
 #'   a point-biserial correlation. Internally this is transformed
@@ -64,6 +72,8 @@
 #'
 #' # paired and one-sample tests
 #' p_t.test(n=50, d=0.5, type = 'paired') # n = number of pairs
+#' p_t.test(n=50, d=0.5, type = 'paired', r_pre_post = .6) # correlated time points
+#' p_t.test(n=50, dz=0.5, type = 'paired') # effect size of difference scores
 #' p_t.test(n=50, d=0.5, type = 'one.sample')
 #'
 #' # return analysis object
@@ -133,6 +143,7 @@
 p_t.test <- function(n, d, mu = 0, r = NULL, type = 'two.sample',
 					 n2_n1 = 1, alternative = 'two.sided',
 					 var.equal = TRUE, means=NULL, sds=NULL, conf.level = .95,
+					 dz = NULL, r_pre_post = 0,
 					 gen_fun=gen_t.test, return_analysis = FALSE, ...) {
 	type <- match.arg(type, c('two.sample', 'one.sample', 'paired'))
 	if(is.null(means))
@@ -142,8 +153,19 @@ p_t.test <- function(n, d, mu = 0, r = NULL, type = 'two.sample',
 		type <- 'two.sample'
 		stopifnot(var.equal)
 	}
+	stopifnot(length(r_pre_post) == 1L, abs(r_pre_post) < 1)
+	if(r_pre_post != 0 && type != 'paired')
+		stop("r_pre_post only applicable when type = 'paired'", call.=FALSE)
+	if(!is.null(dz)){
+		if(type != 'paired')
+			stop("dz only applicable when type = 'paired'", call.=FALSE)
+		if(!missing(d) || !is.null(means))
+			stop('Please use only one of d, dz, or means', call.=FALSE)
+		s <- if(is.null(sds)) c(1, 1) else sds
+		d <- dz * sqrt(s[1]^2 + s[2]^2 - 2 * r_pre_post * s[1] * s[2])
+	}
 	dat <- gen_fun(n=n, n2_n1=n2_n1, d=d, r=r, type=type,
-				   means=means, sds=sds, ...)
+				   means=means, sds=sds, r_pre_post=r_pre_post, ...)
 	res <- if(type == 'paired'){
 		t.test(dat[[1]], dat[[2]], mu=mu,
 			   paired=TRUE, conf.level=conf.level, alternative=alternative)
@@ -161,7 +183,7 @@ p_t.test <- function(n, d, mu = 0, r = NULL, type = 'two.sample',
 #' @rdname p_t.test
 #' @export
 gen_t.test <- function(n, d, n2_n1 = 1, r = NULL, type = 'two.sample',
-					   means=NULL, sds=NULL, ...){
+					   means=NULL, sds=NULL, r_pre_post = 0, ...){
 	if(!is.null(r)){
 		type <- 'two.sample'
 		d <- r2d(r, n0=n, n1=n*n2_n1)
@@ -181,12 +203,14 @@ gen_t.test <- function(n, d, n2_n1 = 1, r = NULL, type = 'two.sample',
 	} else {
 		if(!is.null(means)){
 			if(!missing(d)) stop('d argument cannot be used with means')
-			group1 <- rnorm(n, mean=means[1], sd=sds[1])
-			group2 <- rnorm(n * n2_n1, mean=means[2], sd=sds[2])
-		} else {
-			group1 <- rnorm(n, mean=d, sd = sds[1])
-			group2 <- rnorm(n * n2_n1, sd = sds[2])
-		}
+		} else means <- c(d, 0)
+		# same draws as rnorm(n, mean, sd) when r_pre_post = 0
+		z1 <- rnorm(n)
+		z2 <- rnorm(n * n2_n1)
+		if(type == 'paired' && r_pre_post != 0)
+			z2 <- r_pre_post * z1 + sqrt(1 - r_pre_post^2) * z2
+		group1 <- means[1] + sds[1] * z1
+		group2 <- means[2] + sds[2] * z2
 		dat <- list(group1, group2)
 	}
 	dat
