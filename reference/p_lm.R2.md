@@ -109,11 +109,11 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # 5 fixed IVs, R^2 = .1, sample size of 95
 p_lm.R2(n=95, R2=.1, k=5)
-#> [1] 0.001722894
+#> [1] 0.003776438
 
 # random model
 p_lm.R2(n=95, R2=.1, k=5, fixed=FALSE)
-#> [1] 0.01888782
+#> [1] 0.02154198
 
 # return analysis model
 p_lm.R2(n=95, R2=.1, k=5, return_analysis=TRUE)
@@ -123,10 +123,10 @@ p_lm.R2(n=95, R2=.1, k=5, return_analysis=TRUE)
 #> 
 #> Coefficients:
 #> (Intercept)           X1           X2           X3           X4           X5  
-#>    -0.09095      0.29090     -0.02254     -0.06913     -0.11466     -0.05304  
+#>   -0.008193     0.250118     0.024894    -0.060488     0.061282     0.119353  
 #> 
 
 # nested test, H0: R2 = .3 for the model with 1 IV
 p_lm.R2(n=100, R2=.4, R2_0=.3, k=5, k.R2_0=1)
-#> [1] 0.001157414
+#> [1] 0.0003886769
 ```

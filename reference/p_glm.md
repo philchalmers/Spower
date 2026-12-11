@@ -13,12 +13,21 @@ p_glm(
   test,
   sigma = NULL,
   family = gaussian(),
+  dispersion = NULL,
   gen_fun = gen_glm,
   return_analysis = FALSE,
   ...
 )
 
-gen_glm(formula, X, betas, sigma = NULL, family = gaussian(), ...)
+gen_glm(
+  formula,
+  X,
+  betas,
+  sigma = NULL,
+  family = gaussian(),
+  dispersion = NULL,
+  ...
+)
 ```
 
 ## Arguments
@@ -51,7 +60,26 @@ gen_glm(formula, X, betas, sigma = NULL, family = gaussian(), ...)
 - family:
 
   family of distributions to use (see
-  [`family`](https://rdrr.io/r/stats/family.html))
+  [`family`](https://rdrr.io/r/stats/family.html)). Data generation is
+  supported for [`gaussian()`](https://rdrr.io/r/stats/family.html),
+  [`binomial()`](https://rdrr.io/r/stats/family.html),
+  [`poisson()`](https://rdrr.io/r/stats/family.html),
+  [`Gamma()`](https://rdrr.io/r/stats/family.html), and
+  `MASS::negative.binomial(theta)` (any link function). Negative
+  binomial models are analysed with
+  [`glm.nb`](https://rdrr.io/pkg/MASS/man/glm.nb.html), which estimates
+  `theta`, while the remaining families use
+  [`glm`](https://rdrr.io/r/stats/glm.html). Other families may be used
+  if the family object is given a `sample` element, which must be a
+  function of the form `function(mus)` returning one draw for each
+  conditional mean
+
+- dispersion:
+
+  dispersion parameter for `family = Gamma()`, where the shape parameter
+  is `1/dispersion` (hence, the coefficient of variation is
+  `sqrt(dispersion)`). This matches the dispersion reported by
+  [`summary.glm()`](https://rdrr.io/r/stats/summary.glm.html)
 
 - gen_fun:
 
@@ -89,17 +117,17 @@ X <- data.frame(G = factor(rep(c('control', 'treatment'), each=50)),
                 C = sample(50:100, 100, replace=TRUE))
 head(X)
 #>         G  C
-#> 1 control 80
-#> 2 control 81
-#> 3 control 67
-#> 4 control 55
-#> 5 control 67
-#> 6 control 84
+#> 1 control 87
+#> 2 control 64
+#> 3 control 91
+#> 4 control 70
+#> 5 control 79
+#> 6 control 65
 
 # ANCOVA setup
 p_glm(y ~ G + C, test="Gtreatment = 0",
   X=X, betas=c(10, .3, 1), sigma=1)
-#> [1] 0.1796227
+#> [1] 0.4877478
 
 # return analysis model
 p_glm(y ~ G + C, test="Gtreatment = 0",
@@ -110,19 +138,29 @@ p_glm(y ~ G + C, test="Gtreatment = 0",
 #> 
 #> Coefficients:
 #> (Intercept)   Gtreatment            C  
-#>     10.5070       0.2563       0.9946  
+#>      9.7759       0.6468       1.0000  
 #> 
 
 
 # ANCOVA setup with logistic regression
 p_glm(y ~ G + C, test="Gtreatment = 0",
   X=X, betas=c(-2, .5, .01), family=binomial())
-#> [1] 0.0376303
+#> [1] 0.459175
 
 # ANCOVA setup with poisson regression
 p_glm(y ~ G + C, test="Gtreatment = 0",
   X=X, betas=c(-2, .5, .01), family=poisson())
-#> [1] 0.7828236
+#> [1] 0.2433805
+
+# ANCOVA setup with Gamma regression (log link, shape = 1/dispersion = 2)
+p_glm(y ~ G + C, test="Gtreatment = 0",
+  X=X, betas=c(1, .5, .01), family=Gamma(link='log'), dispersion=.5)
+#> [1] 6.487026e-05
+
+# ANCOVA setup with negative binomial regression (theta = 2)
+p_glm(y ~ G + C, test="Gtreatment = 0",
+  X=X, betas=c(-2, .5, .01), family=MASS::negative.binomial(2))
+#> [1] 0.271473
 
 # \donttest{
 
@@ -155,9 +193,9 @@ p_glm(formula=y~X*S, test="X:S = 0",
 #>   <chr>     <chr>   <dbl> <dbl> <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1 y ~ X * S X:S = 0   0.5   100     1     2   0.2      0.05 NA   
 #> 
-#> Estimate of power: 0.933
-#> 95% Confidence Interval: [0.918, 0.948]
-#> Execution time (H:M:S): 00:00:01
+#> Estimate of power: 0.942
+#> 95% Confidence Interval: [0.928, 0.956]
+#> Execution time (H:M:S): 00:00:02
 
 # }
 

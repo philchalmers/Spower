@@ -56,12 +56,21 @@ Requires a pre-specified design matrix (<code>X</code>).</p>
 <span>  <span class="va">test</span>,</span>
 <span>  sigma <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html" class="external-link">gaussian</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  dispersion <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  gen_fun <span class="op">=</span> <span class="va">gen_glm</span>,</span>
 <span>  return_analysis <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">gen_glm</span><span class="op">(</span><span class="va">formula</span>, <span class="va">X</span>, <span class="va">betas</span>, sigma <span class="op">=</span> <span class="cn">NULL</span>, family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html" class="external-link">gaussian</a></span><span class="op">(</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">gen_glm</span><span class="op">(</span></span>
+<span>  <span class="va">formula</span>,</span>
+<span>  <span class="va">X</span>,</span>
+<span>  <span class="va">betas</span>,</span>
+<span>  sigma <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html" class="external-link">gaussian</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  dispersion <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -94,7 +103,22 @@ used when <code>family = 'gaussian'</code></p></dd>
 
 
 <dt id="arg-family">family<a class="anchor" aria-label="anchor" href="#arg-family"></a></dt>
-<dd><p>family of distributions to use (see <code><a href="https://rdrr.io/r/stats/family.html" class="external-link">family</a></code>)</p></dd>
+<dd><p>family of distributions to use (see <code><a href="https://rdrr.io/r/stats/family.html" class="external-link">family</a></code>).
+Data generation is supported for <code><a href="https://rdrr.io/r/stats/family.html" class="external-link">gaussian()</a></code>, <code><a href="https://rdrr.io/r/stats/family.html" class="external-link">binomial()</a></code>,
+<code><a href="https://rdrr.io/r/stats/family.html" class="external-link">poisson()</a></code>, <code><a href="https://rdrr.io/r/stats/family.html" class="external-link">Gamma()</a></code>, and <code>MASS::negative.binomial(theta)</code>
+(any link function). Negative binomial models are analysed with
+<code><a href="https://rdrr.io/pkg/MASS/man/glm.nb.html" class="external-link">glm.nb</a></code>, which estimates <code>theta</code>, while the
+remaining families use <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></code>. Other families may be used
+if the family object is given a <code>sample</code> element, which must be a
+function of the form <code>function(mus)</code> returning one draw for each
+conditional mean</p></dd>
+
+
+<dt id="arg-dispersion">dispersion<a class="anchor" aria-label="anchor" href="#arg-dispersion"></a></dt>
+<dd><p>dispersion parameter for <code>family = Gamma()</code>,
+where the shape parameter is <code>1/dispersion</code> (hence, the
+coefficient of variation is <code>sqrt(dispersion)</code>). This matches the
+dispersion reported by <code><a href="https://rdrr.io/r/stats/summary.glm.html" class="external-link">summary.glm()</a></code></p></dd>
 
 
 <dt id="arg-gen-fun">gen_fun<a class="anchor" aria-label="anchor" href="#arg-gen-fun"></a></dt>
@@ -133,17 +157,17 @@ unless a customized <code>gen_fun</code> is defined</p></dd>
 <span class="r-in"><span>                C <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">50</span><span class="op">:</span><span class="fl">100</span>, <span class="fl">100</span>, replace<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         G  C</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 control 80</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 control 81</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 control 67</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 control 55</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 control 67</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 control 84</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 control 87</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 control 64</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 control 91</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 control 70</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 control 79</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 control 65</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># ANCOVA setup</span></span></span>
 <span class="r-in"><span><span class="fu">p_glm</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">G</span> <span class="op">+</span> <span class="va">C</span>, test<span class="op">=</span><span class="st">"Gtreatment = 0"</span>,</span></span>
 <span class="r-in"><span>  X<span class="op">=</span><span class="va">X</span>, betas<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">.3</span>, <span class="fl">1</span><span class="op">)</span>, sigma<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.1796227</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.4877478</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># return analysis model</span></span></span>
 <span class="r-in"><span><span class="fu">p_glm</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">G</span> <span class="op">+</span> <span class="va">C</span>, test<span class="op">=</span><span class="st">"Gtreatment = 0"</span>,</span></span>
@@ -154,19 +178,29 @@ unless a customized <code>gen_fun</code> is defined</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Coefficients:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)   Gtreatment            C  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     10.5070       0.2563       0.9946  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      9.7759       0.6468       1.0000  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># ANCOVA setup with logistic regression</span></span></span>
 <span class="r-in"><span><span class="fu">p_glm</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">G</span> <span class="op">+</span> <span class="va">C</span>, test<span class="op">=</span><span class="st">"Gtreatment = 0"</span>,</span></span>
 <span class="r-in"><span>  X<span class="op">=</span><span class="va">X</span>, betas<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">2</span>, <span class="fl">.5</span>, <span class="fl">.01</span><span class="op">)</span>, family<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/family.html" class="external-link">binomial</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.0376303</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.459175</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># ANCOVA setup with poisson regression</span></span></span>
 <span class="r-in"><span><span class="fu">p_glm</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">G</span> <span class="op">+</span> <span class="va">C</span>, test<span class="op">=</span><span class="st">"Gtreatment = 0"</span>,</span></span>
 <span class="r-in"><span>  X<span class="op">=</span><span class="va">X</span>, betas<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">2</span>, <span class="fl">.5</span>, <span class="fl">.01</span><span class="op">)</span>, family<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/family.html" class="external-link">poisson</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.7828236</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.2433805</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># ANCOVA setup with Gamma regression (log link, shape = 1/dispersion = 2)</span></span></span>
+<span class="r-in"><span><span class="fu">p_glm</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">G</span> <span class="op">+</span> <span class="va">C</span>, test<span class="op">=</span><span class="st">"Gtreatment = 0"</span>,</span></span>
+<span class="r-in"><span>  X<span class="op">=</span><span class="va">X</span>, betas<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">.5</span>, <span class="fl">.01</span><span class="op">)</span>, family<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/family.html" class="external-link">Gamma</a></span><span class="op">(</span>link<span class="op">=</span><span class="st">'log'</span><span class="op">)</span>, dispersion<span class="op">=</span><span class="fl">.5</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6.487026e-05</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># ANCOVA setup with negative binomial regression (theta = 2)</span></span></span>
+<span class="r-in"><span><span class="fu">p_glm</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">G</span> <span class="op">+</span> <span class="va">C</span>, test<span class="op">=</span><span class="st">"Gtreatment = 0"</span>,</span></span>
+<span class="r-in"><span>  X<span class="op">=</span><span class="va">X</span>, betas<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">2</span>, <span class="fl">.5</span>, <span class="fl">.01</span><span class="op">)</span>, family<span class="op">=</span><span class="fu">MASS</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/MASS/man/negative.binomial.html" class="external-link">negative.binomial</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.271473</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span></span></span>
@@ -199,9 +233,9 @@ unless a customized <code>gen_fun</code> is defined</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> y ~ X * S X:S = 0   0.5   100     1     2   0.2      0.05 <span style="color: #BB0000;">NA</span>   </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Estimate of power: <span style="color: #0000BB;">0.933</span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 95% Confidence Interval: [<span style="color: #0000BB;">0.918</span>, <span style="color: #0000BB;">0.948</span>]</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:01</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Estimate of power: <span style="color: #0000BB;">0.942</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 95% Confidence Interval: [<span style="color: #0000BB;">0.928</span>, <span style="color: #0000BB;">0.956</span>]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:02</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>

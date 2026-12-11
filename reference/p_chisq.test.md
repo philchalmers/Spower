@@ -82,7 +82,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # effect size w + df
 p_chisq.test(100, w=.2, df=3)
-#> [1] 0.2213854
+#> [1] 0.2885732
 
 # return analysis model
 p_chisq.test(100, w=.2, df=3, return_analysis=TRUE)
@@ -90,18 +90,19 @@ p_chisq.test(100, w=.2, df=3, return_analysis=TRUE)
 #>  Chi-squared test for given probabilities
 #> 
 #> data:  tab
-#> X-squared = 6, df = 3, p-value = 0.1116
+#> X-squared = 3.36, df = 3, p-value = 0.3394
 #> 
 
 # vector of explicit probabilities (goodness of fit test)
 p_chisq.test(100, P0 = c(.25, .25, .25, .25),
                    P = c(.6, .2, .1, .1))
-#> [1] 4.483618e-10
+#> [1] 9.062134e-13
 
 # matrix of explicit probabilities (two-dimensional test of independence)
 p_chisq.test(100, P0 = matrix(c(.25, .25, .25, .25), 2, 2),
                    P = matrix(c(.6, .2, .1, .1),2,2))
-#> [1] 0.004719803
+#> Warning: Chi-squared approximation may be incorrect
+#> [1] 0.02658922
 
 # \donttest{
     # compare simulated results to pwr package
@@ -135,9 +136,9 @@ p_chisq.test(100, P0 = matrix(c(.25, .25, .25, .25), 2, 2),
 #>   <dbl>     <dbl> <lgl>
 #> 1   100      0.05 NA   
 #> 
-#> Estimate of power: 0.888
-#> 95% Confidence Interval: [0.886, 0.890]
-#> Execution time (H:M:S): 00:00:13
+#> Estimate of power: 0.887
+#> 95% Confidence Interval: [0.885, 0.889]
+#> Execution time (H:M:S): 00:00:24
     p_chisq.test(n=100, P0=P0, P=P) |> Spower(replications=100000)
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -150,8 +151,8 @@ p_chisq.test(100, P0 = matrix(c(.25, .25, .25, .25), 2, 2),
 #> 1   100      0.05 NA   
 #> 
 #> Estimate of power: 0.886
-#> 95% Confidence Interval: [0.884, 0.888]
-#> Execution time (H:M:S): 00:00:10
+#> 95% Confidence Interval: [0.885, 0.888]
+#> Execution time (H:M:S): 00:00:19
 
     # slightly differ (latter more conservative due to finite sampling behaviour)
     pwr::pwr.chisq.test(w=w, df=df, power=.8, sig.level=0.05)
@@ -177,9 +178,9 @@ p_chisq.test(100, P0 = matrix(c(.25, .25, .25, .25), 2, 2),
 #>   <dbl>     <dbl> <dbl>
 #> 1    NA      0.05   0.8
 #> 
-#> Estimate of n: 79.2
-#> 95% Confidence Interval: [78.8, 79.7]
-#> Execution time (H:M:S): 00:00:12
+#> Estimate of n: 80.8
+#> 95% Confidence Interval: [79.9, 81.7]
+#> Execution time (H:M:S): 00:00:23
     p_chisq.test(n=interval(50, 200), w=w, df=df, correct=FALSE) |>
       Spower(power=.80)
 #> 
@@ -193,7 +194,7 @@ p_chisq.test(100, P0 = matrix(c(.25, .25, .25, .25), 2, 2),
 #> 1    NA FALSE        0.05   0.8
 #> 
 #> Estimate of n: 79.7
-#> 95% Confidence Interval: [79.3, 80.3]
+#> 95% Confidence Interval: [79.1, 80.2]
 #> Execution time (H:M:S): 00:00:17
 
     # Spower slightly more conservative even with larger N
@@ -220,9 +221,9 @@ p_chisq.test(100, P0 = matrix(c(.25, .25, .25, .25), 2, 2),
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA   0.1      0.05  0.95
 #> 
-#> Estimate of n: 1581.4
-#> 95% Confidence Interval: [1534.1, 1624.4]
-#> Execution time (H:M:S): 00:00:05
+#> Estimate of n: 1583.6
+#> 95% Confidence Interval: [1564.0, 1605.9]
+#> Execution time (H:M:S): 00:00:08
     p_chisq.test(n=interval(1000, 2000), w=.1, df=df, correct=FALSE) |>
            Spower(power=.95)
 #> 
@@ -235,9 +236,9 @@ p_chisq.test(100, P0 = matrix(c(.25, .25, .25, .25), 2, 2),
 #>   <dbl> <dbl> <lgl>       <dbl> <dbl>
 #> 1    NA   0.1 FALSE        0.05  0.95
 #> 
-#> Estimate of n: 1572.6
-#> 95% Confidence Interval: [1548.4, 1595.9]
-#> Execution time (H:M:S): 00:00:05
+#> Estimate of n: 1585.4
+#> 95% Confidence Interval: [1552.9, 1634.1]
+#> Execution time (H:M:S): 00:00:06
 
 # }
 ```

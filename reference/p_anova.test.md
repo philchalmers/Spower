@@ -94,7 +94,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # n=50 in 3 groups, "medium" effect size
 p_anova.test(50, k=3, f=.25)
-#> [1] 0.002680922
+#> [1] 0.006379521
 
 # return analysis model
 p_anova.test(50, k=3, f=.25, return_analysis=TRUE)
@@ -102,12 +102,12 @@ p_anova.test(50, k=3, f=.25, return_analysis=TRUE)
 #>  One-way analysis of means
 #> 
 #> data:  DV and group
-#> F = 2.1315, num df = 2, denom df = 147, p-value = 0.1223
+#> F = 2.3883, num df = 2, denom df = 147, p-value = 0.09534
 #> 
 
 # explicit means/sds
 p_anova.test(50, 3, means=c(0,0,1), sds=c(1,2,1))
-#> [1] 7.597838e-06
+#> [1] 5.514052e-06
 
 # \donttest{
   # compare simulated results to pwr package
@@ -134,8 +134,8 @@ p_anova.test(50, 3, means=c(0,0,1), sds=c(1,2,1))
 #>   <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1    20     4  0.28      0.05 NA   
 #> 
-#> Estimate of power: 0.510
-#> 95% Confidence Interval: [0.500, 0.520]
-#> Execution time (H:M:S): 00:00:05
+#> Estimate of power: 0.508
+#> 95% Confidence Interval: [0.498, 0.518]
+#> Execution time (H:M:S): 00:00:09
 # }
 ```

@@ -41,22 +41,15 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.8" id="spower-08">Spower 0.8<a class="anchor" aria-label="anchor" href="#spower-08"></a></h2>
-<div class="section level3">
-<h3 id="breaking-changes-0-8">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-8"></a></h3>
-<ul><li>
-<code><a href="https://rdrr.io/r/stats/update.html" class="external-link">update()</a></code> no longer defaults to <code>sig.level = .05</code>. Exactly one of <code>sig.level</code> or <code>beta_alpha</code> must now be supplied; a bare <code>update(out)</code> is an error. Supplying <code>sig.level</code> to a compromise analysis converts it to a prospective/post-hoc result at that <code>sig.level</code>
-</li>
-</ul></div>
-<div class="section level3">
-<h3 id="new-features-0-8">New features<a class="anchor" aria-label="anchor" href="#new-features-0-8"></a></h3>
-<ul><li><p><code><a href="../reference/p_r.cat.html">SE_r.cat()</a></code> is now exported. It simulates the standard error of the polychoric/polyserial correlation under the null hypothesis once per design condition. <code>p_r.cat(..., score = TRUE)</code> uses it by default</p></li>
-<li><p><code><a href="../reference/p_lm.R2.html">gen_lm.R2()</a></code> is now exported, and <code><a href="../reference/p_lm.R2.html">p_lm.R2()</a></code> gains a <code>gen_fun</code> argument</p></li>
-<li><p><code><a href="../reference/Spower.html">SpowerBatch()</a></code> and <code><a href="../reference/Spower.html">SpowerCurve()</a></code> gain a <code>packages</code> argument, which is passed to <code><a href="../reference/Spower.html">Spower()</a></code> to load packages on parallel workers</p></li>
-<li><p><code><a href="../reference/Spower.html">SpowerBatch()</a></code> and <code><a href="../reference/Spower.html">SpowerCurve()</a></code> now accept vector <code>sig.level</code> inputs</p></li>
+<ul><li><p><code><a href="https://rdrr.io/r/stats/update.html" class="external-link">update()</a></code> no longer defaults to <code>sig.level = .05</code>. Exactly one of <code>sig.level</code> or <code>beta_alpha</code> must now be supplied; a bare <code>update(out)</code> is an error. Supplying <code>sig.level</code> to a compromise analysis converts it to a prospective/post-hoc result at that <code>sig.level</code></p></li>
+<li><p><code><a href="../reference/p_r.cat.html">SE_r.cat()</a></code> is now exported. It simulates the standard error of the polychoric/polyserial correlation under the null hypothesis once per design condition. <code>p_r.cat(..., score = TRUE)</code> uses it by default</p></li>
+<li><p><code><a href="../reference/p_t.test.html">p_t.test()</a></code> and <code><a href="../reference/p_t.test.html">gen_t.test()</a></code> gain <code>r_pre_post</code>, the correlation between time points when <code>type = 'paired'</code> (default 0, as before). <code><a href="../reference/p_t.test.html">p_t.test()</a></code> also gains <code>dz</code> to specify the effect size of the difference scores directly</p></li>
+<li><p><code><a href="../reference/Spower.html">SpowerCurve()</a></code> at constant <code>power</code> now plots the second and third varying inputs with colour and facets, as when <code>power = NA</code>. Previously only the first input was used, and could be a fixed input from the expression</p></li>
 <li><p><code><a href="../reference/p_var.test.html">p_var.test()</a></code> gains <code>test = 'F'</code>. The default (<code>test = NULL</code>) uses the F-test for two groups and Levene’s test for three or more; Levene and Bartlett are now also available for two groups</p></li>
+<li><p><code><a href="../reference/p_glm.html">p_glm()</a></code> and <code><a href="../reference/p_glm.html">gen_glm()</a></code> now generate data for <code><a href="https://rdrr.io/r/stats/family.html" class="external-link">Gamma()</a></code> (with the new <code>dispersion</code> argument; shape = <code>1/dispersion</code>) and <code>MASS::negative.binomial(theta)</code> families. Negative binomial models are analysed with <code><a href="https://rdrr.io/pkg/MASS/man/glm.nb.html" class="external-link">MASS::glm.nb()</a></code>. Other families can be used by adding a <code>sample</code> function to the family object</p></li>
 <li><p><code><a href="../reference/p_r.html">p_r()</a></code> with <code>rho != 0</code> now uses method-specific Fisher-z standard errors for Spearman (<code>1.06/(n-3)</code>) and Kendall (<code>0.437/(n-4)</code>), with <code>rho</code> interpreted on the scale of <code>method</code></p></li>
-</ul></div>
-<div class="section level3">
+<li><p><code><a href="../reference/p_mediation.html">p_mediation()</a></code> gains <code>method = 'boot'</code> (percentile bootstrap) and <code>method = 'MC'</code> (Monte Carlo) tests of the indirect effect, with the number of draws set by the new <code>R</code> argument. The default remains <code>'wald'</code></p></li>
+</ul><div class="section level3">
 <h3 id="bug-fixes-0-8">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-8"></a></h3>
 <ul><li><p><code><a href="https://rdrr.io/r/stats/update.html" class="external-link">update()</a></code> now computes the power confidence interval at the stored <code>predCI</code> level (it previously depended on the new <code>sig.level</code>), and recomputes it at the compromise solution when <code>beta_alpha</code> is given</p></li>
 <li><p><code><a href="../reference/p_r.html">p_r()</a></code> with <code>rho != 0</code> now respects <code>alternative</code></p></li>
