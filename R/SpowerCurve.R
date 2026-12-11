@@ -121,6 +121,8 @@ SpowerCurve <- function(..., interval = NULL, power = NA,
 		expr <- dots[[1]]
 		expr <- match.call(eval(expr[[1]], envir = parent.frame(1)), expr)
 		pick <- if(length(dots) > 1) names(dots[-1]) else NULL
+		# evaluate the varying inputs in the caller's frame (not only the global env)
+		dots[-1] <- lapply(dots[-1], eval, envir = parent.frame(1))
 		if(all(is.na(power))){
 			conditions <- do.call(SimDesign::createDesign, c(dots[-1], sig.level=list(sig.level), power=list(power)))
 		} else {
@@ -174,21 +176,25 @@ SpowerCurve <- function(..., interval = NULL, power = NA,
 	if(is.na(conditions$power[1])){
 		CI <- unname(t(sapply(out, \(x) summary(x)$power.CI)))
 		df <- data.frame(do.call(rbind, out), CI.low=CI[,1], CI.high=CI[,2])
-		if(length(cnms) > 3){  # more than one varying
-			df[[cnms[2]]] <- factor(df[[cnms[2]]])
-			gg <- ggplot(df, aes(.data[[cnms[1]]], power,
-								 color=.data[[cnms[2]]],
-								 fill=.data[[cnms[2]]]))
+		# varying inputs, including sig.level when more than one value is used
+		vnms <- setdiff(cnms, c('sig.level', 'power'))
+		if(length(unique(conditions$sig.level)) > 1L)
+			vnms <- c(vnms, 'sig.level')
+		if(length(vnms) > 1L){  # more than one varying
+			df[[vnms[2]]] <- factor(df[[vnms[2]]])
+			gg <- ggplot(df, aes(.data[[vnms[1]]], power,
+								 color=.data[[vnms[2]]],
+								 fill=.data[[vnms[2]]]))
 			if(plotCI){
 				gg <- gg + geom_ribbon(aes(ymin=CI.low, ymax=CI.high),
 									   alpha=.2, linetype='dashed')
 			}
 			gg <- gg + geom_line() + geom_point() +
 				ggtitle(main) +	theme_bw()
-			if(length(cnms) > 4)  # more than two varying
-				gg <- gg + facet_wrap( ~ .data[[cnms[3]]])
+			if(length(vnms) > 2L)  # more than two varying
+				gg <- gg + facet_wrap( ~ .data[[vnms[3]]])
 		} else {   # one varying
-			gg <- ggplot(df, aes(.data[[cnms[1]]], power))
+			gg <- ggplot(df, aes(.data[[vnms[1]]], power))
 			if(plotCI){
 				gg <- gg + geom_ribbon(aes(ymin=CI.low, ymax=CI.high), alpha=.2) +
 					geom_line(aes(y=CI.low), linetype='dashed') +

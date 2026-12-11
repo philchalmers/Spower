@@ -81,7 +81,8 @@ updateCompromise <- function(x,  beta_alpha = NULL, predCI = .95){
 	conditions <- attr(x, 'Spower_extra')$conditions
 	conditions$beta_alpha <- NULL
 	out <- uniroot(compromise_root, c(.0001, .9999), beta_alpha=beta_alpha,
-				   sim=ret, Design=conditions, Summarise=Internal_Summarise4Compromise)
+				   sim=ret, Design=conditions, Summarise=Internal_Summarise4Compromise,
+				   fixed_objects=Spower_fixed_objects(x))
 	ret$sig.level <- out$root
 	ret$power <- 1 - beta_alpha * out$root
 	conditions$sig.level <- as.numeric(NA)
@@ -105,10 +106,12 @@ update_sig.level <- function(x, sig.level, predCI=.95){
 	# no longer a compromise analysis
 	attr(x, "Spower_extra")$conditions$beta_alpha <- NULL
 	attr(x, "Spower_extra")$beta_alpha <- NULL
-	tmp <- SimDesign::reSummarise(Internal_Summarise.Full, results=x)
+	tmp <- resummarise_Spower(x, summarise=Internal_Summarise.Full,
+							  Design=attr(x, 'Spower_extra')$conditions,
+							  fixed_objects=Spower_fixed_objects(x))
 	alpha <- 1 - predCI
 	replications <- x$REPLICATIONS
-	pwrnms <- colnames(tmp)[grepl('^power', colnames(tmp))]
+	pwrnms <- names(tmp)[grepl('^power', names(tmp))]
 	CI.lst <- lapply(pwrnms, \(pwrnm){
 		CI <- tmp[[pwrnm]] + qnorm(c(alpha/2, predCI+alpha/2)) *
 			sqrt((tmp[[pwrnm]] * (1-tmp[[pwrnm]]))/replications)
@@ -117,7 +120,7 @@ update_sig.level <- function(x, sig.level, predCI=.95){
 	})
 	CI <- do.call(rbind, CI.lst)
 	rownames(CI) <- pwrnms
-	x[pwrnms] <- tmp[pwrnms]
+	x[pwrnms] <- as.list(tmp[pwrnms])
 	colnames(CI) <- paste0('CI_', c(alpha/2, predCI+alpha/2)*100)
 	attr(x, 'extra_info')$power.CI <- CI
 	attr(x, 'Spower_extra')$predCI <- predCI

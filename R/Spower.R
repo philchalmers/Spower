@@ -482,6 +482,9 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 	start_time <- proc.time()[3L]
 	stopifnot(sig.direction %in% c('below', 'above'))
 	if(missing(beta_alpha)) beta_alpha <- NULL
+	if(!is.null(beta_alpha) && sig.direction == 'above')
+		stop('Compromise analyses (beta_alpha) not supported with sig.direction = \'above\'',
+			 call.=FALSE)
 	if(!is.null(cl)) parallel <- TRUE
 	control$useAnalyseHandler <- FALSE
 	nparent <- control$nparent
@@ -518,7 +521,7 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 	if(!is.null(expr[-1])){
 		pick <- names(which(sapply(expr[-1], \(x){
 			if(is.call(x)){
-				ret <- eval(x, parent.frame())
+				ret <- eval(x, pf)
 				if(inherits(ret, 'Spower_interval')){
 					integer <<- attr(ret, 'integer')
 					check.interval <<- attr(ret, 'check.interval') || check.interval
@@ -543,7 +546,8 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 	lst_expr <- as.list(expr)[-1]
 	if(length(lst_expr) && any(sapply(lst_expr, is.call))){
 		tmp <- lst_expr
-		tmp[sapply(lst_expr, is.call)] <- sapply(tmp[sapply(lst_expr, is.call)], eval)
+		is_call <- sapply(lst_expr, is.call)
+		tmp[is_call] <- lapply(tmp[is_call], eval, envir = pf)
 		pick <- sapply(tmp, \(x) (is.atomic(x) || is.list(x)) && length(x) == 1)
 		lst_expr[pick] <- tmp[pick]
 		pick <- sapply(tmp, \(x) methods::is(x, 'formula'))
@@ -592,11 +596,12 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 		conditions[pwrnms] <- NA
 		if(!is.null(lastSpower)){
 			attr(tmp, 'extra_info')$stored_results <-
-				rbind(attr(tmp, 'extra_info')$stored_results,
+				combine_stored_results(attr(tmp, 'extra_info')$stored_results,
 					  attr(lastSpower, 'extra_info')$stored_results)
 			replications <- tmp$REPLICATIONS + lastSpower$REPLICATIONS
 			tmp$REPLICATIONS <- replications
-			tmp[pwrnms] <- SimDesign::reSummarise(summarise, results=tmp)[pwrnms]
+			tmp[pwrnms] <- as.list(resummarise_Spower(tmp, summarise=summarise,
+								Design=conditions, fixed_objects=fixed_objects)[pwrnms])
 		}
 		CI.lst <- lapply(pwrnms, \(pwrnm){
 			CI <- tmp[[pwrnm]] + qnorm(c(alpha/2, predCI+alpha/2)) *
@@ -625,7 +630,8 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 	}
 	if(!is.null(beta_alpha)){
 		out <- uniroot(compromise_root, c(.0001, .9999), beta_alpha=beta_alpha,
-				sim=ret, Design=conditions, Summarise=Internal_Summarise4Compromise)
+				sim=ret, Design=conditions, Summarise=Internal_Summarise4Compromise,
+				fixed_objects=fixed_objects)
 		ret$sig.level <- out$root
 		ret$power <- 1 - beta_alpha * out$root
 		# update stored power CI to reflect the compromise solution
@@ -641,7 +647,8 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 	elapsed_time <- proc.time()[3L] - start_time
 	attr(ret, 'Spower_extra') <- list(predCI=predCI, conditions=conditions,
 							   beta_alpha=beta_alpha, expected=FALSE,
-							   elapsed_time=elapsed_time)
+							   elapsed_time=elapsed_time,
+							   sig.direction=sig.direction, select=select)
 	class(ret) <- c('Spower', class(ret))
 	.SpowerEnv$lastSim <- ret
 	if(verbose){

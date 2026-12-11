@@ -20,7 +20,9 @@
 #' @param alternative character vector passed to \code{alternative} analysis function
 #'   (most commonly, \code{'two.sided', 'greater', 'less'})
 #' @param exact logical; use fisher's exact test via \code{\link{fisher.test}}?
-#'   Use of this flag requires that \code{prop} was specified as a matrix
+#'   For multi-sample tests where \code{prop} is a vector the test is applied
+#'   to the groups by success/failure table. Ignored for one-sample tests,
+#'   which always use the exact \code{\link{binom.test}}
 #' @param correct logical; use Yates' continuity correction?
 #' @param gen_fun function used to generate the required discrete data.
 #'   Object returned must be a \code{matrix} with two rows and 1 or more
@@ -57,7 +59,8 @@
 #' p_prop.test(50, prop=c(.5, .65, .7), n.ratios=c(1,2,1))
 #'
 #' # Fisher exact test
-#' p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2))
+#' p_prop.test(50, prop=c(.5, .65), exact=TRUE)
+#' p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #'
 #' \donttest{
 #'     # compare simulated results to pwr package
@@ -99,9 +102,13 @@ p_prop.test <- function(n, h, prop = NULL, pi = .5,
 		A <- dat[1,]
 		B <- dat[2,]
 		if(exact){
-			stopifnot(is.matrix(prop))
-			A <- matrix(A, nrow(prop), ncol(prop))
-			fisher.test(A, alternative=alternative)
+			if(is.matrix(prop)){
+				A <- matrix(A, nrow(prop), ncol(prop))
+				fisher.test(A, alternative=alternative)
+			} else {
+				# groups x (success, failure) table
+				fisher.test(unname(cbind(A, B - A)), alternative=alternative)
+			}
 		} else prop.test(A, B, correct=correct, alternative=alternative)
 	} else {
 		binom.test(dat[1,1], n=n, p=pi, alternative=alternative)

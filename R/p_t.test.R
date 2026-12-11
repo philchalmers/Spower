@@ -134,6 +134,7 @@ p_t.test <- function(n, d, mu = 0, r = NULL, type = 'two.sample',
 					 n2_n1 = 1, alternative = 'two.sided',
 					 var.equal = TRUE, means=NULL, sds=NULL, conf.level = .95,
 					 gen_fun=gen_t.test, return_analysis = FALSE, ...) {
+	type <- match.arg(type, c('two.sample', 'one.sample', 'paired'))
 	if(is.null(means))
 		if(!missing(d) && !is.null(r))
 			stop('Please use either d or r')

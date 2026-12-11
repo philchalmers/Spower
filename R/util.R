@@ -73,7 +73,8 @@ is.CI_within <- function(CI, interval){
 	interval[1] < CI[1] && CI[2] < interval[2]
 }
 
-Internal_Summarise <- function(condition, results, fixed_objects) {
+# apply Spower(..., select) and check for list outputs
+select_results <- function(results, fixed_objects){
 	if(!is.data.frame(results) && is.list(results) && is.null(fixed_objects$select))
 		stop('Returning list in experiment requires using Spower(..., select)', call.=FALSE)
 	if(!is.null(fixed_objects$select)){
@@ -81,7 +82,11 @@ Internal_Summarise <- function(condition, results, fixed_objects) {
 			do.call(rbind, lapply(results, \(x) do.call(c, x[fixed_objects$select])))
 		} else results[ ,fixed_objects$select, drop=FALSE]
 	}
-	results <- as.matrix(results)
+	as.matrix(results)
+}
+
+Internal_Summarise <- function(condition, results, fixed_objects) {
+	results <- select_results(results, fixed_objects)
 	if(is.logical(results))
 		results <- !results
 	ret <- c(power = SimDesign::EDR(results, alpha = condition$sig.level, unname=TRUE))
@@ -91,14 +96,7 @@ Internal_Summarise <- function(condition, results, fixed_objects) {
 }
 
 Internal_Summarise.Full <- function(condition, results, fixed_objects) {
-	if(!is.data.frame(results) && is.list(results) && is.null(fixed_objects$select))
-		stop('Returning list in experiment requires using Spower(..., select)', call.=FALSE)
-	if(!is.null(fixed_objects$select)){
-		results <- if(!is.data.frame(results) && is.list(results)){
-			do.call(rbind, lapply(results, \(x) do.call(c, x[fixed_objects$select])))
-		} else results[ ,fixed_objects$select, drop=FALSE]
-	}
-	results <- as.matrix(results)
+	results <- select_results(results, fixed_objects)
 	if(is.logical(results))
 		results <- !results
 	ret <- c(power = SimDesign::EDR(results, alpha = condition$sig.level,
@@ -109,11 +107,39 @@ Internal_Summarise.Full <- function(condition, results, fixed_objects) {
 }
 
 Internal_Summarise4Compromise <- function(condition, results, fixed_objects = NULL) {
-	if(!is.null(fixed_objects$select))
-		results <- results[ ,fixed_objects$select, drop=FALSE]
-	results <- as.matrix(results)
+	results <- select_results(results, fixed_objects)
+	if(is.logical(results))
+		stop('Compromise analyses (beta_alpha) require p-value outputs, not logicals',
+			 call.=FALSE)
 	rate <- SimDesign::EDR(results[,1], alpha=condition$sig.level)
 	ret <- c(beta_alpha = unname((1-rate) / condition$sig.level))
+	ret
+}
+
+# fixed_objects required to re-summarise a stored Spower object
+Spower_fixed_objects <- function(x){
+	extra <- attr(x, 'Spower_extra')
+	list(sig.direction=extra$sig.direction, select=extra$select)
+}
+
+# re-summarise the stored replications of a (single-condition) Spower object.
+resummarise_Spower <- function(x, summarise, Design, fixed_objects = NULL){
+	results <- SimDesign::SimExtract(x, 'results')
+	if(is.data.frame(results)){
+		dnms <- attr(x, 'design_names')$design
+		if(is.null(dnms)) dnms <- colnames(Design)
+		results <- as.data.frame(results)[ , !(colnames(results) %in% dnms),
+										   drop=FALSE]
+	}
+	summarise(condition=Design[1L, , drop=FALSE], results=results,
+			  fixed_objects=fixed_objects)
+}
+
+# combine the stored replications from two Spower objects
+combine_stored_results <- function(new, old){
+	if(is.data.frame(new)) return(rbind(new, old))
+	ret <- list(c(new[[1L]], old[[1L]]))
+	names(ret) <- names(new)
 	ret
 }
 
@@ -123,10 +149,11 @@ has.decimals <- function(x){
 }
 
 # compute beta/alpha ratio given different alpha
-compromise <- function(alpha, sim, Design, Summarise){
+compromise <- function(alpha, sim, Design, Summarise, fixed_objects = NULL){
 	Design$sig.level <- alpha
-	out <- SimDesign::reSummarise(Summarise, results=sim, Design=Design)
-	out$beta_alpha
+	out <- resummarise_Spower(sim, summarise=Summarise, Design=Design,
+							  fixed_objects=fixed_objects)
+	unname(out['beta_alpha'])
 }
 
 compromise_root <- function(alpha, beta_alpha, ...)

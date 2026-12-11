@@ -273,6 +273,13 @@ test_that('scope', {
 		Spower(replications=10, verbose=FALSE) -> out2
 	expect_equal(out2$power, .2)
 
+	# two-sample Fisher exact test
+	set.seed(1)
+	p <- p_prop.test(50, prop=c(.5, .65), exact=TRUE)
+	expect_true(is.numeric(p) && is.null(names(p)))
+	res <- p_prop.test(50, prop=c(.5, .65), exact=TRUE, return_analysis=TRUE)
+	expect_true(inherits(res, 'htest') && grepl('Fisher', res$method))
+
 	# unnamed inputs
 	p_t.test(100, .5) |> Spower(replications=10, verbose=FALSE) -> out
 	expect_is(out, 'Spower')
@@ -327,4 +334,37 @@ test_that('CI helpers', {
 	expect_error(is.outside_CI(.5, c(.2, .4, .6)))
 	expect_true(is.CI_within(c(.2, .4), c(.1, Inf)))
 	expect_error(is.CI_within(c(.2, .4), .1))
+})
+
+test_that('keep sig.direction', {
+
+	set.seed(42)
+	p_list <- function(n) list(p=p_t.test(n=n, d=.5), extra=1:3)
+	out <- Spower(p_list(n=50), select='p', replications=50, verbose=FALSE)
+	out2 <- Spower(p_list(n=50), select='p', replications=50, verbose=FALSE,
+				   lastSpower=out)
+	expect_equal(out2$REPLICATIONS, 100)
+	up <- update(out, sig.level=.01)
+	expect_true(up$power <= out$power)
+
+	p_two <- function(n) c(a=p_t.test(n=n, d=.5), b=p_t.test(n=n, d=0))
+	out <- Spower(p_two(n=50), select='b', replications=100, verbose=FALSE)
+	up <- update(out, sig.level=.5)
+	expect_true(up$power > .3)
+
+	p_up <- function(n) 1 - p_t.test(n=n, d=.5)
+	out <- Spower(p_up(n=50), sig.level=.95, sig.direction='above',
+				  replications=100, verbose=FALSE)
+	ref <- Spower(p_t.test(n=50, d=.5), replications=100, verbose=FALSE)
+	up <- update(out, sig.level=.99)
+	expect_true(up$power < out$power)
+	out2 <- Spower(p_up(n=50), sig.level=.95, sig.direction='above',
+				   replications=100, verbose=FALSE, lastSpower=out)
+	expect_true(abs(out2$power - out$power) < .2)
+
+	expect_error(Spower(p_up(n=50), beta_alpha=4, sig.direction='above',
+						replications=10, verbose=FALSE))
+	p_l <- function(n) p_t.test(n=n, d=.5) < .05
+	expect_error(Spower(p_l(n=50), beta_alpha=4, replications=10, verbose=FALSE))
+
 })

@@ -131,6 +131,8 @@ SpowerBatch <- function(..., interval = NULL, power = NA,
 	expr <- dots[[1]]
 	expr <- match.call(eval(expr[[1]], envir = parent.frame(1)), expr)
 	pick <- if(length(dots) > 1) names(dots[-1]) else NULL
+	# evaluate the varying inputs in the caller's frame (not only the global env)
+	dots[-1] <- lapply(dots[-1], eval, envir = parent.frame(1))
 	if(all(is.na(power))){
 		conditions <- do.call(SimDesign::createDesign, c(dots[-1], sig.level=list(sig.level), power=list(power),
 														 fully.crossed=fully.crossed))

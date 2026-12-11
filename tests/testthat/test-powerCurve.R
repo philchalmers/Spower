@@ -31,6 +31,11 @@ test_that('SpowerCurve', {
 	# 	SpowerCurve(d=c(.2, .5, .6), power=.80, sig.level=NA, verbose=F) -> out
 	# expect_class(out, 'gg')
 
+	# vector sig.level is plotted by group
+	gg <- SpowerCurve(p_t.test(n=NA, d=.5), n=c(20, 50), sig.level=c(.01, .05),
+					  replications=10, verbose=FALSE, plotly=FALSE)
+	expect_true(is.factor(gg$data$sig.level))
+
 	# multi-output (only first used)
 	p_my_t.test <- function(n, d){
 		g1 <- rnorm(n)
@@ -77,5 +82,23 @@ test_that('scope', {
 				   parallel=TRUE, ncores=2)
 	expect_is(gg, 'gg')
 
+
+})
+
+test_that('inputs evaluated in calling frame', {
+
+	f <- function(){
+		N <- 25
+		dd <- c(.2, .5)
+		out1 <- Spower(p_t.test(n=N*2, d=.5), replications=10, verbose=FALSE)
+		out2 <- SpowerBatch(p_t.test(n=N), d=dd, replications=10, verbose=FALSE)
+		out3 <- SpowerCurve(p_t.test(n=N), d=dd, replications=10, verbose=FALSE,
+							plotly=FALSE)
+		list(out1, out2, out3)
+	}
+	out <- f()
+	expect_equal(attr(out[[1]], 'Spower_extra')$conditions$n, 50)
+	expect_equal(as.data.frame(out[[2]])$d, c(.2, .5))
+	expect_is(out[[3]], 'gg')
 
 })

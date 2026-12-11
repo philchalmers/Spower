@@ -53,7 +53,9 @@ Default of 1 sets the groups to be the same size (n * n.ratio)}
 \item{correct}{logical; use Yates' continuity correction?}
 
 \item{exact}{logical; use fisher's exact test via \code{\link{fisher.test}}?
-Use of this flag requires that \code{prop} was specified as a matrix}
+For multi-sample tests where \code{prop} is a vector the test is applied
+to the groups by success/failure table. Ignored for one-sample tests,
+which always use the exact \code{\link{binom.test}}}
 
 \item{gen_fun}{function used to generate the required discrete data.
 Object returned must be a \code{matrix} with two rows and 1 or more
@@ -97,7 +99,8 @@ p_prop.test(50, prop=c(.5, .65), n.ratios = c(1,2))
 p_prop.test(50, prop=c(.5, .65, .7), n.ratios=c(1,2,1))
 
 # Fisher exact test
-p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2))
+p_prop.test(50, prop=c(.5, .65), exact=TRUE)
+p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 
 \donttest{
     # compare simulated results to pwr package
