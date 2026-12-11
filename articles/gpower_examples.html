@@ -62,7 +62,7 @@
                         <h4 data-toc-skip class="author">Phil
 Chalmers</h4>
             
-            <h4 data-toc-skip class="date">December 10, 2026</h4>
+            <h4 data-toc-skip class="date">December 11, 2026</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/philchalmers/Spower/blob/main/vignettes/gpower_examples.Rmd" class="external-link"><code>vignettes/gpower_examples.Rmd</code></a></small>
       <div class="d-none name"><code>gpower_examples.Rmd</code></div>
@@ -114,7 +114,7 @@ probability when
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of n: <span style="color: #0000BB;">1931.4</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">1901.1</span>, <span style="color: #0000BB;">1958.2</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:24</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:00:25</span></span></code></pre>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># this is equivalent (not run):</span></span>
 <span><span class="co"># p_r(n = NA, r = .65, rho = .60) |&gt; Spower(power = .95, interval=c(500,3000))</span></span></code></pre></div>
@@ -152,7 +152,7 @@ results in the following.</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.861</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.854</span>, <span style="color: #0000BB;">0.867</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:11</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:00:13</span></span></code></pre>
 <p>Next, the sample size estimate required to reject
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mspace width="0.167em"></mspace><msub><mi>ρ</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_0:\, \rho_0=0</annotation></semantics></math>
 in correlation analysis with
@@ -218,7 +218,7 @@ This results in the post-hoc/observed power of</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.727</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.718</span>, <span style="color: #0000BB;">0.735</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:27</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:00:32</span></span></code></pre>
 <p>G*power 3.1 returns the power of .726 in this context.</p>
 </div>
 <div class="section level4">
@@ -275,7 +275,7 @@ approach.</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of n: <span style="color: #0000BB;">885.8</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">875.2</span>, <span style="color: #0000BB;">896.8</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:01:40</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:01:54</span></span></code></pre>
 <p>G*power 3.1 returns the required sample size of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>886</mn></mrow><annotation encoding="application/x-tex">N=886</annotation></semantics></math>.</p>
 </div>
@@ -322,7 +322,7 @@ approach by default.</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of n: <span style="color: #0000BB;">134.9</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">133.4</span>, <span style="color: #0000BB;">136.3</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:01:26</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:01:35</span></span></code></pre>
 <p>G*power 3.1 returns the required sample size of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>144</mn></mrow><annotation encoding="application/x-tex">N=144</annotation></semantics></math>,
 which interestingly is slightly higher than the simulation version from
@@ -343,7 +343,7 @@ to the above to obtain the power estimate gives the following:</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.818</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.811</span>, <span style="color: #0000BB;">0.826</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:22</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:00:26</span></span></code></pre>
 </div>
 <div class="section level4">
 <h4 id="example-28-3-3-sensitivity-analysis">Example 28.3.3; sensitivity analysis<a class="anchor" aria-label="anchor" href="#example-28-3-3-sensitivity-analysis"></a>
@@ -370,7 +370,7 @@ which is confirmed using the simulation below.</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.796</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.789</span>, <span style="color: #0000BB;">0.804</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:22</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:00:26</span></span></code></pre>
 <p>Obtaining a similar estimate using <code><a href="../reference/Spower.html">Spower()</a></code> requires the
 following sensitivity analysis structure:</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
@@ -390,7 +390,7 @@ following sensitivity analysis structure:</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of r.ac: <span style="color: #0000BB;">0.053</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.052</span>, <span style="color: #0000BB;">0.052</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:01:20</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:01:27</span></span></code></pre>
 <p>For this example, <code>Spower</code> and G*power 3.1 seem to
 agree.</p>
 </div>
@@ -422,7 +422,7 @@ is the true correlation, evaluated under the null
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of n: <span style="color: #0000BB;">81.1</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">80.0</span>, <span style="color: #0000BB;">82.3</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:17</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:00:15</span></span></code></pre>
 <div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># total sample size required</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">ceiling</a></span><span class="op">(</span><span class="va">out</span><span class="op">$</span><span class="va">n</span><span class="op">)</span> <span class="op">*</span> <span class="fl">2</span></span></code></pre></div>
@@ -703,10 +703,10 @@ p. 161-163).</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Design conditions:</span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
-<span><span class="co">##       n alternative sig.level power</span></span>
-<span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50 less             0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 3</span></span></span>
+<span><span class="co">##       n sig.level power</span></span>
+<span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50      0.05 <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.725</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.716</span>, <span style="color: #0000BB;">0.734</span>]</span></span>
@@ -726,10 +726,10 @@ can be supplied</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Design conditions:</span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
-<span><span class="co">##       n alternative sig.level power</span></span>
-<span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50 greater          0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 3</span></span></span>
+<span><span class="co">##       n sig.level power</span></span>
+<span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50      0.05 <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.725</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.716</span>, <span style="color: #0000BB;">0.733</span>]</span></span>
@@ -747,10 +747,10 @@ in general this is not recommended in practice.</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Design conditions:</span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
-<span><span class="co">##       n correct alternative sig.level power</span></span>
-<span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50 FALSE   greater          0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
+<span><span class="co">##       n correct sig.level power</span></span>
+<span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50 FALSE        0.05 <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.808</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.800</span>, <span style="color: #0000BB;">0.816</span>]</span></span>
@@ -786,7 +786,7 @@ predictor variables gives the estimate.</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.674</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.665</span>, <span style="color: #0000BB;">0.683</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:45</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:00:54</span></span></code></pre>
 <p>G*power gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mn>.673</mn></mrow><annotation encoding="application/x-tex">1-\beta = .673</annotation></semantics></math>.</p>
 </div>
@@ -818,7 +818,7 @@ gives</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.239</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.231</span>, <span style="color: #0000BB;">0.247</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:57</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:01:09</span></span></code></pre>
 <p>G*power gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mn>.241</mn></mrow><annotation encoding="application/x-tex">1-\beta = .241</annotation></semantics></math>.
 Solving the sample size to achieve 80% power</p>
@@ -837,7 +837,7 @@ Solving the sample size to achieve 80% power</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of n: <span style="color: #0000BB;">243.1</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">241.2</span>, <span style="color: #0000BB;">245.1</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:05:21</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:06:13</span></span></code></pre>
 <p>G*power gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>242</mn></mrow><annotation encoding="application/x-tex">n = 242</annotation></semantics></math>.</p>
 </div>
@@ -863,7 +863,7 @@ for models with 12 IVs versus 9 IVs. Requires the specification of the
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.753</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.745</span>, <span style="color: #0000BB;">0.762</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:01:18</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:01:32</span></span></code></pre>
 <p>G*power gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mn>.767</mn></mrow><annotation encoding="application/x-tex">1-\beta = .767</annotation></semantics></math>.</p>
 </div>
@@ -890,7 +890,7 @@ randomly sampled instead of fixed.</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.658</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.649</span>, <span style="color: #0000BB;">0.668</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:16</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:00:19</span></span></code></pre>
 <p>G*power gives 0.662 using a one-tailed test criterion.</p>
 </div>
 </div>
@@ -923,7 +923,7 @@ and
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.236</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.227</span>, <span style="color: #0000BB;">0.244</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:31</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:00:36</span></span></code></pre>
 <p>G*power returns the power estimate
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mn>0.2389</mn></mrow><annotation encoding="application/x-tex">1-\beta = 0.2389</annotation></semantics></math>.</p>
 </div>
@@ -956,7 +956,7 @@ to achieve a power of
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of n: <span style="color: #0000BB;">38.8</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">38.0</span>, <span style="color: #0000BB;">39.6</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:30</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:00:31</span></span></code></pre>
 <p>G*power gives the estimate
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>39</mn></mrow><annotation encoding="application/x-tex">n=39</annotation></semantics></math>.</p>
 <p>Fixing
@@ -982,7 +982,7 @@ and performing a compromise analysis assuming
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power (1-beta): <span style="color: #0000BB;">0.841</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.837</span>, <span style="color: #0000BB;">0.846</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:45</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:00:51</span></span></code></pre>
 <p>G*Power gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>β</mi><mo>=</mo><mn>0.159</mn></mrow><annotation encoding="application/x-tex">\alpha=\beta=0.159</annotation></semantics></math>.</p>
 </div>
@@ -1063,7 +1063,7 @@ G*Power is the following.</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.202</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.194</span>, <span style="color: #0000BB;">0.210</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:36</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:00:41</span></span></code></pre>
 <p>For the a priori power analysis to achieve a power of .80</p>
 <div class="sourceCode" id="cb77"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/p_glm.html">p_glm</a></span><span class="op">(</span>formula<span class="op">=</span><span class="va">y</span><span class="op">~</span><span class="va">X</span><span class="op">*</span><span class="va">S</span>, test<span class="op">=</span><span class="st">"X:S = 0"</span>,</span>
@@ -1082,7 +1082,7 @@ G*Power is the following.</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of n: <span style="color: #0000BB;">165.8</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">164.7</span>, <span style="color: #0000BB;">166.9</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:02:26</span></span></code></pre>
+<span><span class="co">## Execution time (H:M:S): 00:02:42</span></span></code></pre>
 <p>G*Power gives the estimate for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
 to be 163 (and therefore 256 in the second group given the
@@ -1113,11 +1113,11 @@ is
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
 <span><span class="co">##       n  vars sigma2 alternative sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    <span style="color: #BB0000;">NA</span>     1    1.5 greater          0.05   0.8</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    <span style="color: #BB0000;">NA</span>     1    1.5 less             0.05   0.8</span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## Estimate of n: <span style="color: #0000BB;">200.0</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">NA</span>, <span style="color: #0000BB;">NA</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:01:31</span></span></code></pre>
+<span><span class="co">## Estimate of n: <span style="color: #0000BB;">80.5</span></span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">79.2</span>, <span style="color: #0000BB;">82.0</span>]</span></span>
+<span><span class="co">## Execution time (H:M:S): 00:00:51</span></span></code></pre>
 <p>G*power gives sample size of 81.</p>
 </div>
 <div class="section level3">
@@ -1139,9 +1139,9 @@ sizes,</p>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">1</span>    <span style="color: #BB0000;">NA</span>     1      0.05   0.8</span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## Estimate of n: <span style="color: #0000BB;">193.6</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">191.7</span>, <span style="color: #0000BB;">195.5</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:52</span></span></code></pre>
+<span><span class="co">## Estimate of n: <span style="color: #0000BB;">194.0</span></span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">192.2</span>, <span style="color: #0000BB;">195.6</span>]</span></span>
+<span><span class="co">## Execution time (H:M:S): 00:01:11</span></span></code></pre>
 <p>G*Power gives estimate of 193 per group.</p>
 </div>
 </div>
@@ -1172,11 +1172,11 @@ equal sample sizes
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">1</span>    <span style="color: #BB0000;">NA</span>   0.5 greater          0.05  0.95</span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## Estimate of n: <span style="color: #0000BB;">87.0</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">83.9</span>, <span style="color: #0000BB;">90.0</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:12</span></span></code></pre>
+<span><span class="co">## Estimate of n: <span style="color: #0000BB;">87.6</span></span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">84.8</span>, <span style="color: #0000BB;">91.1</span>]</span></span>
+<span><span class="co">## Execution time (H:M:S): 00:00:09</span></span></code></pre>
 <p>G*power estimate is 88 per group, <code>Spower</code> estimate is
-87.0051385 with the 95% CI [83.9284431, 90.0470007].</p>
+87.644169 with the 95% CI [84.8038137, 91.089841].</p>
 <div class="section level4">
 <h4 id="example-19-3-paired-samples-t-test">Example 19.3; Paired samples t-test<a class="anchor" aria-label="anchor" href="#example-19-3-paired-samples-t-test"></a>
 </h4>
@@ -1202,9 +1202,9 @@ then this results in the repeated
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">1</span>   100 0.421<span style="text-decoration: underline;">64</span> paired      0.05 <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.840</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.836</span>, <span style="color: #0000BB;">0.843</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:23</span></span></code></pre>
+<span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.841</span></span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.838</span>, <span style="color: #0000BB;">0.844</span>]</span></span>
+<span><span class="co">## Execution time (H:M:S): 00:00:25</span></span></code></pre>
 <p>G*power gives power estimate of .832, though Cohen reported a value
 closer to .840. When
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0.2828427</mn></mrow><annotation encoding="application/x-tex">d=0.2828427</annotation></semantics></math>
@@ -1221,9 +1221,9 @@ this leads to</p>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">1</span>   100 0.282<span style="text-decoration: underline;">84</span> paired      0.05 <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.510</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.505</span>, <span style="color: #0000BB;">0.514</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:23</span></span></code></pre>
+<span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.511</span></span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.507</span>, <span style="color: #0000BB;">0.516</span>]</span></span>
+<span><span class="co">## Execution time (H:M:S): 00:00:26</span></span></code></pre>
 <p>In this case G*Power 3.1 gives the estimate .500. To answer the
 question “How many subjects would we need to arrive at a power of about
 0.832114 in a two-group design?” this is specified within
@@ -1244,9 +1244,9 @@ element in the experiment.</p>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">1</span>    <span style="color: #BB0000;">NA</span> 0.282<span style="text-decoration: underline;">84</span> paired      0.05 0.832<span style="text-decoration: underline;">11</span></span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## Estimate of n: <span style="color: #0000BB;">215.3</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">213.9</span>, <span style="color: #0000BB;">216.7</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:25</span></span></code></pre>
+<span><span class="co">## Estimate of n: <span style="color: #0000BB;">218.7</span></span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">216.5</span>, <span style="color: #0000BB;">220.6</span>]</span></span>
+<span><span class="co">## Execution time (H:M:S): 00:00:19</span></span></code></pre>
 <p>G*power reports that around
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>110</mn><mo>*</mo><mn>2</mn><mo>=</mo><mn>220</mn></mrow><annotation encoding="application/x-tex">N=110*2=220</annotation></semantics></math>
 pairs are required, though this is estimated visually using
@@ -1278,9 +1278,9 @@ to achieve
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">1</span>    <span style="color: #BB0000;">NA</span> 0.625 one.sample greater          0.05  0.95</span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## Estimate of n: <span style="color: #0000BB;">30.2</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">28.9</span>, <span style="color: #0000BB;">31.0</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:11</span></span></code></pre>
+<span><span class="co">## Estimate of n: <span style="color: #0000BB;">29.2</span></span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">28.3</span>, <span style="color: #0000BB;">29.9</span>]</span></span>
+<span><span class="co">## Execution time (H:M:S): 00:00:09</span></span></code></pre>
 <p>G*power gives sample size of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">n=30</annotation></semantics></math>.
 Similarly, though with different inputs.</p>
@@ -1297,9 +1297,9 @@ Similarly, though with different inputs.</p>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">1</span>    <span style="color: #BB0000;">NA</span>   0.1 one.sample      0.01   0.9</span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## Estimate of n: <span style="color: #0000BB;">1513.2</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">1491.5</span>, <span style="color: #0000BB;">1533.3</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:24</span></span></code></pre>
+<span><span class="co">## Estimate of n: <span style="color: #0000BB;">1468.9</span></span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">1452.7</span>, <span style="color: #0000BB;">1484.9</span>]</span></span>
+<span><span class="co">## Execution time (H:M:S): 00:00:17</span></span></code></pre>
 <p>G*power gives sample size of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1492</mn></mrow><annotation encoding="application/x-tex">n=1492</annotation></semantics></math>.</p>
 </div>
@@ -1322,9 +1322,9 @@ Similarly, though with different inputs.</p>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">1</span>   649   0.1 one.sample greater          0.05 <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.802</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.795</span>, <span style="color: #0000BB;">0.810</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:22</span></span></code></pre>
+<span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.793</span></span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.785</span>, <span style="color: #0000BB;">0.801</span>]</span></span>
+<span><span class="co">## Execution time (H:M:S): 00:00:21</span></span></code></pre>
 <p>G*power 3.1 provides a power estimate of .800, agreeing with
 <code>Spower</code>.</p>
 <p>Similarly, assuming that the distribution for the one-sample followed
@@ -1351,8 +1351,8 @@ the <code>extraDistr</code> package.</p>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">1</span>    11   0.8 one.sample greater          0.05 <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.800</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.792</span>, <span style="color: #0000BB;">0.807</span>]</span></span>
+<span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.807</span></span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.800</span>, <span style="color: #0000BB;">0.815</span>]</span></span>
 <span><span class="co">## Execution time (H:M:S): 00:00:04</span></span></code></pre>
 <p>Interestingly, G*power 3.1 reports this power to be 0.830.</p>
 </div>
@@ -1384,8 +1384,8 @@ different central tendencies.</p>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">1</span>    67 0.375      0.05 <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.845</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.837</span>, <span style="color: #0000BB;">0.852</span>]</span></span>
+<span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.850</span></span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.843</span>, <span style="color: #0000BB;">0.857</span>]</span></span>
 <span><span class="co">## Execution time (H:M:S): 00:00:11</span></span></code></pre>
 <p>Unlike before with the Laplace distribution, G*power 3.1 seems to
 agree with <code>Spower</code>, where a power of .847 is reported. This
@@ -1415,9 +1415,9 @@ seems to raise questions about the consistency of the results.</p>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">1</span>    20 1.138<span style="text-decoration: underline;">4</span> paired      0.05 <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.932</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.927</span>, <span style="color: #0000BB;">0.937</span>]</span></span>
-<span><span class="co">## Execution time (H:M:S): 00:00:04</span></span></code></pre>
+<span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.930</span></span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.926</span>, <span style="color: #0000BB;">0.935</span>]</span></span>
+<span><span class="co">## Execution time (H:M:S): 00:00:05</span></span></code></pre>
 <p>Again, the simulation approach and G*power 3.1 differ in their
 outputs, where in G*power 3.1 the reported power is 0.853.</p>
 </div>

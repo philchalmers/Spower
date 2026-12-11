@@ -125,7 +125,7 @@ p_mcnemar.test(n=50, OR=.25, prop.disc=disc) |>
 #> 
 #> Estimate of power: 0.227
 #> 95% Confidence Interval: [0.222, 0.232]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:04
 
 # }
 ```

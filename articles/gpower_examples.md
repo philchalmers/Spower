@@ -48,7 +48,7 @@ p_r(n = interval(500, 3000), r = .65, rho = .60) |> Spower(power = .95)
     ## 
     ## Estimate of n: 1931.4
     ## 95% Confidence Interval: [1901.1, 1958.2]
-    ## Execution time (H:M:S): 00:00:24
+    ## Execution time (H:M:S): 00:00:25
 
 ``` r
 
@@ -85,7 +85,7 @@ p_r(n = 100, r = .3) |> Spower()
     ## 
     ## Estimate of power: 0.861
     ## 95% Confidence Interval: [0.854, 0.867]
-    ## Execution time (H:M:S): 00:00:11
+    ## Execution time (H:M:S): 00:00:13
 
 Next, the sample size estimate required to reject $`H_0:\, \rho_0=0`$ in
 correlation analysis with $`1-\beta=.95`$ probability when $`\rho=.3`$
@@ -153,7 +153,7 @@ p_2r(n=206, r.ab=.75, r.ab2=.88, n2_n1=51/206) |> Spower()
     ## 
     ## Estimate of power: 0.727
     ## 95% Confidence Interval: [0.718, 0.735]
-    ## Execution time (H:M:S): 00:00:27
+    ## Execution time (H:M:S): 00:00:32
 
 G\*power 3.1 returns the power of .726 in this context.
 
@@ -216,7 +216,7 @@ p_2r(n=interval(500, 2000), r.ab=.1, r.ac=.5, r.ad=.4,
     ## 
     ## Estimate of n: 885.8
     ## 95% Confidence Interval: [875.2, 896.8]
-    ## Execution time (H:M:S): 00:01:40
+    ## Execution time (H:M:S): 00:01:54
 
 G\*power 3.1 returns the required sample size of $`N=886`$.
 
@@ -266,7 +266,7 @@ p_2r(n=interval(50, 500), r.ab=.4, r.ac=.2, r.bc=.5, alternative='greater') |>
     ## 
     ## Estimate of n: 134.9
     ## 95% Confidence Interval: [133.4, 136.3]
-    ## Execution time (H:M:S): 00:01:26
+    ## Execution time (H:M:S): 00:01:35
 
 G\*power 3.1 returns the required sample size of $`N=144`$, which
 interestingly is slightly higher than the simulation version from
@@ -290,7 +290,7 @@ p_2r(n=144, r.ab=.4, r.ac=.2, r.bc=.5, alternative='greater') |> Spower()
     ## 
     ## Estimate of power: 0.818
     ## 95% Confidence Interval: [0.811, 0.826]
-    ## Execution time (H:M:S): 00:00:22
+    ## Execution time (H:M:S): 00:00:26
 
 #### Example 28.3.3; sensitivity analysis
 
@@ -317,7 +317,7 @@ p_2r(n=144, r.ab=.4, r.ac=0.047702, r.bc=-0.6, alternative = 'greater') |> Spowe
     ## 
     ## Estimate of power: 0.796
     ## 95% Confidence Interval: [0.789, 0.804]
-    ## Execution time (H:M:S): 00:00:22
+    ## Execution time (H:M:S): 00:00:26
 
 Obtaining a similar estimate using
 [`Spower()`](https://philchalmers.github.io/Spower/reference/Spower.md)
@@ -343,7 +343,7 @@ p_2r(n=144, r.ab=.4, r.ac=interval(.4, .001), r.bc=-0.6, alternative='greater') 
     ## 
     ## Estimate of r.ac: 0.053
     ## 95% Confidence Interval: [0.052, 0.052]
-    ## Execution time (H:M:S): 00:01:20
+    ## Execution time (H:M:S): 00:01:27
 
 For this example, `Spower` and G\*power 3.1 seem to agree.
 
@@ -374,7 +374,7 @@ out
     ## 
     ## Estimate of n: 81.1
     ## 95% Confidence Interval: [80.0, 82.3]
-    ## Execution time (H:M:S): 00:00:17
+    ## Execution time (H:M:S): 00:00:15
 
 ``` r
 
@@ -677,10 +677,10 @@ p_mcnemar.test(n=50, prop=obrien2002) |> Spower()
     ## 
     ## Design conditions:
     ## 
-    ## # A tibble: 1 × 4
-    ##       n alternative sig.level power
-    ##   <dbl> <chr>           <dbl> <lgl>
-    ## 1    50 less             0.05 NA
+    ## # A tibble: 1 × 3
+    ##       n sig.level power
+    ##   <dbl>     <dbl> <lgl>
+    ## 1    50      0.05 NA
     ## 
     ## Estimate of power: 0.725
     ## 95% Confidence Interval: [0.716, 0.734]
@@ -703,10 +703,10 @@ p_mcnemar.test(n=50, OR=OR, prop.disc=disc) |> Spower()
     ## 
     ## Design conditions:
     ## 
-    ## # A tibble: 1 × 4
-    ##       n alternative sig.level power
-    ##   <dbl> <chr>           <dbl> <lgl>
-    ## 1    50 greater          0.05 NA
+    ## # A tibble: 1 × 3
+    ##       n sig.level power
+    ##   <dbl>     <dbl> <lgl>
+    ## 1    50      0.05 NA
     ## 
     ## Estimate of power: 0.725
     ## 95% Confidence Interval: [0.716, 0.733]
@@ -729,10 +729,10 @@ p_mcnemar.test(n=50, prop=obrien2002, correct=FALSE) |> Spower()
     ## 
     ## Design conditions:
     ## 
-    ## # A tibble: 1 × 5
-    ##       n correct alternative sig.level power
-    ##   <dbl> <lgl>   <chr>           <dbl> <lgl>
-    ## 1    50 FALSE   greater          0.05 NA
+    ## # A tibble: 1 × 4
+    ##       n correct sig.level power
+    ##   <dbl> <lgl>       <dbl> <lgl>
+    ## 1    50 FALSE        0.05 NA
     ## 
     ## Estimate of power: 0.808
     ## 95% Confidence Interval: [0.800, 0.816]
@@ -763,7 +763,7 @@ p_lm.R2(n=95, R2=.1, k=5) |> Spower()
     ## 
     ## Estimate of power: 0.674
     ## 95% Confidence Interval: [0.665, 0.683]
-    ## Execution time (H:M:S): 00:00:45
+    ## Execution time (H:M:S): 00:00:54
 
 G\*power gives $`1-\beta = .673`$.
 
@@ -791,7 +791,7 @@ p_lm.R2(n=90, R2=.3, k=9, R2_0=.25, k.R2_0=5) |> Spower(sig.level=.01)
     ## 
     ## Estimate of power: 0.239
     ## 95% Confidence Interval: [0.231, 0.247]
-    ## Execution time (H:M:S): 00:00:57
+    ## Execution time (H:M:S): 00:01:09
 
 G\*power gives $`1-\beta = .241`$. Solving the sample size to achieve
 80% power
@@ -814,7 +814,7 @@ p_lm.R2(n=interval(100, 400), R2=.3, R2_0 = .25, k=9, k.R2_0=5) |>
     ## 
     ## Estimate of n: 243.1
     ## 95% Confidence Interval: [241.2, 245.1]
-    ## Execution time (H:M:S): 00:05:21
+    ## Execution time (H:M:S): 00:06:13
 
 G\*power gives $`n = 242`$.
 
@@ -841,7 +841,7 @@ p_lm.R2(n=200, R2=.16, R2_0 = .1, k=12, k.R2_0=9, R2.resid=.8) |>
     ## 
     ## Estimate of power: 0.753
     ## 95% Confidence Interval: [0.745, 0.762]
-    ## Execution time (H:M:S): 00:01:18
+    ## Execution time (H:M:S): 00:01:32
 
 G\*power gives $`1-\beta = .767`$.
 
@@ -869,7 +869,7 @@ p_lm.R2(n=95, R2=.1, k=5, fixed=FALSE) |> Spower()
     ## 
     ## Estimate of power: 0.658
     ## 95% Confidence Interval: [0.649, 0.668]
-    ## Execution time (H:M:S): 00:00:16
+    ## Execution time (H:M:S): 00:00:19
 
 G\*power gives 0.662 using a one-tailed test criterion.
 
@@ -898,7 +898,7 @@ p_slr(n=100, beta=-0.0667, sd_x=7.5, sd_y = 4) |> Spower()
     ## 
     ## Estimate of power: 0.236
     ## 95% Confidence Interval: [0.227, 0.244]
-    ## Execution time (H:M:S): 00:00:31
+    ## Execution time (H:M:S): 00:00:36
 
 G\*power returns the power estimate $`1-\beta = 0.2389`$.
 
@@ -927,7 +927,7 @@ p_anova.test(n=interval(20, 300), k=10, f=.25) |>  Spower(power=.95)
     ## 
     ## Estimate of n: 38.8
     ## 95% Confidence Interval: [38.0, 39.6]
-    ## Execution time (H:M:S): 00:00:30
+    ## Execution time (H:M:S): 00:00:31
 
 G\*power gives the estimate $`n=39`$.
 
@@ -954,7 +954,7 @@ p_anova.test(n=20, k=10, f=.25) |> Spower(beta_alpha=1, replications=30000)
     ## 
     ## Estimate of power (1-beta): 0.841
     ## 95% Confidence Interval: [0.837, 0.846]
-    ## Execution time (H:M:S): 00:00:45
+    ## Execution time (H:M:S): 00:00:51
 
 G\*Power gives $`\alpha=\beta=0.159`$.
 
@@ -1046,7 +1046,7 @@ p_glm(formula=y~X*S, test="X:S = 0",
     ## 
     ## Estimate of power: 0.202
     ## 95% Confidence Interval: [0.194, 0.210]
-    ## Execution time (H:M:S): 00:00:36
+    ## Execution time (H:M:S): 00:00:41
 
 For the a priori power analysis to achieve a power of .80
 
@@ -1070,7 +1070,7 @@ p_glm(formula=y~X*S, test="X:S = 0",
     ## 
     ## Estimate of n: 165.8
     ## 95% Confidence Interval: [164.7, 166.9]
-    ## Execution time (H:M:S): 00:02:26
+    ## Execution time (H:M:S): 00:02:42
 
 G\*Power gives the estimate for $`n`$ to be 163 (and therefore 256 in
 the second group given the `n2_n1`).
@@ -1096,11 +1096,11 @@ p_var.test(n=interval(10, 200), vars=1, sigma2=1.5, alternative='less') |>
     ## # A tibble: 1 × 6
     ##       n  vars sigma2 alternative sig.level power
     ##   <dbl> <dbl>  <dbl> <chr>           <dbl> <dbl>
-    ## 1    NA     1    1.5 greater          0.05   0.8
+    ## 1    NA     1    1.5 less             0.05   0.8
     ## 
-    ## Estimate of n: 200.0
-    ## 95% Confidence Interval: [NA, NA]
-    ## Execution time (H:M:S): 00:01:31
+    ## Estimate of n: 80.5
+    ## 95% Confidence Interval: [79.2, 82.0]
+    ## Execution time (H:M:S): 00:00:51
 
 G\*power gives sample size of 81.
 
@@ -1125,9 +1125,9 @@ p_var.test(n=interval(50, 300), vars=c(1, 1.5)) |>
     ##   <dbl> <dbl>     <dbl> <dbl>
     ## 1    NA     1      0.05   0.8
     ## 
-    ## Estimate of n: 193.6
-    ## 95% Confidence Interval: [191.7, 195.5]
-    ## Execution time (H:M:S): 00:00:52
+    ## Estimate of n: 194.0
+    ## 95% Confidence Interval: [192.2, 195.6]
+    ## Execution time (H:M:S): 00:01:11
 
 G\*Power gives estimate of 193 per group.
 
@@ -1154,12 +1154,12 @@ $`t`$-test, one-tailed, medium effect size ($`d=0.5`$), $`\alpha=0.05`$,
     ##   <dbl> <dbl> <chr>           <dbl> <dbl>
     ## 1    NA   0.5 greater          0.05  0.95
     ## 
-    ## Estimate of n: 87.0
-    ## 95% Confidence Interval: [83.9, 90.0]
-    ## Execution time (H:M:S): 00:00:12
+    ## Estimate of n: 87.6
+    ## 95% Confidence Interval: [84.8, 91.1]
+    ## Execution time (H:M:S): 00:00:09
 
-G\*power estimate is 88 per group, `Spower` estimate is 87.0051385 with
-the 95% CI \[83.9284431, 90.0470007\].
+G\*power estimate is 88 per group, `Spower` estimate is 87.644169 with
+the 95% CI \[84.8038137, 91.089841\].
 
 #### Example 19.3; Paired samples t-test
 
@@ -1183,9 +1183,9 @@ p_t.test(n=50 * 2, d=0.421637, type = 'paired') |> Spower(replications=50000)
     ##   <dbl>   <dbl> <chr>      <dbl> <lgl>
     ## 1   100 0.42164 paired      0.05 NA
     ## 
-    ## Estimate of power: 0.840
-    ## 95% Confidence Interval: [0.836, 0.843]
-    ## Execution time (H:M:S): 00:00:23
+    ## Estimate of power: 0.841
+    ## 95% Confidence Interval: [0.838, 0.844]
+    ## Execution time (H:M:S): 00:00:25
 
 G\*power gives power estimate of .832, though Cohen reported a value
 closer to .840. When $`d=0.2828427`$ this leads to
@@ -1205,9 +1205,9 @@ p_t.test(n=50 * 2, d=.2828427, type = 'paired') |> Spower(replications=50000)
     ##   <dbl>   <dbl> <chr>      <dbl> <lgl>
     ## 1   100 0.28284 paired      0.05 NA
     ## 
-    ## Estimate of power: 0.510
-    ## 95% Confidence Interval: [0.505, 0.514]
-    ## Execution time (H:M:S): 00:00:23
+    ## Estimate of power: 0.511
+    ## 95% Confidence Interval: [0.507, 0.516]
+    ## Execution time (H:M:S): 00:00:26
 
 In this case G\*Power 3.1 gives the estimate .500. To answer the
 question “How many subjects would we need to arrive at a power of about
@@ -1235,9 +1235,9 @@ p_t.test(n=interval(100,300), d=0.2828427, type = 'paired') |>
     ##   <dbl>   <dbl> <chr>      <dbl>   <dbl>
     ## 1    NA 0.28284 paired      0.05 0.83211
     ## 
-    ## Estimate of n: 215.3
-    ## 95% Confidence Interval: [213.9, 216.7]
-    ## Execution time (H:M:S): 00:00:25
+    ## Estimate of n: 218.7
+    ## 95% Confidence Interval: [216.5, 220.6]
+    ## Execution time (H:M:S): 00:00:19
 
 G\*power reports that around $`N=110*2=220`$ pairs are required, though
 this is estimated visually using interpolation.
@@ -1271,9 +1271,9 @@ p_t.test(n=interval(10, 100), d=.625, alternative='greater', type='one.sample') 
     ##   <dbl> <dbl> <chr>      <chr>           <dbl> <dbl>
     ## 1    NA 0.625 one.sample greater          0.05  0.95
     ## 
-    ## Estimate of n: 30.2
-    ## 95% Confidence Interval: [28.9, 31.0]
-    ## Execution time (H:M:S): 00:00:11
+    ## Estimate of n: 29.2
+    ## 95% Confidence Interval: [28.3, 29.9]
+    ## Execution time (H:M:S): 00:00:09
 
 G\*power gives sample size of $`n=30`$. Similarly, though with different
 inputs.
@@ -1294,9 +1294,9 @@ p_t.test(n=interval(100,2000), d=.1, type='one.sample') |>
     ##   <dbl> <dbl> <chr>          <dbl> <dbl>
     ## 1    NA   0.1 one.sample      0.01   0.9
     ## 
-    ## Estimate of n: 1513.2
-    ## 95% Confidence Interval: [1491.5, 1533.3]
-    ## Execution time (H:M:S): 00:00:24
+    ## Estimate of n: 1468.9
+    ## 95% Confidence Interval: [1452.7, 1484.9]
+    ## Execution time (H:M:S): 00:00:17
 
 G\*power gives sample size of $`n=1492`$.
 
@@ -1321,9 +1321,9 @@ p_wilcox.test(n=649, d=.1, type='one.sample', alternative='greater') |> Spower()
     ##   <dbl> <dbl> <chr>      <chr>           <dbl> <lgl>
     ## 1   649   0.1 one.sample greater          0.05 NA
     ## 
-    ## Estimate of power: 0.802
-    ## 95% Confidence Interval: [0.795, 0.810]
-    ## Execution time (H:M:S): 00:00:22
+    ## Estimate of power: 0.793
+    ## 95% Confidence Interval: [0.785, 0.801]
+    ## Execution time (H:M:S): 00:00:21
 
 G\*power 3.1 provides a power estimate of .800, agreeing with `Spower`.
 
@@ -1353,8 +1353,8 @@ p_wilcox.test(n=11, d=.8, type='one.sample', alternative='greater', parent1 = pa
     ##   <dbl> <dbl> <chr>      <chr>           <dbl> <lgl>
     ## 1    11   0.8 one.sample greater          0.05 NA
     ## 
-    ## Estimate of power: 0.800
-    ## 95% Confidence Interval: [0.792, 0.807]
+    ## Estimate of power: 0.807
+    ## 95% Confidence Interval: [0.800, 0.815]
     ## Execution time (H:M:S): 00:00:04
 
 Interestingly, G\*power 3.1 reports this power to be 0.830.
@@ -1390,8 +1390,8 @@ p_wilcox.test(n=67, n2_n1=nr, d=0.375, parent1=parent1, parent2=parent2) |>
     ##   <dbl> <dbl>     <dbl> <lgl>
     ## 1    67 0.375      0.05 NA
     ## 
-    ## Estimate of power: 0.845
-    ## 95% Confidence Interval: [0.837, 0.852]
+    ## Estimate of power: 0.850
+    ## 95% Confidence Interval: [0.843, 0.857]
     ## Execution time (H:M:S): 00:00:11
 
 Unlike before with the Laplace distribution, G\*power 3.1 seems to agree
@@ -1424,9 +1424,9 @@ p_wilcox.test(n=10*2, d=1.13842, type = 'paired',
     ##   <dbl>  <dbl> <chr>      <dbl> <lgl>
     ## 1    20 1.1384 paired      0.05 NA
     ## 
-    ## Estimate of power: 0.932
-    ## 95% Confidence Interval: [0.927, 0.937]
-    ## Execution time (H:M:S): 00:00:04
+    ## Estimate of power: 0.930
+    ## 95% Confidence Interval: [0.926, 0.935]
+    ## Execution time (H:M:S): 00:00:05
 
 Again, the simulation approach and G\*power 3.1 differ in their outputs,
 where in G\*power 3.1 the reported power is 0.853.

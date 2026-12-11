@@ -76,7 +76,7 @@ update(out, sig.level=.01)
 #> 
 #> Estimate of power: 0.450
 #> 95% Confidence Interval: [0.441, 0.460]
-#> Execution time (H:M:S): 00:00:01
+#> Execution time (H:M:S): 00:00:02
 update(out, sig.level=.20)
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -90,7 +90,7 @@ update(out, sig.level=.20)
 #> 
 #> Estimate of power: 0.887
 #> 95% Confidence Interval: [0.881, 0.893]
-#> Execution time (H:M:S): 00:00:01
+#> Execution time (H:M:S): 00:00:02
 
 
 ########
@@ -116,7 +116,7 @@ update(out, beta_alpha=4)
 #> 
 #> Estimate of power (1-beta): 0.737
 #> 95% Confidence Interval: [0.728, 0.746]
-#> Execution time (H:M:S): 00:00:01
+#> Execution time (H:M:S): 00:00:02
 
 # also works if compromise not initially run but prospective/post-hoc power was
 out <- p_t.test(n = 50, d = .5) |> Spower()
@@ -136,7 +136,7 @@ update(out, beta_alpha=4)
 #> 
 #> Estimate of power (1-beta): 0.737
 #> 95% Confidence Interval: [0.728, 0.745]
-#> Execution time (H:M:S): 00:00:01
+#> Execution time (H:M:S): 00:00:02
 
 # }
 ```

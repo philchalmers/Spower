@@ -136,6 +136,6 @@ p_anova.test(50, 3, means=c(0,0,1), sds=c(1,2,1))
 #> 
 #> Estimate of power: 0.515
 #> 95% Confidence Interval: [0.505, 0.525]
-#> Execution time (H:M:S): 00:00:05
+#> Execution time (H:M:S): 00:00:06
 # }
 ```

@@ -131,7 +131,7 @@ p_ks.test(n=100, p1=pc, parent=pnorm, mean=0, sd=1)
 #> 
 #> Estimate of power: 0.143
 #> 95% Confidence Interval: [0.136, 0.150]
-#> Execution time (H:M:S): 00:00:01
+#> Execution time (H:M:S): 00:00:02
 
 # }
 ```

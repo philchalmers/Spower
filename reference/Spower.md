@@ -623,10 +623,10 @@ summary(out)   # extra information
 #> [1] 1
 #> 
 #> $date_completed
-#> [1] Thu Dec 10 19:00:36 2026
+#> [1] Thu Dec 10 23:34:24 2026
 #> 
 #> $total_elapsed_time
-#> [1] 1.47s
+#> [1] 1.88s
 #> 
 #> $fixed_objects
 #> $fixed_objects$sig.level
@@ -642,7 +642,7 @@ summary(out)   # extra information
 #> character(0)
 #> 
 #> $fixed_objects$parent_frame
-#> <environment: 0x5e3a9325a7a8>
+#> <environment: 0x652b3647b960>
 #> 
 #> 
 #> $SEED_history
@@ -709,7 +709,7 @@ summary(out)  # extra information
 #> [1] TRUE
 #> 
 #> $time
-#> [1] 12.56s
+#> [1] 13.81s
 #> 
 #> $iterations
 #> [1] 95
@@ -751,7 +751,7 @@ p_t.test(n = NA, d = .5) |> Spower(power=.8, interval=c(2,500))
 #> 
 #> Estimate of n: 64.2
 #> 95% Confidence Interval: [63.3, 65.0]
-#> Execution time (H:M:S): 00:00:11
+#> Execution time (H:M:S): 00:00:13
 
 # same as above, but in parallel with 2 cores
 out.par <- p_t.test(n = interval(2,500), d = .5) |>
@@ -774,7 +774,7 @@ summary(out.par)
 #> [1] TRUE
 #> 
 #> $time
-#> [1] 14.96s
+#> [1] 16.87s
 #> 
 #> $iterations
 #> [1] 94
@@ -837,7 +837,7 @@ p_t.test(n = interval(2,500), d = .5) |>
 #> 
 #> Estimate of n: 64.2
 #> 95% Confidence Interval: [63.5, 65.0]
-#> Execution time (H:M:S): 00:00:07
+#> Execution time (H:M:S): 00:00:08
 
 # Solve d to get .80 power (sensitivity power analysis)
 p_t.test(n = 50, d = interval(.1, 2)) |> Spower(power=.8)
@@ -853,7 +853,7 @@ p_t.test(n = 50, d = interval(.1, 2)) |> Spower(power=.8)
 #> 
 #> Estimate of d: 0.565
 #> 95% Confidence Interval: [0.562, 0.568]
-#> Execution time (H:M:S): 00:00:09
+#> Execution time (H:M:S): 00:00:11
 pwr::pwr.t.test(n=50, power=.80) # compare
 #> 
 #>      Two-sample t test power calculation 
@@ -882,7 +882,7 @@ p_t.test(n = 50, d = .5) |> Spower(power=.80, sig.level=NA)
 #> 
 #> Estimate of sig.level: 0.102
 #> 95% Confidence Interval: [0.099, 0.104]
-#> Execution time (H:M:S): 00:00:09
+#> Execution time (H:M:S): 00:00:12
 
 # Solve beta/alpha ratio to specific error trade-off constant
 #   (compromise power analysis)
@@ -1044,7 +1044,7 @@ ci_ind.t.test(n=100, d=.2) |> Spower()
 #> 
 #> Estimate of power: 0.291
 #> 95% Confidence Interval: [0.282, 0.300]
-#> Execution time (H:M:S): 00:00:01
+#> Execution time (H:M:S): 00:00:02
 
 # compare to pwr package
 pwr::pwr.t.test(n=100, d=.2)
@@ -1110,7 +1110,7 @@ ci_equiv.t.test(n=2000, d=.2, tol=c(.1, .3)) |> Spower()
 #> 
 #> Estimate of power: 0.768
 #> 95% Confidence Interval: [0.759, 0.776]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:03
 ci_equiv.t.test(n=1000, d=.2, tol=c(.1, .5)) |> Spower()
 #> Warning: number of items to replace is not a multiple of replacement length
 #> 
@@ -1149,7 +1149,7 @@ ci_equiv.t.test(n=1000, d=.2, tol=c(.1, Inf), conf.level=.90) |>
 #> 
 #> Estimate of power: 0.724
 #> 95% Confidence Interval: [0.715, 0.733]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:03
 
 # higher LB means greater requirement for defining superiority (less power)
 ci_equiv.t.test(n=1000, d=.2, tol=c(.15, Inf), conf.level=.90) |>
@@ -1706,13 +1706,13 @@ build
 #>     super:  <ggproto object: Class Guides, gg> 
 #>  .. @ mapping    : <ggplot2::mapping>List of 4
 #>  .. .. $ x     : language ~.data[["n"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5e3a958dcd90> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x652b3b7f62e0> 
 #>  .. .. $ y     : language ~power
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5e3a958dcd90> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x652b3b7f62e0> 
 #>  .. .. $ colour: language ~.data[["d"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5e3a958dcd90> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x652b3b7f62e0> 
 #>  .. .. $ fill  : language ~.data[["d"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5e3a958dcd90> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x652b3b7f62e0> 
 #>  .. .. - attr(*, "class")= chr [1:2] "uneval" "gg"
 #>  .. @ theme      : <theme>List of 144
 #>  .. .. $ line                            : <ggplot2::element_line>
@@ -2163,7 +2163,7 @@ build
 #>  .. .. $ alt   : chr ""
 #>  .. .. - attr(*, "class")= chr "gg"
 #>  .. @ meta       : list()
-#>  .. @ plot_env   : <environment: 0x5e3a958dcd90> 
+#>  .. @ plot_env   : <environment: 0x652b3b7f62e0> 
 
 df <- build$plot$data
 head(df)

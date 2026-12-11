@@ -111,7 +111,7 @@ p_kruskal.test(n=30, k=3, means=c(0, 1, 2),
 #> 
 #> Estimate of power: 0.553
 #> 95% Confidence Interval: [0.543, 0.563]
-#> Execution time (H:M:S): 00:00:04
+#> Execution time (H:M:S): 00:00:05
   p_kruskal.test(n=30, k=3, means=c(0, 1, 2), gen_fun=gen_chisq,
          dfs = c(10, 15, 20)) |> Spower()
 #> Warning: number of items to replace is not a multiple of replacement length
@@ -127,7 +127,7 @@ p_kruskal.test(n=30, k=3, means=c(0, 1, 2),
 #> 
 #> Estimate of power: 0.183
 #> 95% Confidence Interval: [0.176, 0.191]
-#> Execution time (H:M:S): 00:00:04
+#> Execution time (H:M:S): 00:00:05
 
 # }
 ```

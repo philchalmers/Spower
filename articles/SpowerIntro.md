@@ -98,7 +98,7 @@ p_lm.R2(50, k=3, R2=.3) |> Spower()
     ## 
     ## Estimate of power: 0.971
     ## 95% Confidence Interval: [0.968, 0.974]
-    ## Execution time (H:M:S): 00:00:40
+    ## Execution time (H:M:S): 00:00:48
 
 Each of the `p_*` functions return a $`p`$-value ($`P(D|H_0`$) as this
 is the general information required to evaluate statistical power with
@@ -342,7 +342,7 @@ p_single.t(n=NA, mean=.5) |>
     ## 
     ## Estimate of n: 32.8
     ## 95% Confidence Interval: [32.4, 33.1]
-    ## Execution time (H:M:S): 00:00:26
+    ## Execution time (H:M:S): 00:00:25
 
 Equivalently, rather than placing the `interval` definition within
 [`Spower()`](https://philchalmers.github.io/Spower/reference/Spower.md)
@@ -370,7 +370,7 @@ p_single.t(n=interval(20, 200), mean=.5) |> Spower(power=.8)
     ## 
     ## Estimate of n: 32.8
     ## 95% Confidence Interval: [32.4, 33.1]
-    ## Execution time (H:M:S): 00:00:26
+    ## Execution time (H:M:S): 00:00:25
 
 Of course, the output will still be presented in terms of the `NA`
 placeholder logic, however in this case the user does not need to
@@ -411,7 +411,7 @@ p_single.t(n=100, mean=NA) |>
     ## 
     ## Estimate of mean: 0.281
     ## 95% Confidence Interval: [0.280, 0.283]
-    ## Execution time (H:M:S): 00:00:21
+    ## Execution time (H:M:S): 00:00:20
 
 Equivalently, using
 [`interval()`](https://philchalmers.github.io/Spower/reference/Spower.md)
@@ -452,7 +452,7 @@ p_single.t(n=50, mean=.5) |>
     ## 
     ## Estimate of sig.level: 0.010
     ## 95% Confidence Interval: [0.009, 0.010]
-    ## Execution time (H:M:S): 00:00:18
+    ## Execution time (H:M:S): 00:00:17
 
 ## Multiple power evaluation functions
 
@@ -569,7 +569,7 @@ apriori.batch
     ## 
     ## Estimate of n: 26.7
     ## 95% Confidence Interval: [26.5, 27.0]
-    ## Execution time (H:M:S): 00:00:42
+    ## Execution time (H:M:S): 00:00:43
     ## 
     ## ── Spower Results ──────────────────────────────────────────────────────────────
     ## 
@@ -595,7 +595,7 @@ apriori.batch
     ## 
     ## Estimate of n: 44.4
     ## 95% Confidence Interval: [43.8, 44.8]
-    ## Execution time (H:M:S): 00:00:34
+    ## Execution time (H:M:S): 00:00:33
 
 ``` r
 
