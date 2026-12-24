@@ -418,6 +418,34 @@ test_that('call_inputs', {
 						  "sig.level","power","REPLICATIONS","SIM_TIME","SEED","COMPLETED"))
 })
 
+test_that('p_lm.R2 fixed design', {
+
+	# n = 33 and 129 give redundant columns in the factorial subset
+	for(nk in list(c(20, 5), c(33, 7), c(96, 5), c(129, 9), c(200, 12))){
+		n <- nk[1]; k <- nk[2]
+		X <- as.matrix(gen_lm.R2(n, k=k, R2=.2)[,-1])
+		expect_equal(unname(colMeans(X)), rep(0, k))
+		expect_equal(unname(crossprod(X)), diag(n, k))
+	}
+	# balanced design remains two-level
+	X <- gen_lm.R2(64, k=5, R2=.2)[,-1]
+	expect_equal(sort(unique(round(unlist(X), 8))), c(-1, 1))
+
+	# exact power from the noncentral F
+	ref <- function(n, k, R2, R2_0=0, k.R2_0=0){
+		df1 <- k - k.R2_0
+		df2 <- n - k - 1
+		pf(qf(.95, df1, df2), df1, df2, ncp=n * (R2 - R2_0) / (1 - R2),
+		   lower.tail=FALSE)
+	}
+	set.seed(1)
+	out <- Spower(p_lm.R2(n=20, R2=.4, k=5), replications=2000, verbose=FALSE)
+	expect_equal(out$power, ref(20, 5, .4), tolerance=.06)
+	out <- Spower(p_lm.R2(n=129, R2=.15, k=9, R2_0=.1, k.R2_0=5),
+				  replications=2000, verbose=FALSE)
+	expect_equal(out$power, ref(129, 9, .15, .1, 5), tolerance=.06)
+})
+
 test_that('CI helpers', {
 	expect_false(is.outside_CI(.3, c(.2, .4)))
 	expect_true(is.outside_CI(.5, c(.2, .4)))

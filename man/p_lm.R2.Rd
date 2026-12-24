@@ -63,9 +63,12 @@ extraction and customization? Returns the full \code{lm} model}
 \item{...}{additional arguments to be passed to \code{gen_fun}
 (e.g., \code{fixed.X = FALSE} for \code{\link{gen_lm.R2}})}
 
-\item{fixed.X}{logical; should the design matrix be the fixed balanced
-design (default)? If \code{FALSE} rows of the design are resampled with
-replacement for each data set}
+\item{fixed.X}{logical; should the design matrix be fixed (default)? The
+fixed design is based on a balanced two-level factorial, adjusted so that the
+IVs are uncorrelated with mean 0 and variance 1 (using \code{n} in the
+denominator). This ensures that the noncentrality parameter is
+exactly \code{n * (R2 - R2_0) / R2.resid}. If \code{FALSE} rows of the
+factorial design are resampled with replacement for each data set}
 }
 \value{
 a single p-value

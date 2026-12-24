@@ -108,9 +108,12 @@ if(FALSE){
 }
 
 #' @rdname p_lm.R2
-#' @param fixed.X logical; should the design matrix be the fixed balanced
-#'   design (default)? If \code{FALSE} rows of the design are resampled with
-#'   replacement for each data set
+#' @param fixed.X logical; should the design matrix be fixed (default)? The
+#'   fixed design is based on a balanced two-level factorial, adjusted so that the
+#'   IVs are uncorrelated with mean 0 and variance 1 (using \code{n} in the
+#'   denominator). This ensures that the noncentrality parameter is
+#'   exactly \code{n * (R2 - R2_0) / R2.resid}. If \code{FALSE} rows of the
+#'   factorial design are resampled with replacement for each data set
 #' @export
 gen_lm.R2 <- function(n, k, R2, R2_0 = 0, k.R2_0 = 0,
 				   R2.resid=1-R2, fixed.X=TRUE, ...){
@@ -127,12 +130,28 @@ gen_lm.R2 <- function(n, k, R2, R2_0 = 0, k.R2_0 = 0,
 			Xtmp <- X[sample(vec, n, replace=TRUE), , drop=FALSE]
 			if(all(apply(Xtmp, 2, var) > 0)) break
 		}
-		X <- Xtmp
-	} else X <- X[1:n, ]
-	X <- scale(X)
+		X <- scale(Xtmp)
+	} else X <- orthogonal_design(X[1:n, ])
 	colnames(X) <- paste0('X', 1:k)
 	R2s <- R2 - R2_0
 	betas <- c(sqrt(R2s), sqrt(R2_0), rep(0, k-2))
 	y <- colSums(betas * t(X)) + rnorm(n, 0, sqrt(R2.resid))
 	data.frame(y, X)
+}
+
+# Centre and orthogonalise the columns of X, scaled so that colMeans(X^2) = 1.
+# Columns which are already orthogonal are only rescaled
+orthogonal_design <- function(X){
+	n <- nrow(X)
+	k <- ncol(X)
+	X <- scale(as.matrix(X), scale=FALSE)
+	if(n <= k) return(scale(X))	# model not estimable
+	QR <- qr(X)
+	if(QR$rank < k){
+		# subset of the factorial design has redundant columns
+		X <- contr.helmert(n)[, 1:k, drop=FALSE]
+		QR <- qr(X)
+	}
+	Q <- qr.Q(QR)
+	sweep(Q, 2, sign(diag(qr.R(QR))) * sqrt(n), '*')
 }
