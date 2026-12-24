@@ -64,7 +64,8 @@ Generates one or more sets of continuous data group-level data
 to perform a variance test, and return a p-value. One-sample tests use
 \code{\link[EnvStats]{varTest}}. Multi-sample tests use
 \code{\link{var.test}} (F-test), \code{\link[EnvStats]{varGroupTest}}
-(Levene or Bartlett), or \code{\link{fligner.test}}, depending on \code{test}.
+(Levene or uncorrected Bartlett), \code{\link{bartlett.test}} (corrected
+Bartlett), or \code{\link{fligner.test}}, depending on \code{test}.
 }
 \examples{
 

@@ -193,6 +193,22 @@ test_that('p_t.test paired r_pre_post and dz', {
 	expect_error(p_t.test(n=34, d=.5, dz=.5, type='paired'), 'only one')
 })
 
+test_that('p_var.test Bartlett correction', {
+
+	set.seed(1)
+	dat <- gen_var.test(n=5, vars=c(1, 2, 3), n.ratios=c(1, 2, 1))
+	gen <- function(...) dat
+	ref <- bartlett.test(DV ~ group, dat)
+	expect_equal(p_var.test(5, vars=1:3, test='Bartlett', gen_fun=gen), ref$p.value)
+
+	# uncorrected statistic is larger by the factor C
+	nu <- c(4, 9, 4)
+	C <- 1 + (sum(1/nu) - 1/sum(nu)) / 6
+	res <- p_var.test(5, vars=1:3, test='Bartlett', correct=FALSE, gen_fun=gen,
+					  return_analysis=TRUE)
+	expect_equal(unname(res$statistic), unname(ref$statistic) * C)
+})
+
 test_that('scope', {
 
 	mygen_fun <- function(n, n2_n1, d, df, ...){

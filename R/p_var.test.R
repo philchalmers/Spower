@@ -4,7 +4,8 @@
 #' to perform a variance test, and return a p-value. One-sample tests use
 #' \code{\link[EnvStats]{varTest}}. Multi-sample tests use
 #' \code{\link{var.test}} (F-test), \code{\link[EnvStats]{varGroupTest}}
-#' (Levene or Bartlett), or \code{\link{fligner.test}}, depending on \code{test}.
+#' (Levene or uncorrected Bartlett), \code{\link{bartlett.test}} (corrected
+#' Bartlett), or \code{\link{fligner.test}}, depending on \code{test}.
 #'
 #'
 #' @param n sample size per group. Unequal group sizes may be specified
@@ -85,8 +86,10 @@ p_var.test <- function(n, vars, n.ratios = rep(1, length(vars)),
 		switch(test,
 			   F = with(dat, var.test(DV ~ group, alternative=alternative)),
 			   Fligner = with(dat, fligner.test(DV ~ group)),
-			   with(dat, EnvStats::varGroupTest(DV ~ group, test=test,
-			   								 correct=correct)))
+			   Bartlett = if(correct) with(dat, bartlett.test(DV ~ group)) else
+			   	with(dat, EnvStats::varGroupTest(DV ~ group, test=test,
+			   								 correct=FALSE)),
+			   with(dat, EnvStats::varGroupTest(DV ~ group, test=test)))
 	}
 	if(return_analysis) return(res)
 	p <- unname(res$p.value)
