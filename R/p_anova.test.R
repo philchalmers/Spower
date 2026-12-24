@@ -76,8 +76,9 @@ gen_anova.test <- function(n, k, f, n.ratios = rep(1, k),
 		f2 <- f^2
 		N <- sum(n.each)
 		eta2 <- 1 / (1/f2 + 1)
-		# pick a nice SSG from mu=0 deviation form, and solve for SSE
+		# pick a nice SSG from weighted mu=0 deviation form, and solve for SSE
 		gmeans <- seq(-2, 2, length.out=k)
+		gmeans <- gmeans - sum(n.each * gmeans) / N
 		SSG <- sum(n.each * gmeans^2)
 		SSE <- SSG*(1/eta2 - 1)
 		sde <- sqrt(SSE / N)

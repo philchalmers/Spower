@@ -308,6 +308,22 @@ test_that('scope', {
 	expect_is(out, 'Spower')
 })
 
+test_that('p_anova.test unequal n with f', {
+
+	# population f implied by the generated group means and SD
+	n.ratios <- c(1, 2, 3)
+	set.seed(1)
+	dat <- gen_anova.test(n=1e5, k=3, f=.25, n.ratios=n.ratios)
+	mod <- summary(lm(DV ~ group, dat))
+	expect_equal(sqrt(mod$r.squared / (1 - mod$r.squared)), .25, tolerance=.02)
+
+	# exact power from the noncentral F
+	ref <- pf(qf(.95, 2, 117), 2, 117, ncp=120 * .25^2, lower.tail=FALSE)
+	out <- Spower(p_anova.test(n=20, k=3, f=.25, n.ratios=n.ratios),
+				  replications=4000, verbose=FALSE)
+	expect_equal(out$power, ref, tolerance=.05)
+})
+
 test_that('p_glm families', {
 
 	set.seed(1)
