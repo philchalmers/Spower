@@ -503,7 +503,7 @@ summary(out)   # extra information
 #>  collate  C
 #>  ctype    C.UTF-8
 #>  tz       UTC
-#>  date     2026-12-11
+#>  date     2026-12-24
 #>  pandoc   3.8.3 @ /opt/hostedtoolcache/pandoc/3.8.3/x64/ (via rmarkdown)
 #>  quarto   NA
 #> 
@@ -524,14 +524,14 @@ summary(out)   # extra information
 #>  clipr          0.8.1    2026-05-25 [1] RSPM
 #>  cocor          1.1-4    2022-06-28 [1] RSPM
 #>  codetools      0.2-20   2024-03-31 [3] CRAN (R 4.6.2)
-#>  curl           8.2.0    2026-11-23 [1] RSPM
+#>  curl           8.3.0    2026-12-11 [1] RSPM
 #>  data.table     1.18.6.1 2026-08-24 [1] RSPM
 #>  desc           1.4.3    2023-12-10 [1] RSPM
 #>  digest         0.6.39   2025-11-19 [1] RSPM
 #>  downlit        0.4.5    2025-11-14 [1] RSPM
 #>  dplyr          1.2.1    2026-04-03 [1] RSPM
 #>  e1071          1.7-17   2025-12-18 [1] RSPM
-#>  EnvStats       4.0.0    2026-11-29 [1] RSPM
+#>  EnvStats       4.0.1    2026-12-11 [1] RSPM
 #>  evaluate       1.0.5    2025-08-27 [1] RSPM
 #>  fansi          1.0.7    2025-11-19 [1] RSPM
 #>  farver         2.1.2    2024-05-13 [1] RSPM
@@ -543,7 +543,7 @@ summary(out)   # extra information
 #>  future.apply   1.21.0   2026-10-16 [1] RSPM
 #>  generics       0.1.4    2025-05-09 [1] RSPM
 #>  ggplot2        4.0.5    2026-12-03 [1] RSPM
-#>  globals        0.20.0   2026-10-11 [1] RSPM
+#>  globals        0.21.0   2026-12-17 [1] RSPM
 #>  glue           1.8.1    2026-04-17 [1] RSPM
 #>  gtable         0.3.6    2024-10-25 [1] RSPM
 #>  htmltools      0.5.9    2025-12-04 [1] RSPM
@@ -551,11 +551,11 @@ summary(out)   # extra information
 #>  httr           1.4.9    2026-09-01 [1] RSPM
 #>  httr2          1.3.0    2026-07-13 [1] RSPM
 #>  jquerylib      0.1.4    2021-04-26 [1] RSPM
-#>  jsonlite       2.0.0    2025-03-27 [1] RSPM
-#>  knitr          1.52     2026-09-06 [1] RSPM
+#>  jsonlite       2.1.0    2026-12-22 [1] RSPM
+#>  knitr          1.53     2026-12-23 [1] RSPM
 #>  lavaan         0.7-4    2026-12-05 [1] RSPM
 #>  lifecycle      1.0.5    2026-01-08 [1] RSPM
-#>  listenv        1.1.0    2026-10-04 [1] RSPM
+#>  listenv        1.2.0    2026-12-17 [1] RSPM
 #>  magrittr       2.0.5    2026-04-04 [1] RSPM
 #>  memoise        2.0.1    2021-11-26 [1] RSPM
 #>  mirai          2.7.4    2026-11-02 [1] RSPM
@@ -570,9 +570,9 @@ summary(out)   # extra information
 #>  pkgconfig      2.0.3    2019-09-22 [1] RSPM
 #>  pkgdown        2.2.1    2026-07-07 [1] any (@2.2.1)
 #>  plotly         4.12.1   2026-07-22 [1] RSPM
-#>  progressr      1.1.0    2026-10-18 [1] RSPM
+#>  progressr      1.2.0    2026-12-21 [1] RSPM
 #>  proxy          0.4-29   2025-12-29 [1] RSPM
-#>  purrr          1.2.2    2026-04-10 [1] RSPM
+#>  purrr          1.3.0    2026-12-15 [1] RSPM
 #>  qs2            0.5.0    2026-11-28 [1] RSPM
 #>  quadprog       1.5-8    2019-11-20 [1] RSPM
 #>  R.methodsS3    1.8.2    2022-06-13 [1] RSPM
@@ -582,26 +582,26 @@ summary(out)   # extra information
 #>  ragg           1.6.0    2026-12-09 [1] RSPM
 #>  RColorBrewer   1.1-3    2022-04-03 [1] RSPM
 #>  Rcpp           1.1.2    2026-07-05 [1] RSPM
-#>  RcppParallel   6.2.1    2026-08-27 [1] RSPM
+#>  RcppParallel   6.2.2    2026-12-15 [1] RSPM
 #>  rlang          1.3.0    2026-07-05 [1] RSPM
-#>  rmarkdown      2.32     2026-09-01 [1] RSPM
+#>  rmarkdown      2.33     2026-12-22 [1] RSPM
 #>  S7             1.0.1    2026-12-04 [1] RSPM
 #>  sass           0.5.0    2026-11-20 [1] RSPM
 #>  scales         1.4.0    2025-04-24 [1] RSPM
 #>  sessioninfo    1.2.4    2026-06-04 [1] RSPM
-#>  SimDesign    * 2.28     2026-10-06 [1] RSPM
-#>  Spower       * 0.8      2026-12-11 [1] local
-#>  systemfonts    1.3.5    2026-12-03 [1] RSPM
+#>  SimDesign    * 2.29     2026-12-10 [1] RSPM
+#>  Spower       * 0.8      2026-12-24 [1] local
+#>  systemfonts    1.3.6    2026-12-10 [1] RSPM
 #>  testthat       3.3.2    2026-01-11 [1] RSPM
 #>  textshaping    1.1.0    2026-11-20 [1] RSPM
 #>  tibble         3.3.1    2026-01-11 [1] RSPM
 #>  tidyr          1.3.2    2025-12-19 [1] RSPM
 #>  tidyselect     1.2.1    2024-03-11 [1] RSPM
-#>  vctrs          0.7.3    2026-04-11 [1] RSPM
+#>  vctrs          0.7.4    2026-12-10 [1] RSPM
 #>  viridisLite    0.4.3    2026-02-04 [1] RSPM
 #>  whisker        0.4.1    2022-12-05 [1] RSPM
 #>  withr          3.0.3    2026-06-19 [1] RSPM
-#>  xfun           0.63     2026-11-30 [1] RSPM
+#>  xfun           0.64     2026-12-17 [1] RSPM
 #>  xml2           1.6.0    2026-06-22 [1] RSPM
 #>  yaml           2.3.12   2025-12-10 [1] RSPM
 #> 
@@ -623,10 +623,10 @@ summary(out)   # extra information
 #> [1] 1
 #> 
 #> $date_completed
-#> [1] Fri Dec 11 04:16:15 2026
+#> [1] Thu Dec 24 18:03:42 2026
 #> 
 #> $total_elapsed_time
-#> [1] 2.14s
+#> [1] 1.97s
 #> 
 #> $fixed_objects
 #> $fixed_objects$sig.level
@@ -642,7 +642,7 @@ summary(out)   # extra information
 #> character(0)
 #> 
 #> $fixed_objects$parent_frame
-#> <environment: 0x5f3237e38940>
+#> <environment: 0x55a770bb2f60>
 #> 
 #> 
 #> $SEED_history
@@ -681,7 +681,7 @@ out   # as though it were stored from Spower()
 #> 
 #> Estimate of power: 0.702
 #> 95% Confidence Interval: [0.697, 0.707]
-#> Execution time (H:M:S): 00:00:04
+#> Execution time (H:M:S): 00:00:03
 
 # Same as above, but executed with multiple cores (not run)
 if (FALSE) { # \dontrun{
@@ -709,7 +709,7 @@ summary(out)  # extra information
 #> [1] TRUE
 #> 
 #> $time
-#> [1] 16.46s
+#> [1] 11.97s
 #> 
 #> $iterations
 #> [1] 95
@@ -751,7 +751,7 @@ p_t.test(n = NA, d = .5) |> Spower(power=.8, interval=c(2,500))
 #> 
 #> Estimate of n: 64.2
 #> 95% Confidence Interval: [63.3, 65.0]
-#> Execution time (H:M:S): 00:00:16
+#> Execution time (H:M:S): 00:00:11
 
 # same as above, but in parallel with 2 cores
 out.par <- p_t.test(n = interval(2,500), d = .5) |>
@@ -774,7 +774,7 @@ summary(out.par)
 #> [1] TRUE
 #> 
 #> $time
-#> [1] 20.14s
+#> [1] 15.03s
 #> 
 #> $iterations
 #> [1] 94
@@ -837,7 +837,7 @@ p_t.test(n = interval(2,500), d = .5) |>
 #> 
 #> Estimate of n: 64.2
 #> 95% Confidence Interval: [63.5, 65.0]
-#> Execution time (H:M:S): 00:00:10
+#> Execution time (H:M:S): 00:00:08
 
 # Solve d to get .80 power (sensitivity power analysis)
 p_t.test(n = 50, d = interval(.1, 2)) |> Spower(power=.8)
@@ -853,7 +853,7 @@ p_t.test(n = 50, d = interval(.1, 2)) |> Spower(power=.8)
 #> 
 #> Estimate of d: 0.565
 #> 95% Confidence Interval: [0.562, 0.568]
-#> Execution time (H:M:S): 00:00:14
+#> Execution time (H:M:S): 00:00:09
 pwr::pwr.t.test(n=50, power=.80) # compare
 #> 
 #>      Two-sample t test power calculation 
@@ -882,7 +882,7 @@ p_t.test(n = 50, d = .5) |> Spower(power=.80, sig.level=NA)
 #> 
 #> Estimate of sig.level: 0.102
 #> 95% Confidence Interval: [0.099, 0.104]
-#> Execution time (H:M:S): 00:00:14
+#> Execution time (H:M:S): 00:00:10
 
 # Solve beta/alpha ratio to specific error trade-off constant
 #   (compromise power analysis)
@@ -907,7 +907,7 @@ with(out, (1-power)/sig.level)   # solved ratio
 #> 
 #> Estimate of power (1-beta): 0.738
 #> 95% Confidence Interval: [0.730, 0.747]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:01
 with(out2, (1-power)/sig.level)   # solved ratio
 #> [1] 4
 
@@ -917,12 +917,50 @@ with(out2, (1-power)/sig.level)   # solved ratio
 
 # SpowerCurve() has similar input, though requires varying argument
 p_t.test(d=.5) |> SpowerCurve(n=c(30, 60, 90))
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
 
 # solve n given power and plot
 p_t.test(n=NA, d=.5) |> SpowerCurve(power=c(.2, .5, .8), interval=c(2,500))
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
 
 # multiple varying components
 p_t.test() |> SpowerCurve(n=c(30,60,90), d=c(.2, .5, .8))
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
 
 ################
 # Expected Power
@@ -956,7 +994,7 @@ p_t.test(n = 50, d = d_prior()) |> Spower()
 #> 
 #> Estimate of power: 0.663
 #> 95% Confidence Interval: [0.654, 0.673]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:01
 
 # A priori power analysis using expected power
 p_t.test(n = interval(2,500), d = d_prior()) |> Spower(power=.8)
@@ -972,7 +1010,7 @@ p_t.test(n = interval(2,500), d = d_prior()) |> Spower(power=.8)
 #> 
 #> Estimate of n: 74.2
 #> 95% Confidence Interval: [72.9, 75.6]
-#> Execution time (H:M:S): 00:00:22
+#> Execution time (H:M:S): 00:00:15
 pwr::pwr.t.test(d=.5, power=.80) # expected power result higher than fixed d
 #> 
 #>      Two-sample t test power calculation 
@@ -1068,7 +1106,7 @@ ci_ind.t.test(n=100, d=.2) |> Spower()
 #> 
 #> Estimate of power: 0.291
 #> 95% Confidence Interval: [0.282, 0.299]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:01
 
 # compare to pwr package
 pwr::pwr.t.test(n=100, d=.2)
@@ -1146,7 +1184,7 @@ ci_equiv.t.test(n=1000, d=.2, tol=c(.1, .5)) |> Spower()
 #> 
 #> Estimate of power: 0.612
 #> 95% Confidence Interval: [0.602, 0.621]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:02
 
 ####
 # superiority test (one-tailed)
@@ -1186,7 +1224,7 @@ ci_equiv.t.test(n=1000, d=.2, tol=c(.15, Inf), conf.level=.90) |>
 #> 
 #> Estimate of power: 0.301
 #> 95% Confidence Interval: [0.292, 0.310]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:02
 
 # }
 
@@ -1287,6 +1325,18 @@ gg1 / gg2 / gg3
 
 # estimate power given varying sample sizes
 gg <- p_t.test(d=0.2) |> SpowerCurve(n=c(30, 90, 270, 550))
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
 
 # Output ggplot2 object (rendered with plotly); hence, can be modified
 library(ggplot2)
@@ -1298,10 +1348,34 @@ gg + geom_text(aes(label=power), size=5, colour='red', nudge_y=.05) +
 #   computations generally recommended in this case to save time
 p_t.test(d=0.2) |> SpowerCurve(n=c(30, 90, 270, 550),
                                replications=5000, parallel=TRUE, ncores=2)
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
 
 # estimate sample sizes given varying power
 p_t.test(n=NA, d=0.2) |>
   SpowerCurve(power=c(.2, .4, .6, .8), interval=c(10, 1000))
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
 
 # get information from last printed graphic instead of saving
 gg <- last_plot()
@@ -1310,16 +1384,54 @@ gg + coord_flip() # flip coordinates to put power on y-axis
 
 # estimate power varying d
 p_t.test(n=50) |> SpowerCurve(d=seq(.1, 1, by=.2))
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
 
 # estimate d varying power
 p_t.test(n=50, d=NA) |>
   SpowerCurve(power=c(.2, .4, .6, .8), interval=c(.01, 1))
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
 
 # estimate n at constant power while varying three inputs:
 #   d (x-axis), alternative (colour), and allocation ratio n2_n1 (facets)
 p_t.test(n=NA) |>
   SpowerCurve(d=c(.3, .5, .8), alternative=c('two.sided', 'greater'),
               n2_n1=c(1, 2), power=.80, interval=c(10, 500))
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
 
 
 #####
@@ -1327,6 +1439,20 @@ p_t.test(n=NA) |>
 # vary two inputs instead of one (second input uses colour aesthetic)
 p_t.test() |> SpowerCurve(n=c(30, 90, 270, 550),
                          d=c(.2, .5, .8))
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
 
 # extract data for alternative presentations
 build <- ggplot_build(last_plot())
@@ -1731,13 +1857,13 @@ build
 #>     super:  <ggproto object: Class Guides, gg> 
 #>  .. @ mapping    : <ggplot2::mapping>List of 4
 #>  .. .. $ x     : language ~.data[["n"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5f324604a920> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55a76b057840> 
 #>  .. .. $ y     : language ~power
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5f324604a920> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55a76b057840> 
 #>  .. .. $ colour: language ~.data[["d"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5f324604a920> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55a76b057840> 
 #>  .. .. $ fill  : language ~.data[["d"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5f324604a920> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55a76b057840> 
 #>  .. .. - attr(*, "class")= chr [1:2] "uneval" "gg"
 #>  .. @ theme      : <theme>List of 144
 #>  .. .. $ line                            : <ggplot2::element_line>
@@ -2188,7 +2314,7 @@ build
 #>  .. .. $ alt   : chr ""
 #>  .. .. - attr(*, "class")= chr "gg"
 #>  .. @ meta       : list()
-#>  .. @ plot_env   : <environment: 0x5f324604a920> 
+#>  .. @ plot_env   : <environment: 0x55a76b057840> 
 
 df <- build$plot$data
 head(df)
@@ -2207,6 +2333,20 @@ ggplot(df, aes(n, power, linetype=d)) + geom_line()
 p_t.test() |> SpowerCurve(n=c(30, 90, 270, 550),
                          d=c(.2, .5, .8),
                          var.equal=c(FALSE, TRUE))
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
 
 ########################################
 
@@ -2276,6 +2416,18 @@ as.data.frame(nbatch)
 
 # plot the results, but avoid further computations
 SpowerCurve(batch=nbatch)
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
 
 # }
 ```

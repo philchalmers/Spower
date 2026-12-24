@@ -6,7 +6,9 @@ perform a variance test, and return a p-value. One-sample tests use
 Multi-sample tests use
 [`var.test`](https://rdrr.io/r/stats/var.test.html) (F-test),
 [`varGroupTest`](https://alexkowa.github.io/EnvStats/reference/varGroupTest.html)
-(Levene or Bartlett), or
+(Levene or uncorrected Bartlett),
+[`bartlett.test`](https://rdrr.io/r/stats/bartlett.test.html) (corrected
+Bartlett), or
 [`fligner.test`](https://rdrr.io/r/stats/fligner.test.html), depending
 on `test`.
 
@@ -143,7 +145,7 @@ p_var.test(100, vars=c(10, 9, 11))
 p_var.test(100, vars=c(10, 9, 11), test = 'Fligner')
 #> [1] 0.5198278
 p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
-#> [1] 0.4320625
+#> [1] 0.4324678
 
 # \donttest{
   # power to detect three-group variance differences
@@ -160,7 +162,7 @@ p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
 #> 
 #> Estimate of power: 0.120
 #> 95% Confidence Interval: [0.114, 0.127]
-#> Execution time (H:M:S): 00:00:32
+#> Execution time (H:M:S): 00:00:25
 
   # sample size per group to achieve 80% power
   p_var.test(n=interval(100, 2000), vars=c(10,9,11)) |> Spower(power=.80)
@@ -176,6 +178,6 @@ p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
 #> 
 #> Estimate of n: 1104.1
 #> 95% Confidence Interval: [1094.8, 1113.4]
-#> Execution time (H:M:S): 00:02:17
+#> Execution time (H:M:S): 00:01:48
 # }
 ```

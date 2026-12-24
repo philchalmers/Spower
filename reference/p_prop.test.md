@@ -218,7 +218,7 @@ p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #> 
 #> Estimate of power: 0.262
 #> 95% Confidence Interval: [0.253, 0.270]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:02
     Spower(p_prop.test(n=60, prop=.4, pi=.5))
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────

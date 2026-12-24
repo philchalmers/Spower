@@ -104,7 +104,7 @@ p_scale(30, scale=2, parent=parent, df=3)
 #> 
 #> Estimate of power: 0.777
 #> 95% Confidence Interval: [0.769, 0.785]
-#> Execution time (H:M:S): 00:00:18
+#> Execution time (H:M:S): 00:00:16
   p_scale(30, scale=2, test='Mood') |> Spower()
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -118,7 +118,7 @@ p_scale(30, scale=2, parent=parent, df=3)
 #> 
 #> Estimate of power: 0.859
 #> 95% Confidence Interval: [0.853, 0.866]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:01
 
   p_scale(30, scale=2, parent=parent, df=3) |> Spower()
 #> 
@@ -133,7 +133,7 @@ p_scale(30, scale=2, parent=parent, df=3)
 #> 
 #> Estimate of power: 0.904
 #> 95% Confidence Interval: [0.898, 0.910]
-#> Execution time (H:M:S): 00:00:19
+#> Execution time (H:M:S): 00:00:16
   p_scale(30, scale=2, test='Mood', parent=parent, df=3) |> Spower()
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -147,7 +147,7 @@ p_scale(30, scale=2, parent=parent, df=3)
 #> 
 #> Estimate of power: 0.951
 #> 95% Confidence Interval: [0.947, 0.956]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:01
 
 # }
 ```

@@ -87,9 +87,12 @@ gen_lm.R2(
 
 - fixed.X:
 
-  logical; should the design matrix be the fixed balanced design
-  (default)? If `FALSE` rows of the design are resampled with
-  replacement for each data set
+  logical; should the design matrix be fixed (default)? The fixed design
+  is based on a balanced two-level factorial, adjusted so that the IVs
+  are uncorrelated with mean 0 and variance 1 (using `n` in the
+  denominator). This ensures that the noncentrality parameter is exactly
+  `n * (R2 - R2_0) / R2.resid`. If `FALSE` rows of the factorial design
+  are resampled with replacement for each data set
 
 ## Value
 
@@ -109,7 +112,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # 5 fixed IVs, R^2 = .1, sample size of 95
 p_lm.R2(n=95, R2=.1, k=5)
-#> [1] 0.003776438
+#> [1] 0.00359705
 
 # random model
 p_lm.R2(n=95, R2=.1, k=5, fixed=FALSE)
@@ -123,10 +126,10 @@ p_lm.R2(n=95, R2=.1, k=5, return_analysis=TRUE)
 #> 
 #> Coefficients:
 #> (Intercept)           X1           X2           X3           X4           X5  
-#>   -0.008193     0.250118     0.024894    -0.060488     0.061282     0.119353  
+#>   -0.008193     0.248932     0.023477    -0.062115     0.059643     0.118695  
 #> 
 
 # nested test, H0: R2 = .3 for the model with 1 IV
 p_lm.R2(n=100, R2=.4, R2_0=.3, k=5, k.R2_0=1)
-#> [1] 0.0003886769
+#> [1] 0.0003438218
 ```

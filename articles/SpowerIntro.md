@@ -68,7 +68,7 @@ method. For instance,
 p_lm.R2(50, k=3, R2=.3)
 ```
 
-    ## [1] 0.004935905
+    ## [1] 0.004462894
 
 performs a single simulation experiment reflecting the null hypothesis
 $`H_0:\, R^2=0`$ for a linear regression model with $`k=3`$ predictor

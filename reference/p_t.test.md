@@ -222,7 +222,7 @@ p_t.test(n=50, d=0.5, return_analysis=TRUE)
 #> 
 #> Estimate of power: 0.460
 #> 95% Confidence Interval: [0.450, 0.470]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:01
 
   pwr::pwr.t.test(d=0.3, power=0.80, type="two.sample",
                   alternative="greater")
@@ -251,7 +251,7 @@ p_t.test(n=50, d=0.5, return_analysis=TRUE)
 #> 
 #> Estimate of n: 139.4
 #> 95% Confidence Interval: [136.2, 142.3]
-#> Execution time (H:M:S): 00:00:38
+#> Execution time (H:M:S): 00:00:28
 
 # }
 
@@ -323,7 +323,7 @@ p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5)
 #> 
 #> Estimate of power: 0.957
 #> 95% Confidence Interval: [0.954, 0.959]
-#> Execution time (H:M:S): 00:00:08
+#> Execution time (H:M:S): 00:00:07
 
   # evaluate Type I error rate to see if liberal/conservative given
   # assumption violations (should be close to alpha/sig.level)
@@ -341,7 +341,7 @@ p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5)
 #> 
 #> Estimate of power: 0.050
 #> 95% Confidence Interval: [0.048, 0.053]
-#> Execution time (H:M:S): 00:00:08
+#> Execution time (H:M:S): 00:00:07
 
 # }
 ```

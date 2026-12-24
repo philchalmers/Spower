@@ -2,6 +2,8 @@
 
 ## Spower 0.8
 
+CRAN release: 2026-12-11
+
 - [`update()`](https://rdrr.io/r/stats/update.html) no longer defaults
   to `sig.level = .05`. Exactly one of `sig.level` or `beta_alpha` must
   now be supplied; a bare `update(out)` is an error. Supplying

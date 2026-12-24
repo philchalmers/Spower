@@ -168,7 +168,7 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #> 
 #> Estimate of power: 0.577
 #> 95% Confidence Interval: [0.568, 0.587]
-#> Execution time (H:M:S): 00:00:07
+#> Execution time (H:M:S): 00:00:05
 
     pwr::pwr.r.test(r=0.3, power=0.80)
 #> 
@@ -193,7 +193,7 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #> 
 #> Estimate of n: 83.9
 #> 95% Confidence Interval: [83.1, 84.6]
-#> Execution time (H:M:S): 00:00:44
+#> Execution time (H:M:S): 00:00:30
 
     pwr::pwr.r.test(r=0.1, power=0.80)
 #> 
@@ -218,7 +218,7 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #> 
 #> Estimate of n: 789.9
 #> 95% Confidence Interval: [778.4, 800.7]
-#> Execution time (H:M:S): 00:00:41
+#> Execution time (H:M:S): 00:00:29
 
 # }
 ```

@@ -36,11 +36,11 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/philchalmers/Spower/blob/v0.8/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/philchalmers/Spower/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.8" id="spower-08">Spower 0.8<a class="anchor" aria-label="anchor" href="#spower-08"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.8" id="spower-08">Spower 0.8<a class="anchor" aria-label="anchor" href="#spower-08"></a></h2><p class="text-muted">CRAN release: 2026-12-11</p>
 <ul><li><p><code><a href="https://rdrr.io/r/stats/update.html" class="external-link">update()</a></code> no longer defaults to <code>sig.level = .05</code>. Exactly one of <code>sig.level</code> or <code>beta_alpha</code> must now be supplied; a bare <code>update(out)</code> is an error. Supplying <code>sig.level</code> to a compromise analysis converts it to a prospective/post-hoc result at that <code>sig.level</code></p></li>
 <li><p><code><a href="../reference/p_r.cat.html">SE_r.cat()</a></code> is now exported. It simulates the standard error of the polychoric/polyserial correlation under the null hypothesis once per design condition. <code>p_r.cat(..., score = TRUE)</code> uses it by default</p></li>
 <li><p><code><a href="../reference/p_t.test.html">p_t.test()</a></code> and <code><a href="../reference/p_t.test.html">gen_t.test()</a></code> gain <code>r_pre_post</code>, the correlation between time points when <code>type = 'paired'</code> (default 0, as before). <code><a href="../reference/p_t.test.html">p_t.test()</a></code> also gains <code>dz</code> to specify the effect size of the difference scores directly</p></li>
