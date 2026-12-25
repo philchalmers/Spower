@@ -74,9 +74,9 @@ update(out, sig.level=.01)
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    50   0.5      0.01 NA   
 #> 
-#> Estimate of power: 0.447
-#> 95% Confidence Interval: [0.437, 0.456]
-#> Execution time (H:M:S): 00:00:02
+#> Estimate of power: 0.452
+#> 95% Confidence Interval: [0.443, 0.462]
+#> Execution time (H:M:S): 00:00:03
 update(out, sig.level=.20)
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -88,9 +88,9 @@ update(out, sig.level=.20)
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    50   0.5       0.2 NA   
 #> 
-#> Estimate of power: 0.885
-#> 95% Confidence Interval: [0.879, 0.892]
-#> Execution time (H:M:S): 00:00:02
+#> Estimate of power: 0.887
+#> 95% Confidence Interval: [0.881, 0.893]
+#> Execution time (H:M:S): 00:00:03
 
 
 ########
@@ -111,12 +111,12 @@ update(out, beta_alpha=4)
 #>   <dbl> <dbl>     <dbl> <lgl>      <dbl>
 #> 1    50   0.5        NA NA             4
 #> 
-#> Estimate of Type I error rate (alpha/sig.level): 0.065
-#> 95% Confidence Interval: [0.060, 0.070]
+#> Estimate of Type I error rate (alpha/sig.level): 0.067
+#> 95% Confidence Interval: [0.062, 0.072]
 #> 
-#> Estimate of power (1-beta): 0.739
-#> 95% Confidence Interval: [0.730, 0.748]
-#> Execution time (H:M:S): 00:00:02
+#> Estimate of power (1-beta): 0.732
+#> 95% Confidence Interval: [0.723, 0.740]
+#> Execution time (H:M:S): 00:00:03
 
 # also works if compromise not initially run but prospective/post-hoc power was
 out <- p_t.test(n = 50, d = .5) |> Spower()
@@ -131,12 +131,12 @@ update(out, beta_alpha=4)
 #>   <dbl> <dbl>     <dbl> <lgl>      <dbl>
 #> 1    50   0.5        NA NA             4
 #> 
-#> Estimate of Type I error rate (alpha/sig.level): 0.065
-#> 95% Confidence Interval: [0.060, 0.070]
+#> Estimate of Type I error rate (alpha/sig.level): 0.064
+#> 95% Confidence Interval: [0.060, 0.069]
 #> 
-#> Estimate of power (1-beta): 0.740
-#> 95% Confidence Interval: [0.732, 0.749]
-#> Execution time (H:M:S): 00:00:02
+#> Estimate of power (1-beta): 0.743
+#> 95% Confidence Interval: [0.734, 0.752]
+#> Execution time (H:M:S): 00:00:03
 
 # }
 ```

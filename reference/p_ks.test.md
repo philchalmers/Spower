@@ -84,7 +84,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 p1 <- function(n) rnorm(n)
 p2 <- function(n) rnorm(n, mean=-.5)
 p_ks.test(n=100, p2, p1)
-#> [1] 0.05410262
+#> [1] 0.0158141
 
 # return analysis model
 p_ks.test(n=100, p2, p1, return_analysis=TRUE)
@@ -92,7 +92,7 @@ p_ks.test(n=100, p2, p1, return_analysis=TRUE)
 #>  Asymptotic two-sample Kolmogorov-Smirnov test
 #> 
 #> data:  dat1 and dat2
-#> D = 0.24, p-value = 0.006302
+#> D = 0.3, p-value = 0.0002468
 #> alternative hypothesis: two-sided
 #> 
 
@@ -100,7 +100,7 @@ p_ks.test(n=100, p2, p1, return_analysis=TRUE)
 #   against a standard normal distribution
 pc <- function(n, df=15) (rchisq(n, df=df) - df) / sqrt(2*df)
 p_ks.test(n=100, p1=pc, parent=pnorm, mean=0, sd=1)
-#> [1] 0.1098605
+#> [1] 0.02113902
 
 # \donttest{
   # empirical power estimates
@@ -115,9 +115,9 @@ p_ks.test(n=100, p1=pc, parent=pnorm, mean=0, sd=1)
 #>   <dbl>     <dbl> <lgl>
 #> 1   100      0.05 NA   
 #> 
-#> Estimate of power: 0.825
-#> 95% Confidence Interval: [0.817, 0.832]
-#> Execution time (H:M:S): 00:00:03
+#> Estimate of power: 0.832
+#> 95% Confidence Interval: [0.825, 0.839]
+#> Execution time (H:M:S): 00:00:04
   p_ks.test(n=100, p1=pc, parent=pnorm, mean=0, sd=1) |> Spower()
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -129,9 +129,9 @@ p_ks.test(n=100, p1=pc, parent=pnorm, mean=0, sd=1)
 #>   <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1   100     0     1      0.05 NA   
 #> 
-#> Estimate of power: 0.139
-#> 95% Confidence Interval: [0.132, 0.146]
-#> Execution time (H:M:S): 00:00:02
+#> Estimate of power: 0.141
+#> 95% Confidence Interval: [0.135, 0.148]
+#> Execution time (H:M:S): 00:00:03
 
 # }
 ```

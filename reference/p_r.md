@@ -100,19 +100,19 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # 50 observations, .5 correlation
 p_r(50, r=.5)
-#> [1] 7.782883e-06
+#> [1] 8.543296e-05
 p_r(50, r=.5, method = 'spearman')
-#> [1] 5.531252e-07
+#> [1] 0.0005609957
 
 # test against constant other than rho = .6
 p_r(50, .5, rho=.60)
 #>       cor 
-#> 0.0147625 
+#> 0.1502665 
 
 # rank-based tests against non-zero null (rho on the Kendall tau scale)
 p_r(50, .5, rho=.30, method='kendall')
 #>       tau 
-#> 0.1750774 
+#> 0.8227197 
 
 # return analysis model
 p_r(50, .5, return_analysis=TRUE)
@@ -120,26 +120,26 @@ p_r(50, .5, return_analysis=TRUE)
 #>  Pearson's product-moment correlation
 #> 
 #> data:  x and y
-#> t = 4.0777, df = 48, p-value = 0.0001703
+#> t = 2.2316, df = 48, p-value = 0.03034
 #> alternative hypothesis: true correlation is not equal to 0
 #> 95 percent confidence interval:
-#>  0.2665118 0.6883880
+#>  0.03088472 0.53895017
 #> sample estimates:
 #>       cor 
-#> 0.5072316 
+#> 0.3065967 
 #> 
 p_r(50, .5, rho=.60, return_analysis=TRUE)
 #> 
 #>  Pearson's product-moment correlation
 #> 
 #> data:  x and y
-#> t = 0.34186, df = Inf, p-value = 0.7325
+#> t = -0.11365, df = Inf, p-value = 0.9095
 #> alternative hypothesis: true correlation is not equal to 0.6
 #> 95 percent confidence interval:
-#>  0.4277359 0.7734678
+#>  0.3719456 0.7453719
 #> sample estimates:
 #>       cor 
-#> 0.6309618 
+#> 0.5892846 
 #> 
 
 # \donttest{
@@ -168,7 +168,7 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #> 
 #> Estimate of power: 0.570
 #> 95% Confidence Interval: [0.561, 0.580]
-#> Execution time (H:M:S): 00:00:06
+#> Execution time (H:M:S): 00:00:08
 
     pwr::pwr.r.test(r=0.3, power=0.80)
 #> 
@@ -191,9 +191,9 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA   0.3      0.05   0.8
 #> 
-#> Estimate of n: 83.1
-#> 95% Confidence Interval: [82.4, 83.9]
-#> Execution time (H:M:S): 00:00:27
+#> Estimate of n: 83.8
+#> 95% Confidence Interval: [82.8, 84.6]
+#> Execution time (H:M:S): 00:00:30
 
     pwr::pwr.r.test(r=0.1, power=0.80)
 #> 
@@ -216,9 +216,9 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #>   <dbl> <dbl>     <dbl> <dbl>
 #> 1    NA   0.1      0.05   0.8
 #> 
-#> Estimate of n: 780.4
-#> 95% Confidence Interval: [774.4, 786.8]
-#> Execution time (H:M:S): 00:00:25
+#> Estimate of n: 782.1
+#> 95% Confidence Interval: [772.3, 796.2]
+#> Execution time (H:M:S): 00:00:37
 
 # }
 ```

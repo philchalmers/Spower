@@ -7,14 +7,14 @@ package structure and philosophy please refer to associated publication
 (Chalmers, 2025), as well as the documentation found within the
 functions; particularly,
 [`Spower()`](https://philchalmers.github.io/Spower/reference/Spower.md),
-[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/Spower.md),
+[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/SpowerBatch.md),
 and
-[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/Spower.md).
+[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/SpowerCurve.md).
 
 ## Types of functions
 
 There are generally two ways to go about using `Spower`. The first is by
-utilizing one of a handful of **build-in simulation experiments** with
+utilizing one of a handful of **built-in simulation experiments** with
 an associated data-generation and analysis, or more flexibility (but
 less user friendly) by constructing a **user-defined simulation
 experiment** by way of writing simulation code that is encapsulated
@@ -32,8 +32,8 @@ returns either:
 For the first two cases, the $`p`$ value returned is compared to a
 suitable cut-off defined by the package (e.g., is $`p`$ less than
 $`\alpha=.05`$ for the first option, while the second might be $`p`$
-greater than $`\alpha.95`$), and therefore converted to a `TRUE/FALSE`
-value internally, while the ladder does not require such a
+greater than $`\alpha=.95`$), and therefore converted to a `TRUE/FALSE`
+value internally, while the latter does not require such a
 transformation. In all cases, the average of the resulting
 `TRUE`/`FALSE` values reflects something to do with statistical power
 (e.g., `TRUE` if rejecting the null; `TRUE` if supporting the
@@ -94,7 +94,7 @@ p_lm.R2(50, k=3, R2=.3) |> Spower()
     ## # A tibble: 1 × 5
     ##       n    R2     k sig.level power
     ##   <dbl> <dbl> <dbl>     <dbl> <lgl>
-    ## 1    50   0.3     3      0.05 NA
+    ## 1    50   0.3     3      0.05 NA   
     ## 
     ## Estimate of power: 0.971
     ## 95% Confidence Interval: [0.968, 0.974]
@@ -209,7 +209,7 @@ prospective
     ## # A tibble: 1 × 5
     ##       n  mean    mu sig.level power
     ##   <dbl> <dbl> <dbl>     <dbl> <lgl>
-    ## 1   100   0.5   0.3      0.05 NA
+    ## 1   100   0.5   0.3      0.05 NA   
     ## 
     ## Estimate of power: 0.515
     ## 95% Confidence Interval: [0.505, 0.525]
@@ -245,10 +245,10 @@ compromise
     ## 1   100   0.5   0.3        NA NA             4
     ## 
     ## Estimate of Type I error rate (alpha/sig.level): 0.093
-    ## 95% Confidence Interval: [0.087, 0.098]
+    ## 95% Confidence Interval: [0.087, 0.099]
     ## 
     ## Estimate of power (1-beta): 0.629
-    ## 95% Confidence Interval: [0.620, 0.638]
+    ## 95% Confidence Interval: [0.619, 0.638]
     ## Execution time (H:M:S): 00:00:03
 
 This returns the estimated `sig.level` ($`\hat{\alpha}`$) and resulting
@@ -457,9 +457,9 @@ p_single.t(n=50, mean=.5) |>
 ## Multiple power evaluation functions
 
 The following functions,
-[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/Spower.md)
+[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/SpowerBatch.md)
 and
-[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/Spower.md),
+[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/SpowerCurve.md),
 can be used to evaluate and visualize power analysis results across a
 range of inputs rather than a single set of fixed inputs. This section
 demonstrates their general usage, as their specifications slightly
@@ -476,7 +476,7 @@ To begin, suppose that there were interest in evaluating the
 of $`1-\beta`$. While this could be performed using independent calls to
 [`Spower()`](https://philchalmers.github.io/Spower/reference/Spower.md),
 the function
-[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/Spower.md)
+[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/SpowerBatch.md)
 can be used instead, where the variable inputs can be specified in a
 suitable vector format.
 
@@ -499,7 +499,7 @@ prospective.batch
     ## # A tibble: 1 × 4
     ##       n  mean sig.level power
     ##   <dbl> <dbl>     <dbl> <lgl>
-    ## 1    30   0.5      0.05 NA
+    ## 1    30   0.5      0.05 NA   
     ## 
     ## Estimate of power: 0.752
     ## 95% Confidence Interval: [0.743, 0.760]
@@ -512,7 +512,7 @@ prospective.batch
     ## # A tibble: 1 × 4
     ##       n  mean sig.level power
     ##   <dbl> <dbl>     <dbl> <lgl>
-    ## 1    60   0.5      0.05 NA
+    ## 1    60   0.5      0.05 NA   
     ## 
     ## Estimate of power: 0.967
     ## 95% Confidence Interval: [0.963, 0.970]
@@ -525,7 +525,7 @@ prospective.batch
     ## # A tibble: 1 × 4
     ##       n  mean sig.level power
     ##   <dbl> <dbl>     <dbl> <lgl>
-    ## 1    90   0.5      0.05 NA
+    ## 1    90   0.5      0.05 NA   
     ## 
     ## Estimate of power: 0.996
     ## 95% Confidence Interval: [0.995, 0.997]
@@ -533,7 +533,7 @@ prospective.batch
 
 This can further be coerced to a `data.frame` object if there is reason
 to do so (e.g., for plotting purposes, though see also
-[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/Spower.md)).
+[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/SpowerCurve.md)).
 
 ``` r
 
@@ -547,7 +547,7 @@ as.data.frame(prospective.batch)
 
 Similarly, if the were related to a priori analyses for sample size
 planning then the inputs to
-[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/Spower.md)
+[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/SpowerBatch.md)
 would be modified to set `n` to the missing quantity.
 
 ``` r
@@ -612,10 +612,10 @@ as.data.frame(apriori.batch)
 Often times researchers wish to visualize the results of power analyses
 in the form of graphical representations. `Spower` supports various
 types of visualizations through the function
-[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/Spower.md),
+[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/SpowerCurve.md),
 which creates power curve plots of previously obtained results (e.g.,
 via
-[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/Spower.md))
+[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/SpowerBatch.md))
 or for to-be-explored inputs. Importantly, each graphic contains
 estimates of the Monte Carlo sampling uncertainty to deter
 over-interpretation of any resulting point-estimates.
@@ -624,7 +624,7 @@ To demonstrate, suppose one were interested in visualizing the power for
 the running single-sample $`t`$ test across four different sample sizes,
 $`N=[30,60,90,120]`$. To do this requires passing the simulation
 experiment and varying information to the function
-[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/Spower.md),
+[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/SpowerCurve.md),
 which fills in the variable information to the supplied simulation
 experiment and plots the resulting output.
 
@@ -637,9 +637,9 @@ p_single.t(mean=.5) |>
 ![](SpowerIntro_files/figure-html/unnamed-chunk-31-1.png)
 
 Alternatively, were the above information already evaluated using
-[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/Spower.md)
+[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/SpowerBatch.md)
 then this `batch` object could be passed directly to
-[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/Spower.md)’s
+[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/SpowerCurve.md)’s
 argument `batch`, thereby avoiding the need to re-evaluate the
 simulation experiments.
 
@@ -649,7 +649,7 @@ simulation experiments.
 SpowerCurve(batch=batch)
 ```
 
-[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/Spower.md)
+[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/SpowerCurve.md)
 will accept as many arguments as exists in the supplied simulation
 experiment definition, however it will only provide aesthetic mappings
 for the first three variable input specifications as anything past this
@@ -667,11 +667,11 @@ p_single.t() |>
 ![](SpowerIntro_files/figure-html/unnamed-chunk-35-1.png)
 
 Finally, the function
-[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/Spower.md)
+[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/SpowerCurve.md)
 currently supports up to three argument variations, where the third
 variable is treated as a facet. Should other plots be require then this
 will fall on the user to customize with
-[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/Spower.md)
+[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/SpowerBatch.md)
 as the types of visualizations past three variables can become
 convoluted.
 

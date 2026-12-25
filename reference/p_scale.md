@@ -80,14 +80,14 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 # n=30 per group,
 #  Distributions Gaussian with sd=1 for first group and sd=2 for second
 p_scale(30, scale=2)
-#> [1] 0.000747567
+#> [1] 0.1072776
 p_scale(30, scale=2, test='Mood')
-#> [1] 0.000509532
+#> [1] 0.000200624
 
 # compare chi-squared distributions
 parent <- function(n, df, ...) rchisq(n, df=df) - df
 p_scale(30, scale=2, parent=parent, df=3)
-#> [1] 0.005096913
+#> [1] 0.08903795
 
 # \donttest{
   # empirical power of the experiments
@@ -102,9 +102,9 @@ p_scale(30, scale=2, parent=parent, df=3)
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    30     2      0.05 NA   
 #> 
-#> Estimate of power: 0.783
-#> 95% Confidence Interval: [0.775, 0.791]
-#> Execution time (H:M:S): 00:00:16
+#> Estimate of power: 0.779
+#> 95% Confidence Interval: [0.771, 0.787]
+#> Execution time (H:M:S): 00:00:19
   p_scale(30, scale=2, test='Mood') |> Spower()
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -116,9 +116,9 @@ p_scale(30, scale=2, parent=parent, df=3)
 #>   <dbl> <dbl> <chr>     <dbl> <lgl>
 #> 1    30     2 Mood       0.05 NA   
 #> 
-#> Estimate of power: 0.859
-#> 95% Confidence Interval: [0.852, 0.866]
-#> Execution time (H:M:S): 00:00:01
+#> Estimate of power: 0.853
+#> 95% Confidence Interval: [0.846, 0.860]
+#> Execution time (H:M:S): 00:00:02
 
   p_scale(30, scale=2, parent=parent, df=3) |> Spower()
 #> 
@@ -132,8 +132,8 @@ p_scale(30, scale=2, parent=parent, df=3)
 #> 1    30     2     3      0.05 NA   
 #> 
 #> Estimate of power: 0.900
-#> 95% Confidence Interval: [0.895, 0.906]
-#> Execution time (H:M:S): 00:00:16
+#> 95% Confidence Interval: [0.894, 0.906]
+#> Execution time (H:M:S): 00:00:20
   p_scale(30, scale=2, test='Mood', parent=parent, df=3) |> Spower()
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -145,9 +145,9 @@ p_scale(30, scale=2, parent=parent, df=3)
 #>   <dbl> <dbl> <chr> <dbl>     <dbl> <lgl>
 #> 1    30     2 Mood      3      0.05 NA   
 #> 
-#> Estimate of power: 0.951
-#> 95% Confidence Interval: [0.946, 0.955]
-#> Execution time (H:M:S): 00:00:01
+#> Estimate of power: 0.949
+#> 95% Confidence Interval: [0.944, 0.953]
+#> Execution time (H:M:S): 00:00:02
 
 # }
 ```

@@ -57,12 +57,11 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>G*Power examples evaluated with Spower</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>G*Power examples evaluated with Spower</h1>
                         <h4 data-toc-skip class="author">Phil
 Chalmers</h4>
             
-            <h4 data-toc-skip class="date">December 25, 2026</h4>
+            <h4 data-toc-skip class="date">December 10, 2026</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/philchalmers/Spower/blob/main/vignettes/gpower_examples.Rmd" class="external-link"><code>vignettes/gpower_examples.Rmd</code></a></small>
       <div class="d-none name"><code>gpower_examples.Rmd</code></div>
@@ -80,6 +79,173 @@ otherwise specified, the following analyses assume that the
 “significance level” (<code>sig.level</code> in <code><a href="../reference/Spower.html">Spower()</a></code>)
 is set to
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>.05</mn></mrow><annotation encoding="application/x-tex">\alpha = .05</annotation></semantics></math>.</p>
+<div class="section level2">
+<h2 id="which-function-matches-each-gpower-test">Which function matches each G*Power test?<a class="anchor" aria-label="anchor" href="#which-function-matches-each-gpower-test"></a>
+</h2>
+<p>The following table lists the statistical tests in G*Power 3.1 next
+to the <code>Spower</code> function that simulates the same type of
+test. Arguments that select the specific variant are included where
+relevant.</p>
+<table class="table">
+<colgroup>
+<col width="44%">
+<col width="55%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">G*Power test</th>
+<th align="left">
+<code>Spower</code> function</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Correlation and regression</strong></td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">Correlation: bivariate normal model</td>
+<td align="left"><code><a href="../reference/p_r.html">p_r()</a></code></td>
+</tr>
+<tr class="odd">
+<td align="left">Correlation: point biserial model</td>
+<td align="left"><code>p_t.test(r = )</code></td>
+</tr>
+<tr class="even">
+<td align="left">Correlation: tetrachoric model</td>
+<td align="left"><code><a href="../reference/p_r.cat.html">p_r.cat()</a></code></td>
+</tr>
+<tr class="odd">
+<td align="left">Correlations: two independent Pearson <em>r</em>’s</td>
+<td align="left"><code><a href="../reference/p_2r.html">p_2r()</a></code></td>
+</tr>
+<tr class="even">
+<td align="left">Correlations: two dependent Pearson <em>r</em>’s</td>
+<td align="left"><code><a href="../reference/p_2r.html">p_2r()</a></code></td>
+</tr>
+<tr class="odd">
+<td align="left">Linear bivariate regression: one group</td>
+<td align="left"><code><a href="../reference/p_slr.html">p_slr()</a></code></td>
+</tr>
+<tr class="even">
+<td align="left">Linear bivariate regression: two groups</td>
+<td align="left"><code><a href="../reference/p_glm.html">p_glm()</a></code></td>
+</tr>
+<tr class="odd">
+<td align="left">Linear multiple regression: fixed model,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+deviation from zero</td>
+<td align="left"><code><a href="../reference/p_lm.R2.html">p_lm.R2()</a></code></td>
+</tr>
+<tr class="even">
+<td align="left">Linear multiple regression: fixed model,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+increase</td>
+<td align="left"><code>p_lm.R2(R2_0 = , k.R2_0 = )</code></td>
+</tr>
+<tr class="odd">
+<td align="left">Linear multiple regression: random model</td>
+<td align="left"><code>p_lm.R2(fixed = FALSE)</code></td>
+</tr>
+<tr class="even">
+<td align="left">Logistic regression</td>
+<td align="left"><code>p_glm(family = binomial())</code></td>
+</tr>
+<tr class="odd">
+<td align="left">Poisson regression</td>
+<td align="left"><code>p_glm(family = poisson())</code></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Means</strong></td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">Two independent means</td>
+<td align="left"><code><a href="../reference/p_t.test.html">p_t.test()</a></code></td>
+</tr>
+<tr class="even">
+<td align="left">Two dependent means (matched pairs)</td>
+<td align="left"><code>p_t.test(type = 'paired', dz = )</code></td>
+</tr>
+<tr class="odd">
+<td align="left">Mean: difference from constant (one sample)</td>
+<td align="left"><code>p_t.test(type = 'one.sample')</code></td>
+</tr>
+<tr class="even">
+<td align="left">ANOVA: fixed effects, omnibus, one-way</td>
+<td align="left"><code><a href="../reference/p_anova.test.html">p_anova.test()</a></code></td>
+</tr>
+<tr class="odd">
+<td align="left">Wilcoxon-Mann-Whitney test (two groups)</td>
+<td align="left"><code><a href="../reference/p_wilcox.test.html">p_wilcox.test()</a></code></td>
+</tr>
+<tr class="even">
+<td align="left">Wilcoxon signed-rank test (matched pairs)</td>
+<td align="left"><code>p_wilcox.test(type = 'paired')</code></td>
+</tr>
+<tr class="odd">
+<td align="left">Wilcoxon signed-rank test (one sample)</td>
+<td align="left"><code>p_wilcox.test(type = 'one.sample')</code></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Proportions and contingency
+tables</strong></td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">Proportion: difference from constant (one sample)</td>
+<td align="left">
+<code><a href="../reference/p_prop.test.html">p_prop.test()</a></code> with one
+<code>prop</code>
+</td>
+</tr>
+<tr class="even">
+<td align="left">Proportions: two independent groups</td>
+<td align="left">
+<code><a href="../reference/p_prop.test.html">p_prop.test()</a></code> with two <code>prop</code>
+values</td>
+</tr>
+<tr class="odd">
+<td align="left">Proportions: two independent groups (Fisher’s exact
+test)</td>
+<td align="left"><code>p_prop.test(exact = TRUE)</code></td>
+</tr>
+<tr class="even">
+<td align="left">Proportions: two dependent groups (McNemar)</td>
+<td align="left"><code><a href="../reference/p_mcnemar.test.html">p_mcnemar.test()</a></code></td>
+</tr>
+<tr class="odd">
+<td align="left">Goodness-of-fit and contingency tables</td>
+<td align="left"><code><a href="../reference/p_chisq.test.html">p_chisq.test()</a></code></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Variances</strong></td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">Variance: difference from constant (one sample)</td>
+<td align="left">
+<code><a href="../reference/p_var.test.html">p_var.test()</a></code> with one
+<code>vars</code>
+</td>
+</tr>
+<tr class="even">
+<td align="left">Variance: test of equality (two sample)</td>
+<td align="left">
+<code><a href="../reference/p_var.test.html">p_var.test()</a></code> with two
+<code>vars</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Tests such as factorial, repeated measures, and multivariate ANOVA do
+not have a built-in function. These can be evaluated by writing a
+user-defined simulation experiment.</p>
+<p>In the other direction, <code>Spower</code> includes tests that
+G*Power does not: mediation (<code><a href="../reference/p_mediation.html">p_mediation()</a></code>), Kruskal-Wallis
+(<code><a href="../reference/p_kruskal.test.html">p_kruskal.test()</a></code>), Kolmogorov-Smirnov
+(<code><a href="../reference/p_ks.test.html">p_ks.test()</a></code>), scale (<code><a href="../reference/p_scale.html">p_scale()</a></code>), Shapiro-Wilk
+(<code><a href="../reference/p_shapiro.test.html">p_shapiro.test()</a></code>), and Mauchly’s sphericity test
+(<code><a href="../reference/p_mauchly.test.html">p_mauchly.test()</a></code>).</p>
+</div>
 <div class="section level2">
 <h2 id="correlation">Correlation<a class="anchor" aria-label="anchor" href="#correlation"></a>
 </h2>
@@ -148,7 +314,7 @@ results in the following.</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
 <span><span class="co">##       n     r sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100   0.3      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100   0.3      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.861</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.854</span>, <span style="color: #0000BB;">0.867</span>]</span></span>
@@ -214,7 +380,7 @@ This results in the post-hoc/observed power of</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
 <span><span class="co">##       n  r.ab r.ab2   n2_n1 sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>   206  0.75  0.88 0.247<span style="text-decoration: underline;">57</span>      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>   206  0.75  0.88 0.247<span style="text-decoration: underline;">57</span>      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.727</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.718</span>, <span style="color: #0000BB;">0.735</span>]</span></span>
@@ -253,7 +419,7 @@ where in this case
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi>c</mi><mi>d</mi></mrow></msub><mo>=</mo><mn>.2</mn></mrow><annotation encoding="application/x-tex">\rho_{cd} = .2</annotation></semantics></math>
 can be explored using the <code><a href="../reference/p_2r.html">p_2r()</a></code> function. The following
-performs an a priori analyses to determine the sample size
+performs an a priori analysis to determine the sample size
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>)
 required to achieve 80% power using Steiger’s (1980) inferential
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
@@ -339,7 +505,7 @@ to the above to obtain the power estimate gives the following:</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 7</span></span></span>
 <span><span class="co">##       n  r.ab  r.ac  r.bc alternative sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>   144   0.4   0.2   0.5 greater          0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>   144   0.4   0.2   0.5 greater          0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.818</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.811</span>, <span style="color: #0000BB;">0.826</span>]</span></span>
@@ -366,7 +532,7 @@ which is confirmed using the simulation below.</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 7</span></span></span>
 <span><span class="co">##       n  r.ab     r.ac  r.bc alternative sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>   144   0.4 0.047<span style="text-decoration: underline;">702</span>  -<span style="color: #BB0000;">0.6</span> greater          0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>   144   0.4 0.047<span style="text-decoration: underline;">702</span>  -<span style="color: #BB0000;">0.6</span> greater          0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.796</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.789</span>, <span style="color: #0000BB;">0.804</span>]</span></span>
@@ -542,7 +708,7 @@ probability values as-is.</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
 <span><span class="co">##       n alternative sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    20 greater          0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    20 greater          0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.413</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.403</span>, <span style="color: #0000BB;">0.422</span>]</span></span>
@@ -564,9 +730,9 @@ this test is also supported by passing the argument
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
 <span><span class="co">##       n alternative exact sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    20 greater     TRUE       0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    20 greater     TRUE       0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.416</span></span></span>
+<span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.415</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.406</span>, <span style="color: #0000BB;">0.425</span>]</span></span>
 <span><span class="co">## Execution time (H:M:S): 00:00:04</span></span></code></pre>
 </div>
@@ -590,7 +756,7 @@ shape (default).</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
 <span><span class="co">##       n     d type       alternative sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>   649   0.1 one.sample greater          0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>   649   0.1 one.sample greater          0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.799</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.791</span>, <span style="color: #0000BB;">0.807</span>]</span></span>
@@ -611,7 +777,7 @@ estimates were these the target of the analyses.</p>
 <div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># For Gaussian(d,1)</span></span>
 <span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/p_wilcox.test.html">p_wilcox.test</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">'one.sample'</span>, alternative<span class="op">=</span><span class="st">'greater'</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>    <span class="fu"><a href="../reference/Spower.html">SpowerBatch</a></span><span class="op">(</span>n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">649</span>, <span class="fl">164</span>, <span class="fl">42</span>, <span class="fl">20</span>, <span class="fl">12</span>, <span class="fl">9</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../reference/SpowerBatch.html">SpowerBatch</a></span><span class="op">(</span>n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">649</span>, <span class="fl">164</span>, <span class="fl">42</span>, <span class="fl">20</span>, <span class="fl">12</span>, <span class="fl">9</span><span class="op">)</span>,</span>
 <span>                d<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">.1</span>, <span class="fl">.2</span>, <span class="fl">.4</span>, <span class="fl">.6</span>, <span class="fl">.8</span>, <span class="fl">1.0</span><span class="op">)</span>, replications <span class="op">=</span> <span class="fl">50000</span>, fully.crossed<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##     n   d       type alternative sig.level   power    CI_2.5   CI_97.5</span></span>
@@ -647,7 +813,7 @@ manually, accepting arguments such as <code>n</code> and
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 7</span></span></span>
 <span><span class="co">##       n     d type       correct alternative sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    11   0.8 one.sample FALSE   greater          0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    11   0.8 one.sample FALSE   greater          0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.803</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.795</span>, <span style="color: #0000BB;">0.811</span>]</span></span>
@@ -669,7 +835,7 @@ estimates were these the target of the analyses.</p>
 <code class="sourceCode R"><span><span class="co"># For Laplace(0,1)</span></span>
 <span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/p_wilcox.test.html">p_wilcox.test</a></span><span class="op">(</span>parent1<span class="op">=</span><span class="va">parent</span>, type<span class="op">=</span><span class="st">'one.sample'</span>,</span>
 <span>              alternative<span class="op">=</span><span class="st">'greater'</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>    <span class="fu"><a href="../reference/Spower.html">SpowerBatch</a></span><span class="op">(</span>n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">419</span>, <span class="fl">109</span>, <span class="fl">31</span>, <span class="fl">16</span>, <span class="fl">11</span>, <span class="fl">8</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../reference/SpowerBatch.html">SpowerBatch</a></span><span class="op">(</span>n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">419</span>, <span class="fl">109</span>, <span class="fl">31</span>, <span class="fl">16</span>, <span class="fl">11</span>, <span class="fl">8</span><span class="op">)</span>,</span>
 <span>                d<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">.1</span>, <span class="fl">.2</span>, <span class="fl">.4</span>, <span class="fl">.6</span>, <span class="fl">.8</span>, <span class="fl">1.0</span><span class="op">)</span>, replications<span class="op">=</span><span class="fl">50000</span>, fully.crossed<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##     n   d       type alternative sig.level   power    CI_2.5   CI_97.5</span></span>
@@ -706,7 +872,7 @@ p. 161-163).</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 3</span></span></span>
 <span><span class="co">##       n sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.725</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.716</span>, <span style="color: #0000BB;">0.734</span>]</span></span>
@@ -729,7 +895,7 @@ can be supplied</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 3</span></span></span>
 <span><span class="co">##       n sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.725</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.716</span>, <span style="color: #0000BB;">0.733</span>]</span></span>
@@ -750,7 +916,7 @@ in general this is not recommended in practice.</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
 <span><span class="co">##       n correct sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50 FALSE        0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50 FALSE        0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.808</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.800</span>, <span style="color: #0000BB;">0.816</span>]</span></span>
@@ -782,7 +948,7 @@ predictor variables gives the estimate.</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
 <span><span class="co">##       n    R2     k sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    95   0.1     5      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    95   0.1     5      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.674</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.665</span>, <span style="color: #0000BB;">0.683</span>]</span></span>
@@ -814,7 +980,7 @@ gives</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 7</span></span></span>
 <span><span class="co">##       n    R2     k  R2_0 k.R2_0 sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    90   0.3     9  0.25      5      0.01 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    90   0.3     9  0.25      5      0.01 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.239</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.231</span>, <span style="color: #0000BB;">0.247</span>]</span></span>
@@ -859,7 +1025,7 @@ for models with 12 IVs versus 9 IVs. Requires the specification of the
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 8</span></span></span>
 <span><span class="co">##       n    R2     k  R2_0 k.R2_0 R2.resid sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>   200  0.16    12   0.1      9      0.8      0.01 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>   200  0.16    12   0.1      9      0.8      0.01 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.753</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.745</span>, <span style="color: #0000BB;">0.762</span>]</span></span>
@@ -886,7 +1052,7 @@ randomly sampled instead of fixed.</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
 <span><span class="co">##       n    R2     k fixed sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    95   0.1     5 FALSE      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    95   0.1     5 FALSE      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.658</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.649</span>, <span style="color: #0000BB;">0.668</span>]</span></span>
@@ -919,7 +1085,7 @@ and
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
 <span><span class="co">##       n    beta  sd_x  sd_y sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100 -<span style="color: #BB0000;">0.066</span><span style="color: #BB0000; text-decoration: underline;">7</span>   7.5     4      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100 -<span style="color: #BB0000;">0.066</span><span style="color: #BB0000; text-decoration: underline;">7</span>   7.5     4      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.236</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.227</span>, <span style="color: #0000BB;">0.244</span>]</span></span>
@@ -978,10 +1144,10 @@ and performing a compromise analysis assuming
 <span><span class="co">## <span style="color: #BCBCBC;">1</span>    20    10  0.25        <span style="color: #BB0000;">NA</span> <span style="color: #BB0000;">NA</span>             1</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of Type I error rate (alpha/sig.level): <span style="color: #0000BB;">0.159</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.154</span>, <span style="color: #0000BB;">0.163</span>]</span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.155</span>, <span style="color: #0000BB;">0.163</span>]</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power (1-beta): <span style="color: #0000BB;">0.841</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.837</span>, <span style="color: #0000BB;">0.846</span>]</span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.837</span>, <span style="color: #0000BB;">0.845</span>]</span></span>
 <span><span class="co">## Execution time (H:M:S): 00:00:51</span></span></code></pre>
 <p>G*Power gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>β</mi><mo>=</mo><mn>0.159</mn></mrow><annotation encoding="application/x-tex">\alpha=\beta=0.159</annotation></semantics></math>.</p>
@@ -1059,7 +1225,7 @@ G*Power is the following.</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 10</span></span></span>
 <span><span class="co">##   formula   test      sigma     n  n2_n1   sdx1   sdx2   dbeta sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span> y ~ X * S X:S = 0 0.557<span style="text-decoration: underline;">84</span>    28 1.571<span style="text-decoration: underline;">4</span> 9.029<span style="text-decoration: underline;">1</span> 11.868 0.015<span style="text-decoration: underline;">92</span>      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span> y ~ X * S X:S = 0 0.557<span style="text-decoration: underline;">84</span>    28 1.571<span style="text-decoration: underline;">4</span> 9.029<span style="text-decoration: underline;">1</span> 11.868 0.015<span style="text-decoration: underline;">92</span>      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.202</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.194</span>, <span style="color: #0000BB;">0.210</span>]</span></span>
@@ -1200,7 +1366,7 @@ then this results in the repeated
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
 <span><span class="co">##       n       d type   sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100 0.421<span style="text-decoration: underline;">64</span> paired      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100 0.421<span style="text-decoration: underline;">64</span> paired      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.841</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.838</span>, <span style="color: #0000BB;">0.844</span>]</span></span>
@@ -1219,7 +1385,7 @@ this leads to</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
 <span><span class="co">##       n       d type   sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100 0.282<span style="text-decoration: underline;">84</span> paired      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100 0.282<span style="text-decoration: underline;">84</span> paired      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.511</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.507</span>, <span style="color: #0000BB;">0.516</span>]</span></span>
@@ -1320,7 +1486,7 @@ Similarly, though with different inputs.</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
 <span><span class="co">##       n     d type       alternative sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>   649   0.1 one.sample greater          0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>   649   0.1 one.sample greater          0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.793</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.785</span>, <span style="color: #0000BB;">0.801</span>]</span></span>
@@ -1349,7 +1515,7 @@ the <code>extraDistr</code> package.</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
 <span><span class="co">##       n     d type       alternative sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    11   0.8 one.sample greater          0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    11   0.8 one.sample greater          0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.807</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.800</span>, <span style="color: #0000BB;">0.815</span>]</span></span>
@@ -1382,7 +1548,7 @@ different central tendencies.</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
 <span><span class="co">##       n     d sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    67 0.375      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    67 0.375      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.850</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.843</span>, <span style="color: #0000BB;">0.857</span>]</span></span>
@@ -1413,7 +1579,7 @@ seems to raise questions about the consistency of the results.</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
 <span><span class="co">##       n      d type   sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    20 1.138<span style="text-decoration: underline;">4</span> paired      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    20 1.138<span style="text-decoration: underline;">4</span> paired      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.930</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.926</span>, <span style="color: #0000BB;">0.935</span>]</span></span>

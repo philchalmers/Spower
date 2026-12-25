@@ -11,6 +11,63 @@ otherwise specified, the following analyses assume that the
 [`Spower()`](https://philchalmers.github.io/Spower/reference/Spower.md))
 is set to $`\alpha = .05`$.
 
+## Which function matches each G\*Power test?
+
+The following table lists the statistical tests in G\*Power 3.1 next to
+the `Spower` function that simulates the same type of test. Arguments
+that select the specific variant are included where relevant.
+
+| G\*Power test | `Spower` function |
+|:---|:---|
+| **Correlation and regression** |  |
+| Correlation: bivariate normal model | [`p_r()`](https://philchalmers.github.io/Spower/reference/p_r.md) |
+| Correlation: point biserial model | `p_t.test(r = )` |
+| Correlation: tetrachoric model | [`p_r.cat()`](https://philchalmers.github.io/Spower/reference/p_r.cat.md) |
+| Correlations: two independent Pearson *r*’s | [`p_2r()`](https://philchalmers.github.io/Spower/reference/p_2r.md) |
+| Correlations: two dependent Pearson *r*’s | [`p_2r()`](https://philchalmers.github.io/Spower/reference/p_2r.md) |
+| Linear bivariate regression: one group | [`p_slr()`](https://philchalmers.github.io/Spower/reference/p_slr.md) |
+| Linear bivariate regression: two groups | [`p_glm()`](https://philchalmers.github.io/Spower/reference/p_glm.md) |
+| Linear multiple regression: fixed model, $`R^2`$ deviation from zero | [`p_lm.R2()`](https://philchalmers.github.io/Spower/reference/p_lm.R2.md) |
+| Linear multiple regression: fixed model, $`R^2`$ increase | `p_lm.R2(R2_0 = , k.R2_0 = )` |
+| Linear multiple regression: random model | `p_lm.R2(fixed = FALSE)` |
+| Logistic regression | `p_glm(family = binomial())` |
+| Poisson regression | `p_glm(family = poisson())` |
+| **Means** |  |
+| Two independent means | [`p_t.test()`](https://philchalmers.github.io/Spower/reference/p_t.test.md) |
+| Two dependent means (matched pairs) | `p_t.test(type = 'paired', dz = )` |
+| Mean: difference from constant (one sample) | `p_t.test(type = 'one.sample')` |
+| ANOVA: fixed effects, omnibus, one-way | [`p_anova.test()`](https://philchalmers.github.io/Spower/reference/p_anova.test.md) |
+| Wilcoxon-Mann-Whitney test (two groups) | [`p_wilcox.test()`](https://philchalmers.github.io/Spower/reference/p_wilcox.test.md) |
+| Wilcoxon signed-rank test (matched pairs) | `p_wilcox.test(type = 'paired')` |
+| Wilcoxon signed-rank test (one sample) | `p_wilcox.test(type = 'one.sample')` |
+| **Proportions and contingency tables** |  |
+| Proportion: difference from constant (one sample) | [`p_prop.test()`](https://philchalmers.github.io/Spower/reference/p_prop.test.md) with one `prop` |
+| Proportions: two independent groups | [`p_prop.test()`](https://philchalmers.github.io/Spower/reference/p_prop.test.md) with two `prop` values |
+| Proportions: two independent groups (Fisher’s exact test) | `p_prop.test(exact = TRUE)` |
+| Proportions: two dependent groups (McNemar) | [`p_mcnemar.test()`](https://philchalmers.github.io/Spower/reference/p_mcnemar.test.md) |
+| Goodness-of-fit and contingency tables | [`p_chisq.test()`](https://philchalmers.github.io/Spower/reference/p_chisq.test.md) |
+| **Variances** |  |
+| Variance: difference from constant (one sample) | [`p_var.test()`](https://philchalmers.github.io/Spower/reference/p_var.test.md) with one `vars` |
+| Variance: test of equality (two sample) | [`p_var.test()`](https://philchalmers.github.io/Spower/reference/p_var.test.md) with two `vars` |
+
+Tests such as factorial, repeated measures, and multivariate ANOVA do
+not have a built-in function. These can be evaluated by writing a
+user-defined simulation experiment.
+
+In the other direction, `Spower` includes tests that G\*Power does not:
+mediation
+([`p_mediation()`](https://philchalmers.github.io/Spower/reference/p_mediation.md)),
+Kruskal-Wallis
+([`p_kruskal.test()`](https://philchalmers.github.io/Spower/reference/p_kruskal.test.md)),
+Kolmogorov-Smirnov
+([`p_ks.test()`](https://philchalmers.github.io/Spower/reference/p_ks.test.md)),
+scale
+([`p_scale()`](https://philchalmers.github.io/Spower/reference/p_scale.md)),
+Shapiro-Wilk
+([`p_shapiro.test()`](https://philchalmers.github.io/Spower/reference/p_shapiro.test.md)),
+and Mauchly’s sphericity test
+([`p_mauchly.test()`](https://philchalmers.github.io/Spower/reference/p_mauchly.test.md)).
+
 ## Correlation
 
 Correlation analyses require evaluating the power associated with the
@@ -81,7 +138,7 @@ p_r(n = 100, r = .3) |> Spower()
     ## # A tibble: 1 × 4
     ##       n     r sig.level power
     ##   <dbl> <dbl>     <dbl> <lgl>
-    ## 1   100   0.3      0.05 NA
+    ## 1   100   0.3      0.05 NA   
     ## 
     ## Estimate of power: 0.861
     ## 95% Confidence Interval: [0.854, 0.867]
@@ -149,7 +206,7 @@ p_2r(n=206, r.ab=.75, r.ab2=.88, n2_n1=51/206) |> Spower()
     ## # A tibble: 1 × 6
     ##       n  r.ab r.ab2   n2_n1 sig.level power
     ##   <dbl> <dbl> <dbl>   <dbl>     <dbl> <lgl>
-    ## 1   206  0.75  0.88 0.24757      0.05 NA
+    ## 1   206  0.75  0.88 0.24757      0.05 NA   
     ## 
     ## Estimate of power: 0.727
     ## 95% Confidence Interval: [0.718, 0.735]
@@ -192,7 +249,7 @@ H_0: \rho_{ab} \ge \rho_{cd}
 where in this case $`\rho_{ab} = .1`$ and $`\rho_{cd} = .2`$ can be
 explored using the
 [`p_2r()`](https://philchalmers.github.io/Spower/reference/p_2r.md)
-function. The following performs an a priori analyses to determine the
+function. The following performs an a priori analysis to determine the
 sample size ($`N`$) required to achieve 80% power using Steiger’s (1980)
 inferential $`z`$ approach.
 
@@ -286,7 +343,7 @@ p_2r(n=144, r.ab=.4, r.ac=.2, r.bc=.5, alternative='greater') |> Spower()
     ## # A tibble: 1 × 7
     ##       n  r.ab  r.ac  r.bc alternative sig.level power
     ##   <dbl> <dbl> <dbl> <dbl> <chr>           <dbl> <lgl>
-    ## 1   144   0.4   0.2   0.5 greater          0.05 NA
+    ## 1   144   0.4   0.2   0.5 greater          0.05 NA   
     ## 
     ## Estimate of power: 0.818
     ## 95% Confidence Interval: [0.811, 0.826]
@@ -313,7 +370,7 @@ p_2r(n=144, r.ab=.4, r.ac=0.047702, r.bc=-0.6, alternative = 'greater') |> Spowe
     ## # A tibble: 1 × 7
     ##       n  r.ab     r.ac  r.bc alternative sig.level power
     ##   <dbl> <dbl>    <dbl> <dbl> <chr>           <dbl> <lgl>
-    ## 1   144   0.4 0.047702  -0.6 greater          0.05 NA
+    ## 1   144   0.4 0.047702  -0.6 greater          0.05 NA   
     ## 
     ## Estimate of power: 0.796
     ## 95% Confidence Interval: [0.789, 0.804]
@@ -500,7 +557,7 @@ p_prop.test(n=20, prop=p, pi=pi, alternative='greater') |>
     ## # A tibble: 1 × 4
     ##       n alternative sig.level power
     ##   <dbl> <chr>           <dbl> <lgl>
-    ## 1    20 greater          0.05 NA
+    ## 1    20 greater          0.05 NA   
     ## 
     ## Estimate of power: 0.413
     ## 95% Confidence Interval: [0.403, 0.422]
@@ -526,9 +583,9 @@ p_prop.test(n=20, prop=p, pi=pi, exact=TRUE,
     ## # A tibble: 1 × 5
     ##       n alternative exact sig.level power
     ##   <dbl> <chr>       <lgl>     <dbl> <lgl>
-    ## 1    20 greater     TRUE       0.05 NA
+    ## 1    20 greater     TRUE       0.05 NA   
     ## 
-    ## Estimate of power: 0.416
+    ## Estimate of power: 0.415
     ## 95% Confidence Interval: [0.406, 0.425]
     ## Execution time (H:M:S): 00:00:04
 
@@ -552,7 +609,7 @@ p_wilcox.test(n=649, d=.1, type='one.sample', alternative='greater') |>
     ## # A tibble: 1 × 6
     ##       n     d type       alternative sig.level power
     ##   <dbl> <dbl> <chr>      <chr>           <dbl> <lgl>
-    ## 1   649   0.1 one.sample greater          0.05 NA
+    ## 1   649   0.1 one.sample greater          0.05 NA   
     ## 
     ## Estimate of power: 0.799
     ## 95% Confidence Interval: [0.791, 0.807]
@@ -614,7 +671,7 @@ p_wilcox.test(n=11, d=.8, parent1=parent, type='one.sample',
     ## # A tibble: 1 × 7
     ##       n     d type       correct alternative sig.level power
     ##   <dbl> <dbl> <chr>      <lgl>   <chr>           <dbl> <lgl>
-    ## 1    11   0.8 one.sample FALSE   greater          0.05 NA
+    ## 1    11   0.8 one.sample FALSE   greater          0.05 NA   
     ## 
     ## Estimate of power: 0.803
     ## 95% Confidence Interval: [0.795, 0.811]
@@ -680,7 +737,7 @@ p_mcnemar.test(n=50, prop=obrien2002) |> Spower()
     ## # A tibble: 1 × 3
     ##       n sig.level power
     ##   <dbl>     <dbl> <lgl>
-    ## 1    50      0.05 NA
+    ## 1    50      0.05 NA   
     ## 
     ## Estimate of power: 0.725
     ## 95% Confidence Interval: [0.716, 0.734]
@@ -706,7 +763,7 @@ p_mcnemar.test(n=50, OR=OR, prop.disc=disc) |> Spower()
     ## # A tibble: 1 × 3
     ##       n sig.level power
     ##   <dbl>     <dbl> <lgl>
-    ## 1    50      0.05 NA
+    ## 1    50      0.05 NA   
     ## 
     ## Estimate of power: 0.725
     ## 95% Confidence Interval: [0.716, 0.733]
@@ -732,7 +789,7 @@ p_mcnemar.test(n=50, prop=obrien2002, correct=FALSE) |> Spower()
     ## # A tibble: 1 × 4
     ##       n correct sig.level power
     ##   <dbl> <lgl>       <dbl> <lgl>
-    ## 1    50 FALSE        0.05 NA
+    ## 1    50 FALSE        0.05 NA   
     ## 
     ## Estimate of power: 0.808
     ## 95% Confidence Interval: [0.800, 0.816]
@@ -759,7 +816,7 @@ p_lm.R2(n=95, R2=.1, k=5) |> Spower()
     ## # A tibble: 1 × 5
     ##       n    R2     k sig.level power
     ##   <dbl> <dbl> <dbl>     <dbl> <lgl>
-    ## 1    95   0.1     5      0.05 NA
+    ## 1    95   0.1     5      0.05 NA   
     ## 
     ## Estimate of power: 0.674
     ## 95% Confidence Interval: [0.665, 0.683]
@@ -787,7 +844,7 @@ p_lm.R2(n=90, R2=.3, k=9, R2_0=.25, k.R2_0=5) |> Spower(sig.level=.01)
     ## # A tibble: 1 × 7
     ##       n    R2     k  R2_0 k.R2_0 sig.level power
     ##   <dbl> <dbl> <dbl> <dbl>  <dbl>     <dbl> <lgl>
-    ## 1    90   0.3     9  0.25      5      0.01 NA
+    ## 1    90   0.3     9  0.25      5      0.01 NA   
     ## 
     ## Estimate of power: 0.239
     ## 95% Confidence Interval: [0.231, 0.247]
@@ -837,7 +894,7 @@ p_lm.R2(n=200, R2=.16, R2_0 = .1, k=12, k.R2_0=9, R2.resid=.8) |>
     ## # A tibble: 1 × 8
     ##       n    R2     k  R2_0 k.R2_0 R2.resid sig.level power
     ##   <dbl> <dbl> <dbl> <dbl>  <dbl>    <dbl>     <dbl> <lgl>
-    ## 1   200  0.16    12   0.1      9      0.8      0.01 NA
+    ## 1   200  0.16    12   0.1      9      0.8      0.01 NA   
     ## 
     ## Estimate of power: 0.753
     ## 95% Confidence Interval: [0.745, 0.762]
@@ -865,7 +922,7 @@ p_lm.R2(n=95, R2=.1, k=5, fixed=FALSE) |> Spower()
     ## # A tibble: 1 × 6
     ##       n    R2     k fixed sig.level power
     ##   <dbl> <dbl> <dbl> <lgl>     <dbl> <lgl>
-    ## 1    95   0.1     5 FALSE      0.05 NA
+    ## 1    95   0.1     5 FALSE      0.05 NA   
     ## 
     ## Estimate of power: 0.658
     ## 95% Confidence Interval: [0.649, 0.668]
@@ -894,7 +951,7 @@ p_slr(n=100, beta=-0.0667, sd_x=7.5, sd_y = 4) |> Spower()
     ## # A tibble: 1 × 6
     ##       n    beta  sd_x  sd_y sig.level power
     ##   <dbl>   <dbl> <dbl> <dbl>     <dbl> <lgl>
-    ## 1   100 -0.0667   7.5     4      0.05 NA
+    ## 1   100 -0.0667   7.5     4      0.05 NA   
     ## 
     ## Estimate of power: 0.236
     ## 95% Confidence Interval: [0.227, 0.244]
@@ -950,10 +1007,10 @@ p_anova.test(n=20, k=10, f=.25) |> Spower(beta_alpha=1, replications=30000)
     ## 1    20    10  0.25        NA NA             1
     ## 
     ## Estimate of Type I error rate (alpha/sig.level): 0.159
-    ## 95% Confidence Interval: [0.154, 0.163]
+    ## 95% Confidence Interval: [0.155, 0.163]
     ## 
     ## Estimate of power (1-beta): 0.841
-    ## 95% Confidence Interval: [0.837, 0.846]
+    ## 95% Confidence Interval: [0.837, 0.845]
     ## Execution time (H:M:S): 00:00:51
 
 G\*Power gives $`\alpha=\beta=0.159`$.
@@ -1042,7 +1099,7 @@ p_glm(formula=y~X*S, test="X:S = 0",
     ## # A tibble: 1 × 10
     ##   formula   test      sigma     n  n2_n1   sdx1   sdx2   dbeta sig.level power
     ##   <chr>     <chr>     <dbl> <dbl>  <dbl>  <dbl>  <dbl>   <dbl>     <dbl> <lgl>
-    ## 1 y ~ X * S X:S = 0 0.55784    28 1.5714 9.0291 11.868 0.01592      0.05 NA
+    ## 1 y ~ X * S X:S = 0 0.55784    28 1.5714 9.0291 11.868 0.01592      0.05 NA   
     ## 
     ## Estimate of power: 0.202
     ## 95% Confidence Interval: [0.194, 0.210]
@@ -1181,7 +1238,7 @@ p_t.test(n=50 * 2, d=0.421637, type = 'paired') |> Spower(replications=50000)
     ## # A tibble: 1 × 5
     ##       n       d type   sig.level power
     ##   <dbl>   <dbl> <chr>      <dbl> <lgl>
-    ## 1   100 0.42164 paired      0.05 NA
+    ## 1   100 0.42164 paired      0.05 NA   
     ## 
     ## Estimate of power: 0.841
     ## 95% Confidence Interval: [0.838, 0.844]
@@ -1203,7 +1260,7 @@ p_t.test(n=50 * 2, d=.2828427, type = 'paired') |> Spower(replications=50000)
     ## # A tibble: 1 × 5
     ##       n       d type   sig.level power
     ##   <dbl>   <dbl> <chr>      <dbl> <lgl>
-    ## 1   100 0.28284 paired      0.05 NA
+    ## 1   100 0.28284 paired      0.05 NA   
     ## 
     ## Estimate of power: 0.511
     ## 95% Confidence Interval: [0.507, 0.516]
@@ -1319,7 +1376,7 @@ p_wilcox.test(n=649, d=.1, type='one.sample', alternative='greater') |> Spower()
     ## # A tibble: 1 × 6
     ##       n     d type       alternative sig.level power
     ##   <dbl> <dbl> <chr>      <chr>           <dbl> <lgl>
-    ## 1   649   0.1 one.sample greater          0.05 NA
+    ## 1   649   0.1 one.sample greater          0.05 NA   
     ## 
     ## Estimate of power: 0.793
     ## 95% Confidence Interval: [0.785, 0.801]
@@ -1351,7 +1408,7 @@ p_wilcox.test(n=11, d=.8, type='one.sample', alternative='greater', parent1 = pa
     ## # A tibble: 1 × 6
     ##       n     d type       alternative sig.level power
     ##   <dbl> <dbl> <chr>      <chr>           <dbl> <lgl>
-    ## 1    11   0.8 one.sample greater          0.05 NA
+    ## 1    11   0.8 one.sample greater          0.05 NA   
     ## 
     ## Estimate of power: 0.807
     ## 95% Confidence Interval: [0.800, 0.815]
@@ -1388,7 +1445,7 @@ p_wilcox.test(n=67, n2_n1=nr, d=0.375, parent1=parent1, parent2=parent2) |>
     ## # A tibble: 1 × 4
     ##       n     d sig.level power
     ##   <dbl> <dbl>     <dbl> <lgl>
-    ## 1    67 0.375      0.05 NA
+    ## 1    67 0.375      0.05 NA   
     ## 
     ## Estimate of power: 0.850
     ## 95% Confidence Interval: [0.843, 0.857]
@@ -1422,7 +1479,7 @@ p_wilcox.test(n=10*2, d=1.13842, type = 'paired',
     ## # A tibble: 1 × 5
     ##       n      d type   sig.level power
     ##   <dbl>  <dbl> <chr>      <dbl> <lgl>
-    ## 1    20 1.1384 paired      0.05 NA
+    ## 1    20 1.1384 paired      0.05 NA   
     ## 
     ## Estimate of power: 0.930
     ## 95% Confidence Interval: [0.926, 0.935]

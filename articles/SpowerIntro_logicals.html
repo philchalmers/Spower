@@ -57,12 +57,11 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>Logical Vectors, Bayesian power analyses, and ROPEs</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Logical Vectors, Bayesian power analyses, and ROPEs</h1>
                         <h4 data-toc-skip class="author">Phil
 Chalmers</h4>
             
-            <h4 data-toc-skip class="date">December 25, 2026</h4>
+            <h4 data-toc-skip class="date">December 10, 2026</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/philchalmers/Spower/blob/main/vignettes/SpowerIntro_logicals.Rmd" class="external-link"><code>vignettes/SpowerIntro_logicals.Rmd</code></a></small>
       <div class="d-none name"><code>SpowerIntro_logicals.Rmd</code></div>
@@ -168,7 +167,7 @@ simply reflects a special case).</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
 <span><span class="co">##       n  mean sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100   0.3      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100   0.3      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.846</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.839</span>, <span style="color: #0000BB;">0.853</span>]</span></span>
@@ -183,13 +182,13 @@ simply reflects a special case).</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
 <span><span class="co">##       n  mean sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100   0.3      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100   0.3      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.841</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.834</span>, <span style="color: #0000BB;">0.849</span>]</span></span>
 <span><span class="co">## Execution time (H:M:S): 00:00:04</span></span></code></pre>
 <div class="section level4">
-<h4 id="using-previouls-defined-simulation-code">Using previouls defined simulation code<a class="anchor" aria-label="anchor" href="#using-previouls-defined-simulation-code"></a>
+<h4 id="using-previously-defined-simulation-code">Using previously defined simulation code<a class="anchor" aria-label="anchor" href="#using-previously-defined-simulation-code"></a>
 </h4>
 <p>Note that even in the CI context presented above, writing
 user-defined functions may not be entirely necessary. This is because
@@ -361,7 +360,7 @@ gives the following power estimate.</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
 <span><span class="co">##       n  mean    mu sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100   0.5   0.3      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100   0.5   0.3      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.265</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.257</span>, <span style="color: #0000BB;">0.274</span>]</span></span>
@@ -397,7 +396,7 @@ in natural log units.</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="bayesian-power-analysis-via-posterior-probabiltes">Bayesian power analysis via posterior probabiltes<a class="anchor" aria-label="anchor" href="#bayesian-power-analysis-via-posterior-probabiltes"></a>
+<h2 id="bayesian-power-analysis-via-posterior-probabilities">Bayesian power analysis via posterior probabilities<a class="anchor" aria-label="anchor" href="#bayesian-power-analysis-via-posterior-probabilities"></a>
 </h2>
 <p>The canonical way that <em>Spower</em> has been designed focuses
 primarily on
@@ -465,7 +464,7 @@ notably lower power.</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
 <span><span class="co">##       n  mean    mu sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100   0.5   0.3       0.9 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100   0.5   0.3       0.9 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.150</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.143</span>, <span style="color: #0000BB;">0.157</span>]</span></span>
@@ -554,7 +553,7 @@ for each group).</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
 <span><span class="co">##       n delta equiv   sds sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50     1  -<span style="color: #BB0000;">2.5</span>   2.5      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50     1  -<span style="color: #BB0000;">2.5</span>   2.5      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.844</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.837</span>, <span style="color: #0000BB;">0.851</span>]</span></span>
@@ -605,7 +604,7 @@ this case <code>TRUE</code> is returned if the estimated 90%
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
 <span><span class="co">##       n delta equiv   sds sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50     1  -<span style="color: #BB0000;">2.5</span>   2.5      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50     1  -<span style="color: #BB0000;">2.5</span>   2.5      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.851</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.844</span>, <span style="color: #0000BB;">0.858</span>]</span></span>
@@ -670,7 +669,7 @@ available cores.</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
 <span><span class="co">##       n beta0 beta1 sigma sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50     2     1   0.5      0.95 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50     2     1   0.5      0.95 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.144</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.137</span>, <span style="color: #0000BB;">0.151</span>]</span></span>

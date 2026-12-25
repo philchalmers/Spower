@@ -96,7 +96,7 @@ p_single.t(n=100, mean=.3) |> Spower()
     ## # A tibble: 1 × 4
     ##       n  mean sig.level power
     ##   <dbl> <dbl>     <dbl> <lgl>
-    ## 1   100   0.3      0.05 NA
+    ## 1   100   0.3      0.05 NA   
     ## 
     ## Estimate of power: 0.846
     ## 95% Confidence Interval: [0.839, 0.853]
@@ -115,13 +115,13 @@ l_single.t(n=100, mean=.3) |> Spower()
     ## # A tibble: 1 × 4
     ##       n  mean sig.level power
     ##   <dbl> <dbl>     <dbl> <lgl>
-    ## 1   100   0.3      0.05 NA
+    ## 1   100   0.3      0.05 NA   
     ## 
     ## Estimate of power: 0.841
     ## 95% Confidence Interval: [0.834, 0.849]
     ## Execution time (H:M:S): 00:00:04
 
-#### Using previouls defined simulation code
+#### Using previously defined simulation code
 
 Note that even in the CI context presented above, writing user-defined
 functions may not be entirely necessary. This is because the related,
@@ -298,7 +298,7 @@ BFsim
     ## # A tibble: 1 × 5
     ##       n  mean    mu sig.level power
     ##   <dbl> <dbl> <dbl>     <dbl> <lgl>
-    ## 1   100   0.5   0.3      0.05 NA
+    ## 1   100   0.5   0.3      0.05 NA   
     ## 
     ## Estimate of power: 0.265
     ## 95% Confidence Interval: [0.257, 0.274]
@@ -342,7 +342,7 @@ ggplot(BFresults, aes(log(bf), fill=largeBF)) +
 
 ![](SpowerIntro_logicals_files/figure-html/unnamed-chunk-20-1.png)
 
-## Bayesian power analysis via posterior probabiltes
+## Bayesian power analysis via posterior probabilities
 
 The canonical way that *Spower* has been designed focuses primarily on
 $`p`$-values involving the null hypothesis to be tested ($`P(D|H_0)`$).
@@ -407,7 +407,7 @@ pp_single.Bayes.t(n=100, mean=.5, mu=.3) |>
     ## # A tibble: 1 × 5
     ##       n  mean    mu sig.level power
     ##   <dbl> <dbl> <dbl>     <dbl> <lgl>
-    ## 1   100   0.5   0.3       0.9 NA
+    ## 1   100   0.5   0.3       0.9 NA   
     ## 
     ## Estimate of power: 0.150
     ## 95% Confidence Interval: [0.143, 0.157]
@@ -496,7 +496,7 @@ l_equiv.t(50, delta=1, equiv=c(-2.5, 2.5),
     ## # A tibble: 1 × 6
     ##       n delta equiv   sds sig.level power
     ##   <dbl> <dbl> <dbl> <dbl>     <dbl> <lgl>
-    ## 1    50     1  -2.5   2.5      0.05 NA
+    ## 1    50     1  -2.5   2.5      0.05 NA   
     ## 
     ## Estimate of power: 0.844
     ## 95% Confidence Interval: [0.837, 0.851]
@@ -561,7 +561,7 @@ l_equiv.t_CI(50, delta=1, equiv=c(-2.5, 2.5),
     ## # A tibble: 1 × 6
     ##       n delta equiv   sds sig.level power
     ##   <dbl> <dbl> <dbl> <dbl>     <dbl> <lgl>
-    ## 1    50     1  -2.5   2.5      0.05 NA
+    ## 1    50     1  -2.5   2.5      0.05 NA   
     ## 
     ## Estimate of power: 0.851
     ## 95% Confidence Interval: [0.844, 0.858]
@@ -628,7 +628,7 @@ rope.lm(n=50, beta0=2, beta1=1, sigma=1/2, range=c(.8, 1.2)) |>
     ## # A tibble: 1 × 6
     ##       n beta0 beta1 sigma sig.level power
     ##   <dbl> <dbl> <dbl> <dbl>     <dbl> <lgl>
-    ## 1    50     2     1   0.5      0.95 NA
+    ## 1    50     2     1   0.5      0.95 NA   
     ## 
     ## Estimate of power: 0.144
     ## 95% Confidence Interval: [0.137, 0.151]

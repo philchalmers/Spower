@@ -98,7 +98,7 @@ l_two.t_correct.sign(n=15, mean=.2) |> Spower()
     ## # A tibble: 1 × 4
     ##       n  mean sig.level power
     ##   <dbl> <dbl>     <dbl> <lgl>
-    ## 1    15   0.2      0.05 NA
+    ## 1    15   0.2      0.05 NA   
     ## 
     ## Estimate of power: 0.924
     ## 95% Confidence Interval: [0.919, 0.929]
@@ -212,7 +212,7 @@ l_two.t_correct.sign(n=15, mean=.2) |> Spower()
     ## # A tibble: 1 × 4
     ##       n  mean sig.level power
     ##   <dbl> <dbl>     <dbl> <lgl>
-    ## 1    15   0.2      0.05 NA
+    ## 1    15   0.2      0.05 NA   
     ## 
     ## Estimate of power: 0.925
     ## 95% Confidence Interval: [0.920, 0.930]
@@ -285,7 +285,7 @@ typeM
     ## # A tibble: 1 × 4
     ##       n  mean sig.level power
     ##   <dbl> <dbl>     <dbl> <lgl>
-    ## 1    50   0.2      0.05 NA
+    ## 1    50   0.2      0.05 NA   
     ## 
     ## Estimate of power: 0.861
     ## 95% Confidence Interval: [0.854, 0.868]
@@ -362,7 +362,7 @@ typeM2
     ## # A tibble: 1 × 4
     ##       n  mean sig.level power
     ##   <dbl> <dbl>     <dbl> <lgl>
-    ## 1   100   0.2      0.05 NA
+    ## 1   100   0.2      0.05 NA   
     ## 
     ## Estimate of power: 0.991
     ## 95% Confidence Interval: [0.989, 0.993]
@@ -435,8 +435,8 @@ over focusing explicitly on Type M errors when power planning as this
 seems more natural, where obtaining greater precision in the target
 estimates will necessarily decrease the number of Type M error in both
 the “extreme” and “underwhelming” sense of the effect size estimates
-(the ladder of which Type M errors do not address as they do not focus
-on non-significant results by definition). More importantly, precis \|\>
-ion criteria are framed in the metric of the parameters relevant to the
-data analyst rather than on a metricless effect size ratio, which in
-general should be more natural to specify.
+(the latter of which Type M errors do not address as they do not focus
+on non-significant results by definition). More importantly, precision
+criteria are framed in the metric of the parameters relevant to the data
+analyst rather than on a metricless effect size ratio, which in general
+should be more natural to specify.

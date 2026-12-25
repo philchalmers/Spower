@@ -117,17 +117,17 @@ X <- data.frame(G = factor(rep(c('control', 'treatment'), each=50)),
                 C = sample(50:100, 100, replace=TRUE))
 head(X)
 #>         G  C
-#> 1 control 54
-#> 2 control 82
-#> 3 control 65
-#> 4 control 61
-#> 5 control 71
-#> 6 control 95
+#> 1 control 51
+#> 2 control 63
+#> 3 control 84
+#> 4 control 54
+#> 5 control 90
+#> 6 control 81
 
 # ANCOVA setup
 p_glm(y ~ G + C, test="Gtreatment = 0",
   X=X, betas=c(10, .3, 1), sigma=1)
-#> [1] 0.02588245
+#> [1] 0.4385883
 
 # return analysis model
 p_glm(y ~ G + C, test="Gtreatment = 0",
@@ -138,29 +138,29 @@ p_glm(y ~ G + C, test="Gtreatment = 0",
 #> 
 #> Coefficients:
 #> (Intercept)   Gtreatment            C  
-#>      9.1652       0.3444       1.0110  
+#>      9.5226       0.3087       1.0053  
 #> 
 
 
 # ANCOVA setup with logistic regression
 p_glm(y ~ G + C, test="Gtreatment = 0",
   X=X, betas=c(-2, .5, .01), family=binomial())
-#> [1] 0.2275701
+#> [1] 0.6875601
 
 # ANCOVA setup with poisson regression
 p_glm(y ~ G + C, test="Gtreatment = 0",
   X=X, betas=c(-2, .5, .01), family=poisson())
-#> [1] 0.3324315
+#> [1] 0.2833758
 
 # ANCOVA setup with Gamma regression (log link, shape = 1/dispersion = 2)
 p_glm(y ~ G + C, test="Gtreatment = 0",
   X=X, betas=c(1, .5, .01), family=Gamma(link='log'), dispersion=.5)
-#> [1] 0.0006772449
+#> [1] 0.003984245
 
 # ANCOVA setup with negative binomial regression (theta = 2)
 p_glm(y ~ G + C, test="Gtreatment = 0",
   X=X, betas=c(-2, .5, .01), family=MASS::negative.binomial(2))
-#> [1] 0.002053745
+#> [1] 0.3789052
 
 # \donttest{
 
@@ -193,9 +193,9 @@ p_glm(formula=y~X*S, test="X:S = 0",
 #>   <chr>     <chr>   <dbl> <dbl> <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1 y ~ X * S X:S = 0   0.5   100     1     2   0.2      0.05 NA   
 #> 
-#> Estimate of power: 0.935
-#> 95% Confidence Interval: [0.920, 0.950]
-#> Execution time (H:M:S): 00:00:01
+#> Estimate of power: 0.941
+#> 95% Confidence Interval: [0.925, 0.954]
+#> Execution time (H:M:S): 00:00:02
 
 # }
 

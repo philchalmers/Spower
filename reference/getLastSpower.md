@@ -2,7 +2,7 @@
 
 If the result of
 [`Spower`](https://philchalmers.github.io/Spower/reference/Spower.md) or
-[`SpowerBatch`](https://philchalmers.github.io/Spower/reference/Spower.md)
+[`SpowerBatch`](https://philchalmers.github.io/Spower/reference/SpowerBatch.md)
 was not stored into an object this function will retrieve the last
 evaluation.
 
@@ -16,7 +16,7 @@ getLastSpower()
 
 the last object returned from
 [`Spower`](https://philchalmers.github.io/Spower/reference/Spower.md) or
-[`SpowerBatch`](https://philchalmers.github.io/Spower/reference/Spower.md)
+[`SpowerBatch`](https://philchalmers.github.io/Spower/reference/SpowerBatch.md)
 
 ## Author
 

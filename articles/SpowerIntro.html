@@ -57,12 +57,11 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>Introduction to the Spower package</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Introduction to the Spower package</h1>
                         <h4 data-toc-skip class="author">Phil
 Chalmers</h4>
             
-            <h4 data-toc-skip class="date">December 25, 2026</h4>
+            <h4 data-toc-skip class="date">December 10, 2026</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/philchalmers/Spower/blob/main/vignettes/SpowerIntro.Rmd" class="external-link"><code>vignettes/SpowerIntro.Rmd</code></a></small>
       <div class="d-none name"><code>SpowerIntro.Rmd</code></div>
@@ -76,12 +75,12 @@ criterion, and compromise power analyses. For a more detailed
 description of the package structure and philosophy please refer to
 associated publication (Chalmers, 2025), as well as the documentation
 found within the functions; particularly, <code><a href="../reference/Spower.html">Spower()</a></code>,
-<code><a href="../reference/Spower.html">SpowerBatch()</a></code>, and <code><a href="../reference/Spower.html">SpowerCurve()</a></code>.</p>
+<code><a href="../reference/SpowerBatch.html">SpowerBatch()</a></code>, and <code><a href="../reference/SpowerCurve.html">SpowerCurve()</a></code>.</p>
 <div class="section level2">
 <h2 id="types-of-functions">Types of functions<a class="anchor" aria-label="anchor" href="#types-of-functions"></a>
 </h2>
 <p>There are generally two ways to go about using <code>Spower</code>.
-The first is by utilizing one of a handful of <strong>build-in
+The first is by utilizing one of a handful of <strong>built-in
 simulation experiments</strong> with an associated data-generation and
 analysis, or more flexibility (but less user friendly) by constructing a
 <strong>user-defined simulation experiment</strong> by way of writing
@@ -110,9 +109,9 @@ less than
 for the first option, while the second might be
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
 greater than
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mn>.95</mn></mrow><annotation encoding="application/x-tex">\alpha.95</annotation></semantics></math>),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>.95</mn></mrow><annotation encoding="application/x-tex">\alpha=.95</annotation></semantics></math>),
 and therefore converted to a <code>TRUE/FALSE</code> value internally,
-while the ladder does not require such a transformation. In all cases,
+while the latter does not require such a transformation. In all cases,
 the average of the resulting <code>TRUE</code>/<code>FALSE</code> values
 reflects something to do with statistical power (e.g., <code>TRUE</code>
 if rejecting the null; <code>TRUE</code> if supporting the alternative;
@@ -168,7 +167,7 @@ is returned using the default <code>sig.level = .05</code>.</p>
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
 <span><span class="co">##       n    R2     k sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50   0.3     3      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    50   0.3     3      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.971</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.968</span>, <span style="color: #0000BB;">0.974</span>]</span></span>
@@ -296,7 +295,7 @@ with
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
 <span><span class="co">##       n  mean    mu sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100   0.5   0.3      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>   100   0.5   0.3      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.515</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.505</span>, <span style="color: #0000BB;">0.525</span>]</span></span>
@@ -330,10 +329,10 @@ power analysis.</p>
 <span><span class="co">## <span style="color: #BCBCBC;">1</span>   100   0.5   0.3        <span style="color: #BB0000;">NA</span> <span style="color: #BB0000;">NA</span>             4</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of Type I error rate (alpha/sig.level): <span style="color: #0000BB;">0.093</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.087</span>, <span style="color: #0000BB;">0.098</span>]</span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.087</span>, <span style="color: #0000BB;">0.099</span>]</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power (1-beta): <span style="color: #0000BB;">0.629</span></span></span>
-<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.620</span>, <span style="color: #0000BB;">0.638</span>]</span></span>
+<span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.619</span>, <span style="color: #0000BB;">0.638</span>]</span></span>
 <span><span class="co">## Execution time (H:M:S): 00:00:03</span></span></code></pre>
 <p>This returns the estimated <code>sig.level</code>
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>)
@@ -522,8 +521,8 @@ necessarily lies between the interval
 <div class="section level2">
 <h2 id="multiple-power-evaluation-functions">Multiple power evaluation functions<a class="anchor" aria-label="anchor" href="#multiple-power-evaluation-functions"></a>
 </h2>
-<p>The following functions, <code><a href="../reference/Spower.html">SpowerBatch()</a></code> and
-<code><a href="../reference/Spower.html">SpowerCurve()</a></code>, can be used to evaluate and visualize power
+<p>The following functions, <code><a href="../reference/SpowerBatch.html">SpowerBatch()</a></code> and
+<code><a href="../reference/SpowerCurve.html">SpowerCurve()</a></code>, can be used to evaluate and visualize power
 analysis results across a range of inputs rather than a single set of
 fixed inputs. This section demonstrates their general usage, as their
 specifications slightly differ from that of <code><a href="../reference/Spower.html">Spower()</a></code>,
@@ -538,7 +537,7 @@ engine.</p>
 inputs to obtain estimates of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">1-\beta</annotation></semantics></math>.
 While this could be performed using independent calls to
-<code><a href="../reference/Spower.html">Spower()</a></code>, the function <code><a href="../reference/Spower.html">SpowerBatch()</a></code> can be
+<code><a href="../reference/Spower.html">Spower()</a></code>, the function <code><a href="../reference/SpowerBatch.html">SpowerBatch()</a></code> can be
 used instead, where the variable inputs can be specified in a suitable
 vector format.</p>
 <p>For instance, given the effect size
@@ -549,7 +548,7 @@ across three different sample sizes,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>30</mn><mo>,</mo><mn>60</mn><mo>,</mo><mn>90</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">N = [30,60,90]</annotation></semantics></math>?</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">p_single.t</span><span class="op">(</span>mean<span class="op">=</span><span class="fl">.5</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>    <span class="fu"><a href="../reference/Spower.html">SpowerBatch</a></span><span class="op">(</span>n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">60</span>, <span class="fl">90</span><span class="op">)</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="va">prospective.batch</span></span>
+<span>    <span class="fu"><a href="../reference/SpowerBatch.html">SpowerBatch</a></span><span class="op">(</span>n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">60</span>, <span class="fl">90</span><span class="op">)</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="va">prospective.batch</span></span>
 <span><span class="va">prospective.batch</span></span></code></pre></div>
 <pre><code><span><span class="co">## </span></span>
 <span><span class="co">## <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Spower Results</span> <span style="color: #00BBBB;">──────────────────────────────────────────────────────────────</span></span></span>
@@ -559,7 +558,7 @@ across three different sample sizes,
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
 <span><span class="co">##       n  mean sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    30   0.5      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    30   0.5      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.752</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.743</span>, <span style="color: #0000BB;">0.760</span>]</span></span>
@@ -572,7 +571,7 @@ across three different sample sizes,
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
 <span><span class="co">##       n  mean sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    60   0.5      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    60   0.5      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.967</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.963</span>, <span style="color: #0000BB;">0.970</span>]</span></span>
@@ -585,14 +584,14 @@ across three different sample sizes,
 <span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
 <span><span class="co">##       n  mean sig.level power</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>    90   0.5      0.05 <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>    90   0.5      0.05 <span style="color: #BB0000;">NA</span>   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Estimate of power: <span style="color: #0000BB;">0.996</span></span></span>
 <span><span class="co">## 95% Confidence Interval: [<span style="color: #0000BB;">0.995</span>, <span style="color: #0000BB;">0.997</span>]</span></span>
 <span><span class="co">## Execution time (H:M:S): 00:00:03</span></span></code></pre>
 <p>This can further be coerced to a <code>data.frame</code> object if
 there is reason to do so (e.g., for plotting purposes, though see also
-<code><a href="../reference/Spower.html">SpowerCurve()</a></code>).</p>
+<code><a href="../reference/SpowerCurve.html">SpowerCurve()</a></code>).</p>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">prospective.batch</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##    n mean sig.level  power    CI_2.5   CI_97.5</span></span>
@@ -600,11 +599,11 @@ there is reason to do so (e.g., for plotting purposes, though see also
 <span><span class="co">## 2 60  0.5      0.05 0.9669 0.9633937 0.9704063</span></span>
 <span><span class="co">## 3 90  0.5      0.05 0.9963 0.9951100 0.9974900</span></span></code></pre>
 <p>Similarly, if the were related to a priori analyses for sample size
-planning then the inputs to <code><a href="../reference/Spower.html">SpowerBatch()</a></code> would be modified
+planning then the inputs to <code><a href="../reference/SpowerBatch.html">SpowerBatch()</a></code> would be modified
 to set <code>n</code> to the missing quantity.</p>
 <div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">apriori.batch</span> <span class="op">&lt;-</span> <span class="fu">p_single.t</span><span class="op">(</span>mean<span class="op">=</span><span class="fl">.5</span>, n<span class="op">=</span><span class="cn">NA</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>    <span class="fu"><a href="../reference/Spower.html">SpowerBatch</a></span><span class="op">(</span>power<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">.7</span>, <span class="fl">.8</span>, <span class="fl">.9</span><span class="op">)</span>, interval<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">200</span><span class="op">)</span><span class="op">)</span> </span>
+<span>    <span class="fu"><a href="../reference/SpowerBatch.html">SpowerBatch</a></span><span class="op">(</span>power<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">.7</span>, <span class="fl">.8</span>, <span class="fl">.9</span><span class="op">)</span>, interval<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">200</span><span class="op">)</span><span class="op">)</span> </span>
 <span><span class="va">apriori.batch</span></span></code></pre></div>
 <pre><code><span><span class="co">## </span></span>
 <span><span class="co">## <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Spower Results</span> <span style="color: #00BBBB;">──────────────────────────────────────────────────────────────</span></span></span>
@@ -658,8 +657,8 @@ to set <code>n</code> to the missing quantity.</p>
 <p>Often times researchers wish to visualize the results of power
 analyses in the form of graphical representations. <code>Spower</code>
 supports various types of visualizations through the function
-<code><a href="../reference/Spower.html">SpowerCurve()</a></code>, which creates power curve plots of
-previously obtained results (e.g., via <code><a href="../reference/Spower.html">SpowerBatch()</a></code>) or
+<code><a href="../reference/SpowerCurve.html">SpowerCurve()</a></code>, which creates power curve plots of
+previously obtained results (e.g., via <code><a href="../reference/SpowerBatch.html">SpowerBatch()</a></code>) or
 for to-be-explored inputs. Importantly, each graphic contains estimates
 of the Monte Carlo sampling uncertainty to deter over-interpretation of
 any resulting point-estimates.</p>
@@ -669,22 +668,22 @@ for the running single-sample
 test across four different sample sizes,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>30</mn><mo>,</mo><mn>60</mn><mo>,</mo><mn>90</mn><mo>,</mo><mn>120</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">N=[30,60,90,120]</annotation></semantics></math>.
 To do this requires passing the simulation experiment and varying
-information to the function <code><a href="../reference/Spower.html">SpowerCurve()</a></code>, which fills in
+information to the function <code><a href="../reference/SpowerCurve.html">SpowerCurve()</a></code>, which fills in
 the variable information to the supplied simulation experiment and plots
 the resulting output.</p>
 <div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">p_single.t</span><span class="op">(</span>mean<span class="op">=</span><span class="fl">.5</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>    <span class="fu"><a href="../reference/Spower.html">SpowerCurve</a></span><span class="op">(</span>n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">60</span>, <span class="fl">90</span>, <span class="fl">120</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span>    <span class="fu"><a href="../reference/SpowerCurve.html">SpowerCurve</a></span><span class="op">(</span>n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">60</span>, <span class="fl">90</span>, <span class="fl">120</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="SpowerIntro_files/figure-html/unnamed-chunk-31-1.png" class="r-plt" alt="" width="700"></p>
 <p>Alternatively, were the above information already evaluated using
-<code><a href="../reference/Spower.html">SpowerBatch()</a></code> then this <code>batch</code> object could be
-passed directly to <code><a href="../reference/Spower.html">SpowerCurve()</a></code>’s argument
+<code><a href="../reference/SpowerBatch.html">SpowerBatch()</a></code> then this <code>batch</code> object could be
+passed directly to <code><a href="../reference/SpowerCurve.html">SpowerCurve()</a></code>’s argument
 <code>batch</code>, thereby avoiding the need to re-evaluate the
 simulation experiments.</p>
 <div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># pass previous SpowerBatch() object</span></span>
-<span><span class="fu"><a href="../reference/Spower.html">SpowerCurve</a></span><span class="op">(</span>batch<span class="op">=</span><span class="va">batch</span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="../reference/Spower.html">SpowerCurve()</a></code> will accept as many arguments as exists in
+<span><span class="fu"><a href="../reference/SpowerCurve.html">SpowerCurve</a></span><span class="op">(</span>batch<span class="op">=</span><span class="va">batch</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="../reference/SpowerCurve.html">SpowerCurve()</a></code> will accept as many arguments as exists in
 the supplied simulation experiment definition, however it will only
 provide aesthetic mappings for the first three variable input
 specifications as anything past this becomes more difficult to display
@@ -696,16 +695,16 @@ while the second is mapped to the default colour aesthetic in
 <code>ggplot2</code>.</p>
 <div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">p_single.t</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>    <span class="fu"><a href="../reference/Spower.html">SpowerCurve</a></span><span class="op">(</span>n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">60</span>, <span class="fl">90</span>, <span class="fl">120</span><span class="op">)</span>, mean<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">.2</span>, <span class="fl">.5</span>, <span class="fl">.8</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span>    <span class="fu"><a href="../reference/SpowerCurve.html">SpowerCurve</a></span><span class="op">(</span>n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">60</span>, <span class="fl">90</span>, <span class="fl">120</span><span class="op">)</span>, mean<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">.2</span>, <span class="fl">.5</span>, <span class="fl">.8</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="SpowerIntro_files/figure-html/unnamed-chunk-35-1.png" class="r-plt" alt="" width="700"></p>
-<p>Finally, the function <code><a href="../reference/Spower.html">SpowerCurve()</a></code> currently supports
+<p>Finally, the function <code><a href="../reference/SpowerCurve.html">SpowerCurve()</a></code> currently supports
 up to three argument variations, where the third variable is treated as
 a facet. Should other plots be require then this will fall on the user
-to customize with <code><a href="../reference/Spower.html">SpowerBatch()</a></code> as the types of
+to customize with <code><a href="../reference/SpowerBatch.html">SpowerBatch()</a></code> as the types of
 visualizations past three variables can become convoluted.</p>
 <div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">p_single.t</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>    <span class="fu"><a href="../reference/Spower.html">SpowerCurve</a></span><span class="op">(</span>n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">60</span>, <span class="fl">90</span>, <span class="fl">120</span><span class="op">)</span>, mean<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">.2</span>, <span class="fl">.5</span>, <span class="fl">.8</span><span class="op">)</span>, mu<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">.1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span>    <span class="fu"><a href="../reference/SpowerCurve.html">SpowerCurve</a></span><span class="op">(</span>n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">60</span>, <span class="fl">90</span>, <span class="fl">120</span><span class="op">)</span>, mean<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">.2</span>, <span class="fl">.5</span>, <span class="fl">.8</span><span class="op">)</span>, mu<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">.1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="SpowerIntro_files/figure-html/unnamed-chunk-37-1.png" class="r-plt" alt="" width="700"></p>
 </div>
 </div>

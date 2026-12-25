@@ -1,4 +1,4 @@
-# *Spower*: Power Analyses using Monte Carlo Simulations ![](inst/sticker/S.png)
+# *Spower*: Power Analyses using Monte Carlo Simulations
 
 *Spower* Provides a general purpose simulation-based power analysis API
 for routine and customized simulation experimental designs. The package
@@ -13,7 +13,7 @@ various other parametric and non-parametric power analysis applications
 way of Bayes factors or posterior probability evaluations. Additional
 functions for building empirical power curves, reanalyzing simulation
 information, and for increasing the precision of the resulting power
-estimates are also included, each of which utilize similar API
+estimates are also included, each of which utilizes similar API
 structures. For further details see the associated publication in
 Chalmers (2025).
 
@@ -44,7 +44,7 @@ criteria that return `logical` indicators or posterior probabilities),
 and the use of either
 [`Spower()`](https://philchalmers.github.io/Spower/reference/Spower.md)
 or
-[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/Spower.md)
+[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/SpowerCurve.md)
 to perform the desired prospective/post-hoc, a priori, sensitivity,
 compromise, or criterion power analysis.
 
@@ -89,19 +89,19 @@ p_t.test(n=100, d=0.5) |> Spower()
 ## Execution time (H:M:S): 00:00:02
 ```
 
-Alternatively, for a priori and sensitive analyses, the respective input
-to the simulation function must be set to `NA`, while within
+Alternatively, for a priori and sensitivity analyses, the respective
+input to the simulation function must be set to `NA`, while within
 [`Spower()`](https://philchalmers.github.io/Spower/reference/Spower.md)
 the target power rate must be included along with a suitable search
 `interval` range. Below the target power is set to $`1-\beta = .95`$,
-while the associated $`n`$ is suspected to lay somewhere within the
+while the associated $`n`$ is suspected to lie somewhere within the
 boundary $`[50,300]`$.
 
 ``` r
 
 set.seed(01123581321)
 
-# estimate the require n value to achieve a power of 1 - beta = .95 
+# estimate the required n value to achieve a power of 1 - beta = .95 
 p_t.test(n=NA, d=0.5) |> Spower(power=.95, interval=c(50, 300))
 
 ## Iter: 56; Median = 101; E(f(x)) = 0.00; Total.reps = 11000; k.tol = 2; Pred = 103.4
@@ -140,16 +140,16 @@ documentation](https://philchalmers.github.io/Spower/).
 
 To generate suitable power-curves for any given simulation or power
 analysis criteria, the simulation experiment can be passed to
-[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/Spower.md)
+[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/SpowerCurve.md)
 (or to
-[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/Spower.md)
+[`SpowerBatch()`](https://philchalmers.github.io/Spower/reference/SpowerBatch.md)
 first, and then to
-[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/Spower.md)).
+[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/SpowerCurve.md)).
 This function contains a similar specification structure to
 [`Spower()`](https://philchalmers.github.io/Spower/reference/Spower.md),
 however differs in that the arguments to vary are explicitly passed as
 named vectors to
-[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/Spower.md).
+[`SpowerCurve()`](https://philchalmers.github.io/Spower/reference/SpowerCurve.md).
 Below is an example varying sample size (`n`), while the next example
 varies both `n` and the effect size `d`.
 
@@ -159,22 +159,29 @@ set.seed(8675309) # Jenny Jenny
 p_t.test(d=0.2) |> SpowerCurve(n=seq(50, 550, by=100))
 ```
 
-![](reference/figures/README-unnamed-chunk-4-1.png)
+![Power curve for a t-test with d = 0.2, increasing with the sample
+size](reference/figures/README-unnamed-chunk-4-1.png)
 
 ``` r
 
 p_t.test() |> SpowerCurve(n=seq(50, 350, by=50), d=c(.2, .3, .4, .5))
 ```
 
-![](reference/figures/README-unnamed-chunk-6-1.png)
+![Power curves for t-tests with four effect sizes, increasing with the
+sample size](reference/figures/README-unnamed-chunk-6-1.png)
 
 ## Vignettes
 
 The package currently contains a vignette demonstrating several of the
 examples from the *GPower 3.1* manual, providing simulation-based
-replications of the same analyses, as well other vignettes showing more
-advanced applications of the package (ROPEs, Bayesian power analyses,
-precision criterion, Type S/M errors, etc).
+replications of the same analyses, as well as other vignettes showing
+more advanced applications of the package (ROPEs, Bayesian power
+analyses, precision criterion, Type S/M errors, etc).
+
+## Citation
+
+If you use *Spower* in your work please cite the associated publication,
+which is available via `citation("Spower")`.
 
 ## Getting Help or Reporting an Issue
 
@@ -194,7 +201,7 @@ p_yourSimulation()
 # returns a posterior probability, P(H1|D)
 pp_yourSimulation()
 
-# returns a logical (more complex experiments, perhaps involing ROPEs)
+# returns a logical (more complex experiments, perhaps involving ROPEs)
 l_yourSimulation()
 ```
 

@@ -3,7 +3,7 @@
 independent variables. Focus is on the omnibus behavior of the
 R^2 statistic."><meta property="og:description" content="p-values associated with linear regression model using fixed/random
 independent variables. Focus is on the omnibus behavior of the
-R^2 statistic."></head><body>
+R^2 statistic."><meta property="og:image" content="https://philchalmers.github.io/Spower/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -38,8 +38,7 @@ R^2 statistic."></head><body>
 </nav><div class="container template-reference-topic">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>p-value from global linear regression model simulation</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>p-value from global linear regression model simulation</h1>
       <small class="dont-index">Source: <a href="https://github.com/philchalmers/Spower/blob/main/R/p_lm.R2.R" class="external-link"><code>R/p_lm.R2.R</code></a></small>
       <div class="d-none name"><code>p_lm.R2.Rd</code></div>
     </div>
@@ -161,11 +160,11 @@ factorial design are resampled with replacement for each data set</p></dd>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># 5 fixed IVs, R^2 = .1, sample size of 95</span></span></span>
 <span class="r-in"><span><span class="fu">p_lm.R2</span><span class="op">(</span>n<span class="op">=</span><span class="fl">95</span>, R2<span class="op">=</span><span class="fl">.1</span>, k<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.0006534449</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.03525767</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># random model</span></span></span>
 <span class="r-in"><span><span class="fu">p_lm.R2</span><span class="op">(</span>n<span class="op">=</span><span class="fl">95</span>, R2<span class="op">=</span><span class="fl">.1</span>, k<span class="op">=</span><span class="fl">5</span>, fixed<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6.354751e-06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.0002182259</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># return analysis model</span></span></span>
 <span class="r-in"><span><span class="fu">p_lm.R2</span><span class="op">(</span>n<span class="op">=</span><span class="fl">95</span>, R2<span class="op">=</span><span class="fl">.1</span>, k<span class="op">=</span><span class="fl">5</span>, return_analysis<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></span>
@@ -175,12 +174,12 @@ factorial design are resampled with replacement for each data set</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Coefficients:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)           X1           X2           X3           X4           X5  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    -0.13788      0.25711     -0.12940     -0.01246      0.06777     -0.11106  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    -0.07333      0.30737     -0.15942     -0.06029     -0.02918      0.01076  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># nested test, H0: R2 = .3 for the model with 1 IV</span></span></span>
 <span class="r-in"><span><span class="fu">p_lm.R2</span><span class="op">(</span>n<span class="op">=</span><span class="fl">100</span>, R2<span class="op">=</span><span class="fl">.4</span>, R2_0<span class="op">=</span><span class="fl">.3</span>, k<span class="op">=</span><span class="fl">5</span>, k.R2_0<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6.215593e-06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.006239791</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
