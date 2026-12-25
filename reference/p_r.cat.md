@@ -148,36 +148,36 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # 100 observations, .5 correlation, tetrachoric estimate
 p_r.cat(100, r=.5, tauX=0, tauY=1)
-#> [1] 0.03957586
+#> [1] 0.001078657
 
 # return analysis model
 p_r.cat(100, r=.5, tauX=0, tauY=1, return_analysis=TRUE)
 #> 
-#> Polychoric Correlation, ML est. = 0.7334 (0.1301)
+#> Polychoric Correlation, ML est. = 0.3925 (0.1824)
 #> 
 #>   Row Threshold
 #>   Threshold Std.Err.
-#>       1.175   0.1624
+#>       1.126    0.159
 #> 
 #> 
 #>   Column Threshold
 #>   Threshold Std.Err.
-#>      0.2019   0.1263
+#>    -0.05015   0.1254
 
 # polyserial estimate (Y continuous)
 p_r.cat(50, r=.5, tauX=0)
-#> [1] 1.673788e-09
+#> [1] 0.0003011417
 
 # \donttest{
 
 # score test (null SE simulated once, then cached)
 p_r.cat(100, r=.5, tauX=0, tauY=1, score=TRUE)
-#> [1] 0.02625426
+#> [1] 5.079705e-07
 
 # null SE computed explicitly and supplied
 SE0 <- SE_r.cat(100, rho=0, tauX=0, tauY=1)
 p_r.cat(100, r=.5, tauX=0, tauY=1, score=TRUE, SE.H0=SE0)
-#> [1] 9.033604e-05
+#> [1] 0.002553602
 
 # }
 ```

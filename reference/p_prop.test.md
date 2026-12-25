@@ -115,7 +115,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # one sample, 50 observations, tested against pi = .5 by default
 p_prop.test(50, prop=.65)
-#> [1] 0.03283914
+#> [1] 0.000305864
 
 # return analysis model
 p_prop.test(50, prop=.65, return_analysis = TRUE)
@@ -123,39 +123,39 @@ p_prop.test(50, prop=.65, return_analysis = TRUE)
 #>  Exact binomial test
 #> 
 #> data:  dat[1, 1] and n
-#> number of successes = 28, number of trials = 50, p-value = 0.4799
+#> number of successes = 35, number of trials = 50, p-value = 0.0066
 #> alternative hypothesis: true probability of success is not equal to 0.5
 #> 95 percent confidence interval:
-#>  0.4125441 0.7000928
+#>  0.5539177 0.8213822
 #> sample estimates:
 #> probability of success 
-#>                   0.56 
+#>                    0.7 
 #> 
 
 # specified using h and pi
 h <- pwr::ES.h(.65, .4)
 p_prop.test(50, h=h, pi=.4)
-#> [1] 7.270194e-06
+#> [1] 0.01330511
 p_prop.test(50, h=-h, pi=.65)
-#> [1] 9.442858e-06
+#> [1] 0.0009689401
 
 # two-sample test
 p_prop.test(50, prop=c(.5, .65))
-#> [1] 0.01586133
+#> [1] 0.1530419
 
 # two-sample test, unequal ns
 p_prop.test(50, prop=c(.5, .65), n.ratios = c(1,2))
-#> [1] 5.980386e-05
+#> [1] 0.2342492
 
 # three-sample test, group2 twice as large as others
 p_prop.test(50, prop=c(.5, .65, .7), n.ratios=c(1,2,1))
-#> [1] 0.072382
+#> [1] 0.0002034684
 
 # Fisher exact test
 p_prop.test(50, prop=c(.5, .65), exact=TRUE)
-#> [1] 0.1608627
+#> [1] 0.6820457
 p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
-#> [1] 0.252893
+#> [1] 0.1124325
 
 # \donttest{
     # compare simulated results to pwr package
@@ -186,8 +186,8 @@ p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    60   0.4      0.05 NA   
 #> 
-#> Estimate of power: 0.350
-#> 95% Confidence Interval: [0.341, 0.360]
+#> Estimate of power: 0.340
+#> 95% Confidence Interval: [0.331, 0.349]
 #> Execution time (H:M:S): 00:00:02
     Spower(p_prop.test(n=60, prop=.5, pi=.4))
 #> 
@@ -200,8 +200,8 @@ p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #>   <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1    60   0.5   0.4      0.05 NA   
 #> 
-#> Estimate of power: 0.347
-#> 95% Confidence Interval: [0.337, 0.356]
+#> Estimate of power: 0.357
+#> 95% Confidence Interval: [0.348, 0.366]
 #> Execution time (H:M:S): 00:00:02
 
     # compare with switched null
@@ -216,8 +216,8 @@ p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #>   <dbl> <dbl>     <dbl> <lgl>
 #> 1    60   0.5      0.05 NA   
 #> 
-#> Estimate of power: 0.262
-#> 95% Confidence Interval: [0.253, 0.270]
+#> Estimate of power: 0.250
+#> 95% Confidence Interval: [0.241, 0.258]
 #> Execution time (H:M:S): 00:00:02
     Spower(p_prop.test(n=60, prop=.4, pi=.5))
 #> 
@@ -230,8 +230,8 @@ p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #>   <dbl> <dbl> <dbl>     <dbl> <lgl>
 #> 1    60   0.4   0.5      0.05 NA   
 #> 
-#> Estimate of power: 0.262
-#> 95% Confidence Interval: [0.254, 0.271]
+#> Estimate of power: 0.250
+#> 95% Confidence Interval: [0.241, 0.258]
 #> Execution time (H:M:S): 00:00:02
 
     # two-sample test, one-tailed
@@ -261,8 +261,8 @@ p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #>   <dbl> <chr>       <lgl>       <dbl> <lgl>
 #> 1    80 greater     FALSE        0.05 NA   
 #> 
-#> Estimate of power: 0.695
-#> 95% Confidence Interval: [0.685, 0.704]
+#> Estimate of power: 0.696
+#> 95% Confidence Interval: [0.687, 0.705]
 #> Execution time (H:M:S): 00:00:02
 
     # same as above, but with continuity correction (default)
@@ -278,7 +278,7 @@ p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #>   <dbl> <chr>           <dbl> <lgl>
 #> 1    80 greater          0.05 NA   
 #> 
-#> Estimate of power: 0.642
+#> Estimate of power: 0.643
 #> 95% Confidence Interval: [0.633, 0.652]
 #> Execution time (H:M:S): 00:00:02
 
@@ -294,8 +294,8 @@ p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #>   <dbl>     <dbl> <lgl>
 #> 1    50      0.05 NA   
 #> 
-#> Estimate of power: 0.800
-#> 95% Confidence Interval: [0.792, 0.808]
+#> Estimate of power: 0.803
+#> 95% Confidence Interval: [0.795, 0.811]
 #> Execution time (H:M:S): 00:00:02
 
 # }

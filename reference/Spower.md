@@ -623,10 +623,10 @@ summary(out)   # extra information
 #> [1] 1
 #> 
 #> $date_completed
-#> [1] Fri Dec 25 04:05:17 2026
+#> [1] Fri Dec 25 04:43:08 2026
 #> 
 #> $total_elapsed_time
-#> [1] 1.94s
+#> [1] 1.93s
 #> 
 #> $fixed_objects
 #> $fixed_objects$sig.level
@@ -642,7 +642,7 @@ summary(out)   # extra information
 #> character(0)
 #> 
 #> $fixed_objects$parent_frame
-#> <environment: 0x55ce2a500a80>
+#> <environment: 0x55bfa8d666a8>
 #> 
 #> 
 #> $SEED_history
@@ -681,7 +681,7 @@ out   # as though it were stored from Spower()
 #> 
 #> Estimate of power: 0.702
 #> 95% Confidence Interval: [0.697, 0.707]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:04
 
 # Same as above, but executed with multiple cores (not run)
 if (FALSE) { # \dontrun{
@@ -709,7 +709,7 @@ summary(out)  # extra information
 #> [1] TRUE
 #> 
 #> $time
-#> [1] 11.93s
+#> [1] 11.85s
 #> 
 #> $iterations
 #> [1] 95
@@ -774,7 +774,7 @@ summary(out.par)
 #> [1] TRUE
 #> 
 #> $time
-#> [1] 14.30s
+#> [1] 14.74s
 #> 
 #> $iterations
 #> [1] 94
@@ -837,7 +837,7 @@ p_t.test(n = interval(2,500), d = .5) |>
 #> 
 #> Estimate of n: 64.2
 #> 95% Confidence Interval: [63.5, 65.0]
-#> Execution time (H:M:S): 00:00:07
+#> Execution time (H:M:S): 00:00:08
 
 # Solve d to get .80 power (sensitivity power analysis)
 p_t.test(n = 50, d = interval(.1, 2)) |> Spower(power=.8)
@@ -853,7 +853,7 @@ p_t.test(n = 50, d = interval(.1, 2)) |> Spower(power=.8)
 #> 
 #> Estimate of d: 0.565
 #> 95% Confidence Interval: [0.562, 0.568]
-#> Execution time (H:M:S): 00:00:10
+#> Execution time (H:M:S): 00:00:09
 pwr::pwr.t.test(n=50, power=.80) # compare
 #> 
 #>      Two-sample t test power calculation 
@@ -882,7 +882,7 @@ p_t.test(n = 50, d = .5) |> Spower(power=.80, sig.level=NA)
 #> 
 #> Estimate of sig.level: 0.102
 #> 95% Confidence Interval: [0.099, 0.104]
-#> Execution time (H:M:S): 00:00:09
+#> Execution time (H:M:S): 00:00:10
 
 # Solve beta/alpha ratio to specific error trade-off constant
 #   (compromise power analysis)
@@ -907,7 +907,7 @@ with(out, (1-power)/sig.level)   # solved ratio
 #> 
 #> Estimate of power (1-beta): 0.738
 #> 95% Confidence Interval: [0.730, 0.747]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:01
 with(out2, (1-power)/sig.level)   # solved ratio
 #> [1] 4
 
@@ -1857,13 +1857,13 @@ build
 #>     super:  <ggproto object: Class Guides, gg> 
 #>  .. @ mapping    : <ggplot2::mapping>List of 4
 #>  .. .. $ x     : language ~.data[["n"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55ce2cf7af28> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55bfa8ebcc30> 
 #>  .. .. $ y     : language ~power
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55ce2cf7af28> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55bfa8ebcc30> 
 #>  .. .. $ colour: language ~.data[["d"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55ce2cf7af28> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55bfa8ebcc30> 
 #>  .. .. $ fill  : language ~.data[["d"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55ce2cf7af28> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55bfa8ebcc30> 
 #>  .. .. - attr(*, "class")= chr [1:2] "uneval" "gg"
 #>  .. @ theme      : <theme>List of 144
 #>  .. .. $ line                            : <ggplot2::element_line>
@@ -2314,7 +2314,7 @@ build
 #>  .. .. $ alt   : chr ""
 #>  .. .. - attr(*, "class")= chr "gg"
 #>  .. @ meta       : list()
-#>  .. @ plot_env   : <environment: 0x55ce2cf7af28> 
+#>  .. @ plot_env   : <environment: 0x55bfa8ebcc30> 
 
 df <- build$plot$data
 head(df)
@@ -2416,6 +2416,29 @@ as.data.frame(nbatch)
 
 # plot the results, but avoid further computations
 SpowerCurve(batch=nbatch)
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
+
+
+##################
+# estimate n at constant power while varying three inputs:
+
+# d (x-axis), alternative (colour), and allocation ratio n2_n1 (facets)
+p_t.test(n=NA) |>
+   SpowerCurve(d=c(.3, .5, .8), alternative=c('two.sided', 'greater'),
+         n2_n1=c(1, 2), power=.80, interval=c(10, 500))
+#> Warning: No method asJSON S3 class: formula
+#> Warning: No method asJSON S3 class: formula
 #> Warning: No method asJSON S3 class: formula
 #> Warning: No method asJSON S3 class: formula
 #> Warning: No method asJSON S3 class: formula
