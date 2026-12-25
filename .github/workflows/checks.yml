@@ -68,6 +68,7 @@ jobs:
       TESTTHAT_PARALLEL: "FALSE"
       TESTTHAT_CPUS: "1"
       TEST_FILE: ${{ matrix.test_file }}
+      NOT_CRAN: "true"
 
     container:
       image: ghcr.io/philchalmers/container-spower:latest

@@ -2,6 +2,10 @@ context('Spower')
 
 expect_class <- function(x, class) expect_true(inherits(x, class))
 
+# Results are compared with theoretical values, or with the stored p-values, rather
+# than with values from one seed because SimDesign versions differ in how the seed
+# is used (e.g., 2.30 introduced one random number stream per replication)
+
 test_that('Spower', {
 
 	skip_on_cran()
@@ -11,9 +15,9 @@ test_that('Spower', {
 	set.seed(1234)
 	out1 <- Spower(p_t.test(n = 50, d = .5), replications=10, verbose=FALSE)
 	expect_class(out1, 'Spower')
-	expect_equal(out1$power, .6)
+	expect_equal(out1$power, mean(SimResults(out1)$V1 < .05))
 	outu <- update(out1, sig.level = .10)
-	expect_equal(outu$power, .6)
+	expect_equal(outu$power, mean(SimResults(out1)$V1 < .10))
 
 	# selection test
 	ind.t.test <- function(n, d){
@@ -32,19 +36,20 @@ test_that('Spower', {
 	out2 <- Spower(p_t.test(n = NA, d = .5), power=.5, interval=c(10, 100),
 				   maxiter = 40, verbose=FALSE)
 	expect_class(out2, 'Spower')
-	expect_equal(out2$n, 31.76245, tolerance=.01)
+	expect_equal(out2$n, 31.72, tolerance=.15)  # power.t.test()
 	expect_error(update(out2, sig.level=.10), 'only supports')
 
 	set.seed(42)
 	out <- Spower(p_t.test(n = 50, d = .5), beta_alpha = 2,
 				  verbose=FALSE, replications=1000)
 	expect_class(out, 'Spower')
-	expect_equal(out$power, 0.7860665, tolerance=.01)
-	expect_equal(out$sig.level,  0.1069668, tolerance=.01)
+	# solutions from power.t.test()
+	expect_equal(out$power, .799, tolerance=.05)
+	expect_equal(out$sig.level, .100, tolerance=.2)
 
 	out2 <- update(out, beta_alpha=4)
-	expect_equal(out2$power, 0.720999, tolerance=.01)
-	expect_equal(out2$sig.level, 0.06975025, tolerance=.01)
+	expect_equal(out2$power, .738, tolerance=.05)
+	expect_equal(out2$sig.level, .0655, tolerance=.2)
 	CI <- attr(out2, 'extra_info')$power.CI
 	expect_equal(unname(CI[1, ]), out2$power + qnorm(c(.025, .975)) *
 				 	sqrt(out2$power * (1 - out2$power) / out2$REPLICATIONS))
@@ -64,7 +69,7 @@ test_that('Spower', {
 		Spower(power=.90, sig.level=NA, verbose=FALSE, maxiter = 40)
 	expect_class(out, 'Spower')
 	expect_equal(out$power, .9, tolerance=.01)
-	expect_equal(out$sig.level, .224, tolerance=.01)
+	expect_equal(out$sig.level, .226, tolerance=.15)
 
 
 	# same, but in parallel
@@ -72,25 +77,25 @@ test_that('Spower', {
 	out1 <- Spower(p_t.test(n = 50, d = .5), replications=10, verbose=FALSE,
 				   parallel=TRUE, ncores=2)
 	expect_class(out1, 'Spower')
-	expect_equal(out1$power, .7)
+	expect_equal(out1$power, mean(SimResults(out1)$V1 < .05))
 	outu <- update(out1, sig.level = .10)
-	expect_equal(outu$power, 1)
+	expect_equal(outu$power, mean(SimResults(out1)$V1 < .10))
 
 	set.seed(4321)
 	out2 <- Spower(p_t.test(n = NA, d = .5), power=.5, interval=c(10, 100),
 				   maxiter = 40, verbose=FALSE,  parallel=TRUE, ncores=2)
-	expect_equal(out2$n, 30.87743, tolerance=.01)
+	expect_equal(out2$n, 31.72, tolerance=.15)
 
 	set.seed(42)
 	out <- Spower(p_t.test(n = 50, d = .5), beta_alpha = 2,
 				  verbose=FALSE, replications=1000,
 				  parallel=TRUE, ncores=2)
-	expect_equal(out$power, 0.7936682, tolerance=.01)
-	expect_equal(out$sig.level, 0.1031659, tolerance=.01)
+	expect_equal(out$power, .799, tolerance=.05)
+	expect_equal(out$sig.level, .100, tolerance=.2)
 
 	out2 <- update(out, beta_alpha=4)
-	expect_equal(out2$power, 0.7291201, tolerance=.01)
-	expect_equal(out2$sig.level, 0.06771998, tolerance=.01)
+	expect_equal(out2$power, .738, tolerance=.05)
+	expect_equal(out2$sig.level, .0655, tolerance=.2)
 
 
 })
@@ -109,16 +114,21 @@ test_that('multi', {
 	p_my_t.test(n=100, d=.2) |>
 		Spower(replications=100, verbose=FALSE) -> sim
 	expect_class(sim, 'Spower')
-	expect_equal(sim$power.welch, .31)
+	p <- SimResults(sim)$welch
+	expect_equal(sim$power.welch, mean(p < .05))
+	expect_equal(sim$power.welch, .291, tolerance=.5)  # power.t.test()
 	new_sim <- update(sim, sig.level=.01)
-	expect_equal(new_sim$power.welch, .1)
+	pw <- mean(p < .01)
+	expect_equal(new_sim$power.welch, pw)
 	# CI level governed by predCI, not sig.level
 	CI <- attr(new_sim, 'extra_info')$power.CI
 	expect_equal(colnames(CI), c('CI_2.5', 'CI_97.5'))
 	expect_equal(unname(CI['power.welch', ]),
-				 .1 + qnorm(c(.025, .975)) * sqrt(.1 * .9 / 100))
+				 pw + qnorm(c(.025, .975)) * sqrt(pw * (1 - pw) / 100))
 	new_sim2 <- update(sim, beta_alpha=4)
-	expect_equal(new_sim2$power, .494, tolerance=1e-2)
+	# beta/alpha ratio holds at the solution, up to the discreteness of the p-values
+	expect_equal((1 - new_sim2$power) / new_sim2$sig.level, 4, tolerance=.15)
+	expect_equal(new_sim2$power, .466, tolerance=.35)
 
 })
 
@@ -129,12 +139,12 @@ test_that('rerun', {
 	set.seed(1234321)
 	out <- p_t.test(n = 50, d = .5) |> Spower(replications=100, verbose=FALSE,
 											  beta_alpha = 4)
-	expect_equal(out$power, 0.7200097, tol=1e-2)
+	expect_equal(out$power, .738, tolerance=.2)
 	p_t.test(n = 50, d = .5) |>
 		Spower(replications=100, lastSpower=out,
 			   verbose=FALSE, beta_alpha = 4) -> out2
 	expect_equal(out2$REPLICATIONS, 200)
-	expect_equal(out2$power, 0.7241105, tol=1e-2)
+	expect_equal(out2$power, .738, tolerance=.15)
 
 
 	set.seed(90210)
@@ -142,16 +152,21 @@ test_that('rerun', {
 	p_t.test(n = 50, d = .5) |>
 		Spower(replications=100, lastSpower=out, verbose=FALSE) -> out2
 	expect_equal(out2$REPLICATIONS, 200)
-	expect_equal(attr(out2, 'extra_info')$SEED_history, c(1471380155, 1411519934))
+	SEEDS <- attr(out2, 'extra_info')$SEED_history
+	expect_equal(SEEDS[2], out$SEED)
+	expect_true(length(SEEDS) == 2L && SEEDS[1] != SEEDS[2])
 
 	out <- p_t.test(n = NA, d = .5) |> Spower(power=.8, interval=c(10, 100), verbose=FALSE)
-	expect_equal(out$n, 64.07, tolerance=1e-4)
-	expect_equal(unname(summary(out)$predCIs_root), c(63.20891, 64.92587), tolerance=1e-4)
+	expect_equal(out$n, 63.77, tolerance=.05)  # power.t.test()
+	CI <- unname(summary(out)$predCIs_root)
+	expect_true(CI[1] < out$n && out$n < CI[2])
+	expect_equal(CI, c(63.77, 63.77), tolerance=.1)
 
 	p_t.test(n = NA, d = .5) |>
 		Spower(power=.8, interval=c(10, 100), lastSpower=out, maxiter=150, verbose=FALSE) -> out2
-	expect_equal(out2$n, 64.11988, tolerance=1e-2)
-	expect_equal(unname(summary(out2)$predCIs_root), c(63.23396, 64.98873), tolerance=1e-4)
+	expect_equal(out2$n, 63.77, tolerance=.05)
+	CI <- unname(summary(out2)$predCIs_root)
+	expect_true(CI[1] < out2$n && out2$n < CI[2])
 
 	# multi
 	p_my_t.test <- function(n, d){
@@ -167,9 +182,9 @@ test_that('rerun', {
 		Spower(replications=100, verbose=FALSE)
 	p_my_t.test(n = 30, d = .5) |>
 		Spower(replications=900, lastSpower=out, verbose=FALSE) -> out2
-	expect_equal(c(out2$power.welch, out2$power.ind), c(.494, .497))
+	expect_equal(c(out2$power.welch, out2$power.ind), c(.478, .478), tolerance=.12)
 	expect_equal(out2$REPLICATIONS, 1000)
-	expect_equal(attr(out2, 'extra_info')$SEED_history, c(1500916448, 1842577306))
+	expect_equal(attr(out2, 'extra_info')$SEED_history[2], out$SEED)
 
 
 })
@@ -252,45 +267,45 @@ test_that('scope', {
 	set.seed(1234)
 	out <- Spower(p_my_t.test(n = NA, d = .5), power=.8,
 				  interval=c(2,500), maxiter=40, verbose=FALSE)
-	expect_equal(out$n, 66.2, tolerance=.01)
+	expect_equal(out$n, 65.2, tolerance=.1)
 
 	out2 <- Spower(p_my_t.test(n = 100, d = .5),
 				   replications=1000, verbose=FALSE)
-	expect_equal(out2$power, 0.928, tolerance=.01)
+	expect_power(out2, .931)  # from 40000 replications
 
 	# in parallel
 	set.seed(1234)
 	out <- Spower(p_my_t.test(n = NA, d = .5), power=.8,
 				  interval=c(2,500), maxiter=40, verbose=FALSE,
 				  parallel=TRUE, ncores = 2)
-	expect_equal(out$n, 68.53, tolerance=.01)
+	expect_equal(out$n, 65.2, tolerance=.1)
 
 	out2 <- Spower(p_my_t.test(n = 100, d = .5),
 				   verbose=FALSE, replications=1000,
 				   parallel=TRUE, ncores = 2)
-	expect_equal(out2$power, 0.936, tolerance=.01)
+	expect_power(out2, .931)
 
 	# with assigned defaults
 	set.seed(1234)
 	out <- Spower(p_my_t.test.defaults(n=NA), power=.8,
 				  interval=c(2,500), maxiter=40, verbose=FALSE)
-	expect_equal(out$n, 66.2, tolerance=.01)
+	expect_equal(out$n, 65.2, tolerance=.1)
 
 	out2 <- Spower(p_my_t.test.defaults(),
 				   replications=1000, verbose=FALSE)
-	expect_equal(out2$power, 0.491, tolerance=.01)
+	expect_power(out2, .484)
 
 	# in parallel
 	set.seed(1234)
 	out <- Spower(p_my_t.test(n = NA, d = .5), power=.8,
 				  interval=c(2,500), maxiter=40, verbose=FALSE,
 				  parallel=TRUE, ncores = 2)
-	expect_equal(out$n, 68.53, tolerance=.01)
+	expect_equal(out$n, 65.2, tolerance=.1)
 
 	out2 <- Spower(p_my_t.test(n = 100, d = .5),
 				   verbose=FALSE, replications=1000,
 				   parallel=TRUE, ncores = 2)
-	expect_equal(out2$power, 0.934, tolerance=.01)
+	expect_power(out2, .931)
 
 	# constants
 	set.seed(4321)
@@ -298,25 +313,25 @@ test_that('scope', {
 	n2_n1 <- 51/n
 	p_2r(n=n, r.ab=.75, r.ab2=.88, n2_n1=n2_n1) |>
 		Spower(replications=100, verbose=FALSE) -> out
-	expect_equal(out$power, .72)
+	expect_power(out, .72)
 	p_2r(n=n, r.ab=.75, r.ab2=.88, n2_n1=n2_n1) |>
 		Spower(replications=100, verbose=FALSE,
 			   parallel=TRUE, ncores=2) -> out2
-	expect_equal(out2$power, 0.78)
+	expect_power(out2, .72)
 
 	# conflicting constants
-	set.seed(123)
 	PI <- pi <- .65
 	g <- .15
 	p <- PI + g
+	set.seed(123)
 	p_prop.test(n=20, prop=p, pi=PI, alternative='greater') |>
-		Spower(replications=10, verbose=FALSE) -> out
-	expect_equal(out$power, .6)
+		Spower(replications=100, verbose=FALSE) -> out
 
-	# global pi
+	# user-defined pi is found instead of base::pi
+	set.seed(123)
 	p_prop.test(n=20, prop=p, pi=pi, alternative='greater') |>
-		Spower(replications=10, verbose=FALSE) -> out2
-	expect_equal(out2$power, .2)
+		Spower(replications=100, verbose=FALSE) -> out2
+	expect_equal(out2$power, out$power)
 
 	# two-sample Fisher exact test
 	set.seed(1)
