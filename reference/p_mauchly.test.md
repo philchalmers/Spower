@@ -116,6 +116,6 @@ p_mauchly.test(100, sigma=sigma.H0)
 #> 
 #> Estimate of power: 0.050
 #> 95% Confidence Interval: [0.046, 0.055]
-#> Execution time (H:M:S): 00:00:07
+#> Execution time (H:M:S): 00:00:06
 # }
 ```

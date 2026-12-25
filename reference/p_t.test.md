@@ -222,7 +222,7 @@ p_t.test(n=50, d=0.5, return_analysis=TRUE)
 #> 
 #> Estimate of power: 0.460
 #> 95% Confidence Interval: [0.450, 0.470]
-#> Execution time (H:M:S): 00:00:01
+#> Execution time (H:M:S): 00:00:02
 
   pwr::pwr.t.test(d=0.3, power=0.80, type="two.sample",
                   alternative="greater")
@@ -251,7 +251,7 @@ p_t.test(n=50, d=0.5, return_analysis=TRUE)
 #> 
 #> Estimate of n: 139.4
 #> 95% Confidence Interval: [136.2, 142.3]
-#> Execution time (H:M:S): 00:00:29
+#> Execution time (H:M:S): 00:00:28
 
 # }
 
