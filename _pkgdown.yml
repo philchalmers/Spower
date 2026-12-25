@@ -2,3 +2,45 @@ url: https://philchalmers.github.io/Spower/
 template:
   bootstrap: 5
 
+reference:
+- title: Power analyses
+  desc: Estimate power, or solve a missing input, for any simulation experiment
+  contents:
+  - Spower
+  - starts_with("Spower")
+  - update.Spower
+  - getLastSpower
+- title: Means
+  contents:
+  - p_t.test
+  - p_anova.test
+  - p_wilcox.test
+  - p_kruskal.test
+- title: Correlations
+  contents:
+  - p_r
+  - p_2r
+  - p_r.cat
+- title: Regression and mediation
+  contents:
+  - p_slr
+  - p_lm.R2
+  - p_glm
+  - p_mediation
+- title: Proportions and contingency tables
+  contents:
+  - p_prop.test
+  - p_mcnemar.test
+  - p_chisq.test
+- title: Variances and distributions
+  contents:
+  - p_var.test
+  - p_scale
+  - p_mauchly.test
+  - p_ks.test
+  - p_shapiro.test
+- title: Confidence interval helpers
+  desc: For experiments that return TRUE/FALSE instead of a p-value
+  contents:
+  - is.outside_CI
+  - is.CI_within

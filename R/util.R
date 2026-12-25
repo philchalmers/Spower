@@ -176,10 +176,31 @@ parent_env_fun <- function(level=2){
 	ret
 }
 
-clip_CI <- function(CI){
-	CI[CI > 1] <- 1
-	CI[CI < 0] <- 0
-	CI
+# Wilson confidence interval for an estimated rate
+wilson_CI <- function(p, n, level = .95){
+	z <- qnorm(1 - (1 - level)/2)
+	centre <- (p + z^2/(2*n)) / (1 + z^2/n)
+	width <- z * sqrt(p*(1-p)/n + z^2/(4*n^2)) / (1 + z^2/n)
+	pmin(pmax(centre + c(-1, 1) * width, 0), 1)
+}
+
+# power, sig.level, and predCI must be single values between 0 and 1
+check_rate <- function(x, allow.NA = TRUE){
+	nm <- deparse(substitute(x))
+	ok <- length(x) == 1L &&
+		((allow.NA && is.na(x)) || (is.numeric(x) && !is.na(x) && x > 0 && x < 1))
+	if(!ok) stop(sprintf('%s must be a single value between 0 and 1 (e.g., %s)', nm,
+						 c(power='.80', sig.level='.05', predCI='.95')[[nm]]), call.=FALSE)
+	invisible(NULL)
+}
+
+# print cli output via cat()
+cat_cli <- function(expr) cat(cli::cli_format_method(expr), sep='\n')
+
+format_time <- function(seconds){
+	seconds <- as.integer(seconds)
+	sprintf('%02d:%02d:%02d', seconds %/% 3600L, (seconds %% 3600L) %/% 60L,
+			seconds %% 60L)
 }
 
 

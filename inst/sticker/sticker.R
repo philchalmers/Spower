@@ -12,7 +12,7 @@ library(ggplot2)
 dd <- data.frame(ds, ps, se.l=ps-3*se, se.u=ps+3*se)
 ggplot(dd, aes(ds, ps)) +
 	geom_ribbon(aes(ymin=se.l, ymax=se.u), fill='grey70') +
-	geom_point() + geom_line() +
+	geom_line(colour='#FDE725') + geom_point(colour='#FDE725') +
 	xlab("") + ylab("") + #ggtitle("Power") +
 	#theme(plot.title = element_text(hjust = 0.5)) +
 	theme_void() + theme_transparent() -> gg

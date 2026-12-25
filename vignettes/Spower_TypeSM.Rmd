@@ -1,7 +1,7 @@
 ---
 title: "Conditional Power Analyses via Type M and Type S errors"
 author: Phil Chalmers
-date: "`r format(Sys.time(), '%B %d, %Y')`"
+date: "December 10, 2026"
 output: 
   bookdown::html_document2:
     base_format: rmarkdown::html_vignette
@@ -326,9 +326,9 @@ In contrast then, I would recommend using precision-based power planning
 over focusing explicitly on Type M errors when power planning as this
 seems more natural, where obtaining greater precision in the target estimates
 will necessarily decrease the number of Type M error in both the "extreme"
-and "underwhelming" sense of the effect size estimates (the ladder of
+and "underwhelming" sense of the effect size estimates (the latter of
 which Type M errors do not address as they do not focus on non-significant results
-by definition). More importantly, precis |> ion criteria are framed in the
+by definition). More importantly, precision criteria are framed in the
 metric of the parameters relevant to the data analyst rather than on 
 a metricless effect size ratio, which in general should be more natural to specify.
 

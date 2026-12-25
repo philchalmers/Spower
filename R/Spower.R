@@ -80,17 +80,6 @@
 #'   simulation can, however, be
 #'   extracted from the \code{\link[SimDesign]{SimResults}} function.
 #'
-#' For \code{\link{SpowerCurve}} and \code{\link{SpowerBatch}},
-#' first expression input must be identical to \code{...} in
-#' \code{\link{Spower}}, while the remaining named inputs must match
-#' the arguments to this expression to indicate which variables should
-#' be modified in the resulting power curves. Providing \code{NA} values
-#' is also supported to solve the missing component.  Note that only the
-#' first three named arguments in \code{\link{SpowerCurve}} will be plotted
-#' using the x-y, colour, and facet wrap aesthetics, respectively. However,
-#' if necessary the data can be extracted for further visualizations via
-#' \code{\link[ggplot2]{ggplot_build}} to provide more customized control
-#'
 #' @param power power level to use. If set to \code{NA} (default)
 #'   then the empirical power  will be estimated given the fixed \code{...}
 #'   inputs (e.g., for prospective/post-hoc power analysis). For
@@ -183,6 +172,12 @@
 #'   defined using the \code{mirai} package by default
 #'   (see \code{\link[SimDesign]{runSimulation}} for details).
 #'
+#'   Setting up the cluster and communicating with it takes a few
+#'   seconds. Hence, parallel computing is only faster when the serial version
+#'   takes noticeably longer than this (e.g., slower experiments, or many
+#'   more replications than the default), and can be slower for fast experiments
+#'   such as \code{\link{p_t.test}}
+#'
 #   Note that
 #   the defined cluster object will be made globally available via
 #   \code{\link{SpowerCluster}} so that the cluster definition can be reused
@@ -198,7 +193,8 @@
 #'   \code{\link[SimDesign]{runSimulation}} or \code{\link[SimDesign]{SimSolve}}
 #'
 #' @param predCI predicting confidence interval level
-#'   (see \code{\link[SimDesign]{SimSolve}})
+#'   (see \code{\link[SimDesign]{SimSolve}}). When power is estimated this is the
+#'   level of the Wilson confidence interval for the power rate
 #'
 #' @param predCI.tol predicting confidence interval consistency tolerance
 #'    for stochastic root solver convergence
@@ -223,6 +219,7 @@
 #' @author Phil Chalmers \email{rphilip.chalmers@@gmail.com}
 #'
 #' @seealso \code{\link{update}}, \code{\link{SpowerCurve}},
+#'   \code{\link{SpowerBatch}},
 #'   \code{\link{getLastSpower}}, \code{\link{is.CI_within}},
 #'   \code{\link{is.outside_CI}}
 #'
@@ -481,6 +478,9 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 				   lastSpower = NULL, select = NULL, control = list()){
 	start_time <- proc.time()[3L]
 	stopifnot(sig.direction %in% c('below', 'above'))
+	check_rate(power)
+	check_rate(sig.level)
+	check_rate(predCI, allow.NA=FALSE)
 	if(missing(beta_alpha)) beta_alpha <- NULL
 	if(!is.null(beta_alpha) && sig.direction == 'above')
 		stop('Compromise analyses (beta_alpha) not supported with sig.direction = \'above\'',
@@ -581,17 +581,18 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 		}
 		# runSimulation() reports the cluster size itself; muffle it as Spower
 		# (or SpowerCurve/SpowerBatch) has already printed it once
-		tmp <- muffle_cores_message(SimDesign::runSimulation(conditions, replications=replications,
+		tmp <- muffle_SimDesign(SimDesign::runSimulation(conditions, replications=replications,
 					  analyse=sim_function_aug, summarise=summarise,
 					  fixed_objects=fixed_objects, save=FALSE, resume=FALSE,
 					  cl=cl, parallel=parallel, ncores=ncores, seed=seed,
 					  verbose=verbose, packages=packages, control=control))
+		if('FATAL_TERMINATION' %in% colnames(tmp) && !is.na(tmp$FATAL_TERMINATION))
+			stop_experiment(tmp$FATAL_TERMINATION)
 		attr(tmp, 'extra_info')$SEED_history <- seed
 		if(!is.null(lastSpower))
 			attr(tmp, 'extra_info')$SEED_history <-
 			unique(c(seed, attr(lastSpower, 'extra_info')$SEED_history))
 		alpha <- 1 - predCI
-		pick <- grepl('^power', colnames(tmp))
 		pwrnms <- colnames(tmp)[grepl('^power', colnames(tmp))]
 		conditions[pwrnms] <- NA
 		if(!is.null(lastSpower)){
@@ -604,10 +605,7 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 								Design=conditions, fixed_objects=fixed_objects)[pwrnms])
 		}
 		CI.lst <- lapply(pwrnms, \(pwrnm){
-			CI <- tmp[[pwrnm]] + qnorm(c(alpha/2, predCI+alpha/2)) *
-				sqrt((tmp[[pwrnm]] * (1-tmp[[pwrnm]]))/replications)
-			CI <- clip_CI(CI)
-			CI
+			wilson_CI(tmp[[pwrnm]], n=replications, level=predCI)
 		})
 		CI <- do.call(rbind, CI.lst)
 		rownames(CI) <- pwrnms
@@ -617,7 +615,7 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 								  'save_info', 'functions')] <- NULL
 		tmp
 	} else {
-		SimDesign::SimSolve(conditions, interval=interval,
+		tryCatch(SimDesign::SimSolve(conditions, interval=interval,
 							analyse=sim_function_aug, save=FALSE,
 							summarise=summarise, b=power,
 							integer=integer, fixed_objects=fixed_objects,
@@ -626,7 +624,9 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 							predCI=predCI, predCI.tol=predCI.tol,
 							control=control, check.interval=check.interval,
 							maxiter=maxiter, wait.time=wait.time, packages=packages,
-							lastSolve=lastSpower)
+							lastSolve=lastSpower),
+			error = \(e) check_experiment(e, conditions=conditions, interval=interval,
+										  integer=integer, fixed_objects=fixed_objects))
 	}
 	if(!is.null(beta_alpha)){
 		out <- uniroot(compromise_root, c(.0001, .9999), beta_alpha=beta_alpha,
@@ -636,9 +636,8 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 		ret$power <- 1 - beta_alpha * out$root
 		# update stored power CI to reflect the compromise solution
 		alpha <- 1 - predCI
-		CI <- ret$power + qnorm(c(alpha/2, predCI+alpha/2)) *
-			sqrt((ret$power * (1-ret$power))/ret$REPLICATIONS)
-		CI <- matrix(clip_CI(CI), nrow=1L,
+		CI <- wilson_CI(ret$power, n=ret$REPLICATIONS, level=predCI)
+		CI <- matrix(CI, nrow=1L,
 					 dimnames=list('power', paste0('CI_', c(alpha/2, predCI+alpha/2)*100)))
 		attr(ret, 'extra_info')$power.CI <- CI
 		conditions$sig.level <- as.numeric(NA)
@@ -652,7 +651,8 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 	class(ret) <- c('Spower', class(ret))
 	.SpowerEnv$lastSim <- ret
 	if(verbose){
-		print(ret)
+		# SpowerCurve()/SpowerBatch() results are printed together instead
+		if(!internal_call) print(ret)
 		return(invisible(ret))
 	}
 
@@ -668,62 +668,46 @@ sim_function_aug <- function(condition, dat, fixed_objects){
 }
 
 #' @rdname Spower
-#' @param x object of class \code{'Spower'}. If \code{\link{SpowerBatch}} were used
-#'   then this will be a \code{list}
+#' @param x object of class \code{'Spower'}
 #' @export
 print.Spower <- function(x, ...){
-	cli::cli_h1("Spower Results")
-	cli::cli_text("")
 	lste <- attr(x, 'Spower_extra')
+	# cli output is captured so that everything is sent to the standard output
+	cat_cli({
+		cli::cli_h1("Spower Results")
+		cli::cli_text("")
+	})
 	cat("Design conditions:\n\n")
 	print(lste$conditions)
-	cli::cli_text("")
-	if(inherits(x, 'SimSolve')){
-		lst <- attr(x, 'roots')[[1]]
-		pick <- which(is.na(lste$conditions[1,]))
-		digits <- ifelse(lst$integer, '%.1f', '%.3f')
-		cli::cli_text("Estimate of {names(lste$conditions)[pick]}:
-					  {.val {noquote(sprintf(digits, x[[pick]]))}}")
-		cli::cli_text("{lste$predCI*100}% Confidence Interval:
-					  [{.val {noquote(sprintf(digits, lst$predCIs_root[1]))}},
-					  {.val {noquote(sprintf(digits, lst$predCIs_root[2]))}}]")
-	} else {
-		if(!is.null(lste$beta_alpha)){
-			cli::cli_text("Estimate of Type I error rate (alpha/sig.level): {.val {round(x$sig.level, 3)}}")
-			alpha <- 1 - lste$predCI
-			CI <- x$sig.level + c(qnorm(c(alpha/2, lste$predCI+alpha/2))) *
-				sqrt((x$sig.level * (1-x$sig.level))/x$REPLICATIONS)
-			CI <- round(clip_CI(CI), 3)
-			cli::cli_text("{lste$predCI*100}% Confidence Interval:
-						  [{.val {noquote(sprintf('%.3f', CI[1]))}},
-						  {.val {noquote(sprintf('%.3f', CI[2]))}}]")
-			power <- x$power
+	level <- lste$predCI
+	estimate <- function(label, est, CI, fmt = '%.3f'){
+		est <- sprintf(fmt, est)
+		CI <- sprintf(fmt, CI)
+		cli::cli_text("Estimate of {label}: {.val {noquote(est)}}")
+		cli::cli_text("{level*100}% Confidence Interval:
+					  [{.val {noquote(CI[1])}}, {.val {noquote(CI[2])}}]")
+	}
+	cat_cli({
+		cli::cli_text("")
+		if(inherits(x, 'SimSolve')){
+			lst <- attr(x, 'roots')[[1]]
+			pick <- which(is.na(lste$conditions[1,]))
+			estimate(names(lste$conditions)[pick], x[[pick]], lst$predCIs_root,
+					 fmt=ifelse(lst$integer, '%.1f', '%.3f'))
+		} else if(!is.null(lste$beta_alpha)){
+			estimate('Type I error rate (alpha/sig.level)', x$sig.level,
+					 wilson_CI(x$sig.level, n=x$REPLICATIONS, level=level))
 			cli::cli_text("")
-			cli::cli_text("Estimate of power (1-beta): {.val {noquote(sprintf('%.3f', power))}}")
-			CI <- power + c(qnorm(c(alpha/2, lste$predCI + alpha/2))) *
-				sqrt((power * (1-power))/x$REPLICATIONS)
-			CI <- round(clip_CI(CI), 3)
-			cli::cli_text("{lste$predCI*100}% Confidence Interval:
-						  [{.val {noquote(sprintf('%.3f', CI[1]))}},
-						  {.val {noquote(sprintf('%.3f', CI[2]))}}]")
+			estimate('power (1-beta)', x$power,
+					 wilson_CI(x$power, n=x$REPLICATIONS, level=level))
 		} else {
 			CI <- attr(x, 'extra_info')$power.CI
-			nms <- if(is.matrix(CI)){
-				rownames(CI)
-			} else 'power'
-			for(nm in nms){
-				value <- round(x[[nm]], 3)
-				ci <- round(CI[nm,], 3)
-				cli::cli_text("Estimate of {nm}: {.val {noquote(sprintf('%.3f', value))}}")
-				cli::cli_text("{lste$predCI*100}% Confidence Interval:
-							  [{.val {noquote(sprintf('%.3f', ci[1]))}},
-							  {.val {noquote(sprintf('%.3f', ci[2]))}}]")
-			}
+			for(nm in rownames(CI))
+				estimate(nm, x[[nm]], CI[nm, ])
 		}
-	}
-	time <- format(as.POSIXct(lste$elapsed_time, tz = "UTC"), "%H:%M:%S")
-	cli::cli_text("Execution time (H:M:S): {time}")
-	invisible(NULL)
+		cli::cli_text("Execution time (H:M:S): {format_time(lste$elapsed_time)}")
+	})
+	invisible(x)
 }
 
 #' @rdname Spower
@@ -739,8 +723,27 @@ as.data.frame.Spower <- function(x, ...){
 	x
 }
 
-muffle_cores_message <- function(expr)
+muffle_SimDesign <- function(expr)
 	withCallingHandlers(expr, message = function(m){
 		if(grepl('Number of cores used in cluster', conditionMessage(m), fixed = TRUE))
 			invokeRestart("muffleMessage")
+	}, warning = function(w){
+		# reported as an error instead
+		if(grepl('fatally terminated', conditionMessage(w), fixed = TRUE))
+			invokeRestart("muffleWarning")
 	})
+
+# informative error when the supplied simulation experiment cannot be evaluated
+stop_experiment <- function(msg)
+	stop('The simulation experiment could not be evaluated.\n  ',
+		 gsub('\\s+', ' ', trimws(msg)), call.=FALSE)
+
+# When SimSolve() fails check whether the experiment itself is the reason
+check_experiment <- function(error, conditions, interval, integer, fixed_objects){
+	conditions <- as.list(conditions)
+	conditions[fixed_objects$pick] <-
+		if(integer) round(mean(interval)) else mean(interval)
+	res <- try(sim_function_aug(conditions, fixed_objects=fixed_objects), silent=TRUE)
+	if(inherits(res, 'try-error')) stop_experiment(res)
+	stop(error)
+}

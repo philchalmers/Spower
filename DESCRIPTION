@@ -35,6 +35,7 @@ Imports:
 	methods,
 	cli,
 	ggplot2,
+	grDevices,
 	plotly,
 	lavaan,
 	EnvStats

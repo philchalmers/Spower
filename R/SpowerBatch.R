@@ -1,17 +1,31 @@
 #' Spower evaluations across different combinations
 #'
-#' The function \code{\link{SpowerBatch}}, on the other hand, can be used to
+#' The function \code{\link{SpowerBatch}} can be used to
 #' run \code{\link{Spower}} across
 #' different simulation combinations, returning a \code{list} of results instead.
 #' Can also be used as a pre-computing step before using
 #' \code{\link{SpowerCurve}}, and shares the same syntax specification (see
 #' \code{\link{SpowerCurve}} for further examples).
 #'
-#' @rdname Spower
+#' @param ... first expression input must be identical to \code{...} in
+#'   \code{\link{Spower}}, while the remaining named inputs must match
+#'   the arguments to this expression to indicate which variables should
+#'   be modified across the batch. Providing \code{NA} values
+#'   is also supported to solve the missing component.
+#'
+#' @inheritParams Spower
 #'
 #' @param fully.crossed logical; should the supplied conditions to
 #'   \code{SpowerBatch} be fully crossed? Passed to the same
 #'   argument documented in \code{\link[SimDesign]{createDesign}}
+#'
+#' @return a \code{list} of class \code{'SpowerBatch'} containing one
+#'   \code{\link{Spower}} object for each condition
+#'
+#' @author Phil Chalmers \email{rphilip.chalmers@@gmail.com}
+#'
+#' @seealso \code{\link{Spower}}, \code{\link{SpowerCurve}},
+#'   \code{\link{getLastSpower}}
 #'
 #' @export
 #'
@@ -181,7 +195,8 @@ SpowerBatch <- function(..., interval = NULL, power = NA,
 	out
 }
 
-#' @rdname Spower
+#' @rdname SpowerBatch
+#' @param x object of class \code{'SpowerBatch'}
 #' @export
 print.SpowerBatch <- function(x, ...){
 	for(i in 1:length(x))
@@ -189,7 +204,7 @@ print.SpowerBatch <- function(x, ...){
 	invisible(NULL)
 }
 
-#' @rdname Spower
+#' @rdname SpowerBatch
 #' @export
 as.data.frame.SpowerBatch <- function(x, ...){
 	y <- lapply(x, as.data.frame)

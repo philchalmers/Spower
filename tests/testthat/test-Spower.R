@@ -51,8 +51,7 @@ test_that('Spower', {
 	expect_equal(out2$power, .738, tolerance=.05)
 	expect_equal(out2$sig.level, .0655, tolerance=.2)
 	CI <- attr(out2, 'extra_info')$power.CI
-	expect_equal(unname(CI[1, ]), out2$power + qnorm(c(.025, .975)) *
-				 	sqrt(out2$power * (1 - out2$power) / out2$REPLICATIONS))
+	expect_equal(unname(CI[1, ]), Spower:::wilson_CI(out2$power, out2$REPLICATIONS))
 
 	# update() argument checks and switching off the compromise analysis
 	expect_error(update(out), 'Must specify')
@@ -124,7 +123,7 @@ test_that('multi', {
 	CI <- attr(new_sim, 'extra_info')$power.CI
 	expect_equal(colnames(CI), c('CI_2.5', 'CI_97.5'))
 	expect_equal(unname(CI['power.welch', ]),
-				 pw + qnorm(c(.025, .975)) * sqrt(pw * (1 - pw) / 100))
+				 as.vector(prop.test(pw*100, 100, correct=FALSE)$conf.int))
 	new_sim2 <- update(sim, beta_alpha=4)
 	# beta/alpha ratio holds at the solution, up to the discreteness of the p-values
 	expect_equal((1 - new_sim2$power) / new_sim2$sig.level, 4, tolerance=.15)
@@ -509,4 +508,39 @@ test_that('keep sig.direction', {
 	p_l <- function(n) p_t.test(n=n, d=.5) < .05
 	expect_error(Spower(p_l(n=50), beta_alpha=4, replications=10, verbose=FALSE))
 
+})
+
+test_that('printed output', {
+
+	set.seed(1)
+	out <- Spower(p_t.test(n=50, d=3), replications=50, verbose=FALSE)
+	# everything is sent to the standard output
+	expect_no_message(txt <- capture.output(ret <- print(out)))
+	expect_identical(ret, out)
+	expect_match(txt, 'Estimate of power: 1.000', fixed=TRUE, all=FALSE)
+	expect_match(txt, '95% Confidence Interval: [0.929, 1.000]', fixed=TRUE, all=FALSE)
+	expect_match(txt, 'Execution time', all=FALSE)
+
+	out <- Spower(p_t.test(n=50, d=.5), replications=200, beta_alpha=2, verbose=FALSE)
+	txt <- capture.output(print(out))
+	expect_equal(sum(grepl('Confidence Interval', txt)), 2L)
+	expect_equal(Spower:::format_time(c(5.7, 93784)), c('00:00:05', '26:03:04'))
+
+	for(x in c(0, 13, 50))
+		expect_equal(Spower:::wilson_CI(x/50, 50, .90), as.vector(
+			prop.test(x, 50, conf.level=.90, correct=FALSE)$conf.int))
+})
+
+test_that('informative errors', {
+
+	expect_error(p_t.test(n=NA, d=.5) |>
+				 	Spower(power=80, interval=c(2,500), verbose=FALSE), 'power must be')
+	expect_error(Spower(p_t.test(n=50, d=.5), sig.level=5), 'sig.level must be')
+	expect_error(Spower(p_t.test(n=50, d=.5), predCI=95), 'predCI must be')
+
+	# the experiment's error is reported
+	expect_no_warning(expect_error(
+		Spower(p_t.test(n=50), replications=10, verbose=FALSE), '"d" is missing'))
+	expect_error(p_t.test(n=NA) |>
+				 	Spower(power=.8, interval=c(5, 50), verbose=FALSE), '"d" is missing')
 })

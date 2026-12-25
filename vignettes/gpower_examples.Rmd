@@ -1,7 +1,7 @@
 ---
 title: "G*Power examples evaluated with Spower"
 author: Phil Chalmers
-date: "`r format(Sys.time(), '%B %d, %Y')`"
+date: "December 10, 2026"
 output: 
   bookdown::html_document2:
     base_format: rmarkdown::html_vignette
@@ -40,6 +40,54 @@ function for yet-to-be-defined statistical analysis contexts. Unless
 otherwise specified, the following analyses assume that the
 "significance level" (`sig.level` in `Spower()`) is set to
 $\alpha = .05$.
+
+# Which function matches each G\*Power test?
+
+The following table lists the statistical tests in G\*Power 3.1 next to the
+`Spower` function that simulates the same type of test. Arguments that select the
+specific variant are included where relevant.
+
+| G\*Power test | `Spower` function |
+|:--------------|:------------------|
+| **Correlation and regression** | |
+| Correlation: bivariate normal model | `p_r()` |
+| Correlation: point biserial model | `p_t.test(r = )` |
+| Correlation: tetrachoric model | `p_r.cat()` |
+| Correlations: two independent Pearson *r*'s | `p_2r()` |
+| Correlations: two dependent Pearson *r*'s | `p_2r()` |
+| Linear bivariate regression: one group | `p_slr()` |
+| Linear bivariate regression: two groups | `p_glm()` |
+| Linear multiple regression: fixed model, $R^2$ deviation from zero | `p_lm.R2()` |
+| Linear multiple regression: fixed model, $R^2$ increase | `p_lm.R2(R2_0 = , k.R2_0 = )` |
+| Linear multiple regression: random model | `p_lm.R2(fixed = FALSE)` |
+| Logistic regression | `p_glm(family = binomial())` |
+| Poisson regression | `p_glm(family = poisson())` |
+| **Means** | |
+| Two independent means | `p_t.test()` |
+| Two dependent means (matched pairs) | `p_t.test(type = 'paired', dz = )` |
+| Mean: difference from constant (one sample) | `p_t.test(type = 'one.sample')` |
+| ANOVA: fixed effects, omnibus, one-way | `p_anova.test()` |
+| Wilcoxon-Mann-Whitney test (two groups) | `p_wilcox.test()` |
+| Wilcoxon signed-rank test (matched pairs) | `p_wilcox.test(type = 'paired')` |
+| Wilcoxon signed-rank test (one sample) | `p_wilcox.test(type = 'one.sample')` |
+| **Proportions and contingency tables** | |
+| Proportion: difference from constant (one sample) | `p_prop.test()` with one `prop` |
+| Proportions: two independent groups | `p_prop.test()` with two `prop` values |
+| Proportions: two independent groups (Fisher's exact test) | `p_prop.test(exact = TRUE)` |
+| Proportions: two dependent groups (McNemar) | `p_mcnemar.test()` |
+| Goodness-of-fit and contingency tables | `p_chisq.test()` |
+| **Variances** | |
+| Variance: difference from constant (one sample) | `p_var.test()` with one `vars` |
+| Variance: test of equality (two sample) | `p_var.test()` with two `vars` |
+
+Tests such as factorial, repeated measures, and multivariate ANOVA do not have a
+built-in function. These can be evaluated by writing a user-defined
+simulation experiment.
+
+In the other direction, `Spower` includes tests that G\*Power does not:
+mediation (`p_mediation()`), Kruskal-Wallis (`p_kruskal.test()`),
+Kolmogorov-Smirnov (`p_ks.test()`), scale (`p_scale()`), Shapiro-Wilk
+(`p_shapiro.test()`), and Mauchly's sphericity test (`p_mauchly.test()`).
 
 # Correlation
 
@@ -148,7 +196,7 @@ is the population structure. For the no common index tests all of these elements
 
 Evaluating the one-tailed null hypothesis 
 $$H_0: \rho_{ab} \ge \rho_{cd}$$
-where in this case $\rho_{ab} = .1$ and $\rho_{cd} = .2$ can be explored using the `p_2r()` function. The following performs an a priori analyses to determine the sample size ($N$) required to achieve 80% power using Steiger's (1980) inferential $z$ approach. 
+where in this case $\rho_{ab} = .1$ and $\rho_{cd} = .2$ can be explored using the `p_2r()` function. The following performs an a priori analysis to determine the sample size ($N$) required to achieve 80% power using Steiger's (1980) inferential $z$ approach. 
 
 ```{r eval=eval}
 # H0: rho.ab >= rho.cd

@@ -1,7 +1,7 @@
 ---
 title: "Logical Vectors, Bayesian power analyses, and ROPEs"
 author: Phil Chalmers
-date: "`r format(Sys.time(), '%B %d, %Y')`"
+date: "December 10, 2026"
 output: 
   bookdown::html_document2:
     base_format: rmarkdown::html_vignette
@@ -123,7 +123,7 @@ lPower <- store$lPower
 print(lPower)
 ```
 
-### Using previouls defined simulation code
+### Using previously defined simulation code
 
 Note that even in the CI context presented above, writing user-defined functions may not be entirely necessary. This is because the related, internally defined function `p_t.test()` can be used to obtain the same CI information by returning the model itself, and subsequently extracting the `$conf.int` element. The benefit of this, as shown below, is that users do not need to reinvent the data generation and analysis portions of the experiment if this is already available in the package.
 
@@ -270,7 +270,7 @@ ggplot(BFresults, aes(log(bf), fill=largeBF)) +
 	ggtitle('log(BF) distribution')
 ```
 
-# Bayesian power analysis via posterior probabiltes
+# Bayesian power analysis via posterior probabilities
 
 The canonical way that *Spower* has been designed focuses primarily
 on $p$-values involving the null hypothesis to be tested ($P(D|H_0)$).

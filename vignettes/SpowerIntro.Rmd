@@ -1,7 +1,7 @@
 ---
 title: "Introduction to the Spower package"
 author: Phil Chalmers
-date: "`r format(Sys.time(), '%B %d, %Y')`"
+date: "December 10, 2026"
 output: 
   bookdown::html_document2:
     base_format: rmarkdown::html_vignette
@@ -35,13 +35,13 @@ This vignette provides a brief introduction to using the package `Spower` for pr
 
 # Types of functions
 
-There are generally two ways to go about using `Spower`. The first is by utilizing one of a handful of **build-in simulation experiments** with an associated data-generation and analysis, or more flexibility (but less user friendly) by constructing a **user-defined simulation experiment** by way of writing simulation code that is encapsulated inside a single function. In either case, the goal is to design R code to perform a given simulation experiment with a set of meaningful (often scalar) functional arguments, where the output from this function returns either:
+There are generally two ways to go about using `Spower`. The first is by utilizing one of a handful of **built-in simulation experiments** with an associated data-generation and analysis, or more flexibility (but less user friendly) by constructing a **user-defined simulation experiment** by way of writing simulation code that is encapsulated inside a single function. In either case, the goal is to design R code to perform a given simulation experiment with a set of meaningful (often scalar) functional arguments, where the output from this function returns either:
 
 1) A suitable $p$-value under the null hypothesis statistical testing (NHST) paradigm, $P(D|H_0)$,
 2) The posterior probability of a (typically alternative) hypothesis, $P(H_1|D)$, or
 3) A logical value indicating support for the hypothesis of interest
 
-For the first two cases, the $p$ value returned is compared to a suitable cut-off defined by the package (e.g., is $p$ less than $\alpha=.05$ for the first option, while the second might be $p$ greater than $\alpha.95$), and therefore converted to a `TRUE/FALSE` value internally, while the ladder does not require such a transformation. In all cases, the average of the resulting `TRUE`/`FALSE` values reflects something to do with statistical power (e.g., `TRUE` if rejecting the null; `TRUE` if supporting the alternative; some more complicated combination involving precision, multiple hypotheses, regions of practical equivalence/significance, etc), thereby forming the basis for all subsequent power analysis procedures.
+For the first two cases, the $p$ value returned is compared to a suitable cut-off defined by the package (e.g., is $p$ less than $\alpha=.05$ for the first option, while the second might be $p$ greater than $\alpha=.95$), and therefore converted to a `TRUE/FALSE` value internally, while the latter does not require such a transformation. In all cases, the average of the resulting `TRUE`/`FALSE` values reflects something to do with statistical power (e.g., `TRUE` if rejecting the null; `TRUE` if supporting the alternative; some more complicated combination involving precision, multiple hypotheses, regions of practical equivalence/significance, etc), thereby forming the basis for all subsequent power analysis procedures.
 
 The internal functions available in `Spower` primarily focuses on the first approach criteria involving NHST $p$-values, as this is historically the most common in similar software (e.g., *GPower 3*), however nothing precludes `Spower` from more complex and interesting power analyses. See the vignette *"Logical Vectors, Bayesian power analyses and ROPEs"* for more advanced examples involving confidence intervals (CIs), parameter precision criterion, regions of practical equivalences (ROPEs), equivalence tests, Bayes Factors, and power analyses involving posterior probabilities. See also the vignette *"Type S and Type M errors"* for conditional power evaluation information to estimate sign (S) and magnitude (M) power information and their respective Type S and Type M errors (Gelman and Carlin, 2014).
 

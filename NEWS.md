@@ -29,11 +29,47 @@
   `EnvStats::varGroupTest()` was incorrect. The p-values change, mostly in
   small samples
 
+## Power curves
+
+- `SpowerCurve()` gains `target.power` to mark one or more power levels with
+  horizontal reference lines, uses a colour-blind safe palette, and labels the
+  power axis and facets more clearly
+
+- When printing to the console `SpowerCurve()` now shows one table of
+  estimates, rather than the complete `Spower()` output for each point. Similarly,
+  `SpowerBatch()` no longer prints each condition twice
+
+- `getLastSpower()` now returns all conditions after using `SpowerCurve()`, and
+  so can be passed to `SpowerCurve(batch = getLastSpower())`
+
+- `SpowerCurve()` now draws experiments that return more than one p-value (using
+  the first), and groups the curves when both `power` and other inputs vary
+
+- `SpowerCurve()` and `SpowerBatch()` now have their own help pages
+
 ## Tests
 
 - The built-in simulation functions are now compared with exact or published
   power values, and `R CMD check` now runs the test suite (the slower
   simulation tests are skipped on CRAN)
+
+## Output and documentation
+
+- Printing a `Spower` object now sends everything to the standard output.
+  Previously the estimates were sent to the message stream, so were lost by
+  `capture.output()` and in R Markdown chunks with `message = FALSE`. The object is
+  also returned invisibly
+
+- Confidence intervals for power now use the Wilson interval, which does not
+  collapse to a single value when the estimated power is 0 or 1
+
+- `Spower()` checks that `power`, `sig.level`, and `predCI` are between 0 and 1,
+  and reports the original error when the simulation experiment cannot be
+  evaluated (e.g., `argument "d" is missing`)
+
+- `citation("Spower")` now returns the associated publication
+
+- The G\*Power vignette lists which function matches each G\*Power test
 
 # Spower 0.8
 

@@ -92,9 +92,8 @@ updateCompromise <- function(x,  beta_alpha = NULL, predCI = .95){
 	attr(ret, 'Spower_extra')$predCI <- predCI
 	# update stored power CI to reflect the compromise solution
 	alpha <- 1 - predCI
-	CI <- ret$power + qnorm(c(alpha/2, predCI+alpha/2)) *
-		sqrt((ret$power * (1-ret$power))/ret$REPLICATIONS)
-	CI <- matrix(clip_CI(CI), nrow=1L,
+	CI <- wilson_CI(ret$power, n=ret$REPLICATIONS, level=predCI)
+	CI <- matrix(CI, nrow=1L,
 				 dimnames=list('power', paste0('CI_', c(alpha/2, predCI+alpha/2)*100)))
 	attr(ret, 'extra_info')$power.CI <- CI
 	ret
@@ -113,10 +112,7 @@ update_sig.level <- function(x, sig.level, predCI=.95){
 	replications <- x$REPLICATIONS
 	pwrnms <- names(tmp)[grepl('^power', names(tmp))]
 	CI.lst <- lapply(pwrnms, \(pwrnm){
-		CI <- tmp[[pwrnm]] + qnorm(c(alpha/2, predCI+alpha/2)) *
-			sqrt((tmp[[pwrnm]] * (1-tmp[[pwrnm]]))/replications)
-		CI <- clip_CI(CI)
-		CI
+		wilson_CI(tmp[[pwrnm]], n=replications, level=predCI)
 	})
 	CI <- do.call(rbind, CI.lst)
 	rownames(CI) <- pwrnms

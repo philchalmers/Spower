@@ -1,0 +1,10 @@
+bibentry(
+	bibtype = "Article",
+	key     = "Chalmers2025",
+	title   = "Spower: A general-purpose Monte Carlo simulation power analysis program",
+	author  = person("R. Philip", "Chalmers"),
+	journal = "Behavior Research Methods",
+	year    = "2025",
+	doi     = "10.3758/s13428-025-02787-z",
+	header  = "To cite Spower in publications please use:"
+)

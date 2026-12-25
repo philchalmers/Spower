@@ -9,19 +9,38 @@
 #' \code{\link{Spower}} as the goal is visualization of competing
 #' variable inputs rather than precision of a given input.
 #'
+#' @param ... first expression input must be identical to \code{...} in
+#'   \code{\link{Spower}}, while the remaining named inputs must match
+#'   the arguments to this expression to indicate which variables should
+#'   be modified in the resulting power curves. Providing \code{NA} values
+#'   is also supported to solve the missing component.
+#'
+#'   Note that only the first three named arguments will be plotted
+#'   using the x-y, colour, and facet wrap aesthetics, respectively. However,
+#'   if necessary the data can be extracted for further visualizations via
+#'   \code{\link[ggplot2]{ggplot_build}} to provide more customized control
+#'
+#' @inheritParams Spower
+#'
 #' @param batch if \code{\link{SpowerBatch}} were previously used to perform
 #'   the computations
 #'   then this information can be provided to this \code{batch} argument to
 #'   avoid recomputing
 #' @param plotCI logical; include confidence/predicted confidence intervals
 #'   in plots?
+#' @param replications number of replications to use for each condition when
+#'   estimating power. Default is 2500
+#' @param maxiter maximum number of stochastic root-solving iterations for each
+#'   condition. Default is 50
 #' @param plotly logical; draw the graphic into the interactive \code{plotly}
 #'   interface? If \code{FALSE} the ggplot2 object will be returned instead
+#' @param target.power (optional) numeric vector of power levels (e.g., \code{.80})
+#'   to mark with horizontal reference lines. Only applicable when power is
+#'   on the y-axis (i.e., when \code{power = NA})
 #' @return a ggplot2 object automatically rendered with
 #'   \code{plotly} for interactivity
 #' @import ggplot2
 #' @importFrom plotly ggplotly
-#' @rdname Spower
 #' @export
 #'
 #' @author Phil Chalmers \email{rphilip.chalmers@@gmail.com}
@@ -42,6 +61,9 @@
 #' library(ggplot2)
 #' gg + geom_text(aes(label=power), size=5, colour='red', nudge_y=.05) +
 #'   ylab(expression(1-beta)) + theme_grey()
+#'
+#' # mark the sample sizes that reach 80% power
+#' p_t.test(d=0.2) |> SpowerCurve(n=c(30, 90, 270, 550), target.power=.80)
 #'
 #' # Increase precision by using 5000 replications (default is 2500). Parallel
 #' #   computations generally recommended in this case to save time
@@ -115,12 +137,18 @@
 #'
 SpowerCurve <- function(..., interval = NULL, power = NA,
 					   sig.level=.05, sig.direction = 'below', replications=2500, integer,
-					   plotCI=TRUE, plotly=TRUE, parallel = FALSE, cl = NULL, packages = NULL,
+					   plotCI=TRUE, plotly=TRUE, target.power = NULL, parallel = FALSE, cl = NULL, packages = NULL,
 					   ncores = parallelly::availableCores(omit = 1L),
 					   predCI = 0.95, predCI.tol = .01, verbose = interactive(),
 					   check.interval=FALSE, maxiter=50, wait.time = NULL,
 					   select = NULL, batch = NULL, control = list())
 {
+	if(!is.null(target.power))
+		stopifnot('target.power must be between 0 and 1' = is.numeric(target.power) &&
+				  	all(target.power > 0 & target.power < 1))
+	if(!is.null(target.power) && is.null(batch) && !all(is.na(power)))
+		stop('target.power only applicable when power is estimated (power = NA)',
+			 call.=FALSE)
 	if(parallel){
 		if(is.null(cl)){
 			cl <- mirai::make_cluster(ncores)
@@ -181,95 +209,96 @@ SpowerCurve <- function(..., interval = NULL, power = NA,
 										  verbose=verbose, check.interval=check.interval, sig.direction=sig.direction,
 										  maxiter=maxiter, wait.time=wait.time, select=select, control=control)))
 		}
+		# allows getLastSpower() to be passed to SpowerCurve(batch)
+		names(out) <- paste0('CONDITION_', 1:length(out))
+		class(out) <- 'SpowerBatch'
+		attr(out[[1]], 'Spower_extra')$full_conditions <- conditions
+		.SpowerEnv$lastSim <- out
 	} else {
 		out <- batch
 		conditions <- attr(out[[1]], 'Spower_extra')$full_conditions
 	}
-	CI.low <- CI.high <- NULL # for check?
-	main <- "Power Curve"
 	cnms <- colnames(conditions)
-	if(is.na(conditions$power[1])){
-		CI <- unname(t(sapply(out, \(x) summary(x)$power.CI)))
-		df <- data.frame(do.call(rbind, out), CI.low=CI[,1], CI.high=CI[,2])
-		# varying inputs, including sig.level when more than one value is used
-		vnms <- setdiff(cnms, c('sig.level', 'power'))
-		if(length(unique(conditions$sig.level)) > 1L)
-			vnms <- c(vnms, 'sig.level')
-		if(length(vnms) > 1L){  # more than one varying
-			df[[vnms[2]]] <- factor(df[[vnms[2]]])
-			gg <- ggplot(df, aes(.data[[vnms[1]]], power,
-								 color=.data[[vnms[2]]],
-								 fill=.data[[vnms[2]]]))
-			if(plotCI){
-				gg <- gg + geom_ribbon(aes(ymin=CI.low, ymax=CI.high),
-									   alpha=.2, linetype='dashed')
-			}
-			gg <- gg + geom_line() + geom_point() +
-				ggtitle(main) +	theme_bw()
-			if(length(vnms) > 2L)  # more than two varying
-				gg <- gg + facet_wrap( ~ .data[[vnms[3]]])
-		} else {   # one varying
-			gg <- ggplot(df, aes(.data[[vnms[1]]], power))
-			if(plotCI){
-				gg <- gg + geom_ribbon(aes(ymin=CI.low, ymax=CI.high), alpha=.2) +
-					geom_line(aes(y=CI.low), linetype='dashed') +
-					geom_line(aes(y=CI.high), linetype='dashed')
-			}
-			gg <- gg + geom_line() + geom_point() + ggtitle(main) +
-				theme_bw() + theme(plot.title = element_text(hjust = 0.5))
-		}
-	} else if(var(conditions$power) == 0){
-		CI <- unname(t(sapply(out, \(x) summary(x)$predCIs_root)))
-		df <- cbind(do.call(rbind, out), CI.low=CI[,1], CI.high=CI[,2])
-		pick <- cnms[is.na(conditions[1,])]
-		main <- sprintf("Constant Power (%.3f)", power[1])
-		if(var(conditions$sig.level) > 0)
-			stop('varying sig.level with constant power not yet supported',
-				 call.=FALSE)
-		# inputs that actually vary (fixed inputs from the expression are dropped)
-		vnms <- setdiff(cnms, c(pick, 'sig.level', 'power'))
-		vnms <- vnms[sapply(vnms, \(nm) length(unique(conditions[[nm]])) > 1L)]
-		if(!length(vnms))
-			vnms <- cnms[min(which(pick != cnms))]
-		if(length(vnms) > 1L){  # more than one varying
-			df[[vnms[2]]] <- factor(df[[vnms[2]]])
-			gg <- ggplot(df, aes(.data[[vnms[1]]], .data[[pick]],
-								 color=.data[[vnms[2]]],
-								 fill=.data[[vnms[2]]]))
-			if(plotCI){
-				gg <- gg + geom_ribbon(aes(ymin=CI.low, ymax=CI.high),
-									   alpha=.2, linetype='dashed')
-			}
-			gg <- gg + geom_line() + geom_point() +
-				ggtitle(main) +	theme_bw()
-			if(length(vnms) > 2L)  # more than two varying
-				gg <- gg + facet_wrap( ~ .data[[vnms[3]]])
-		} else {   # one varying
-			gg <- ggplot(df, aes(.data[[vnms[1]]], .data[[pick]]))
-			if(plotCI){
-				gg <- gg + geom_ribbon(aes(ymin=CI.low, ymax=CI.high), alpha=.2) +
-					geom_line(aes(y=CI.low), linetype='dashed') +
-					geom_line(aes(y=CI.high), linetype='dashed')
-			}
-			gg <- gg + geom_line() + geom_point() + ggtitle(main) +
-				theme_bw() + theme(plot.title = element_text(hjust = 0.5))
-		}
+	solved <- cnms[is.na(conditions[1,])]	# 'power' or the solved input
+	varies <- vapply(cnms, \(nm) length(unique(conditions[[nm]])) > 1L, logical(1L))
+	df <- do.call(rbind, lapply(unclass(out), \(x){
+		class(x) <- 'data.frame'
+		x
+	}))
+	main <- "Power Curve"
+	if(solved == 'power'){
+		# only the first output is plotted when the experiment returns several
+		CI <- t(sapply(out, \(x) summary(x)$power.CI[1L, ]))
+		if(is.null(df$power))
+			df$power <- df[[grep('^power', colnames(df))[1L]]]
+		inputs <- setdiff(cnms, c('sig.level', 'power'))
+		if(varies[['sig.level']]) inputs <- c(inputs, 'sig.level')
 	} else {
-		CI <- unname(t(sapply(out, \(x) summary(x)$predCIs_root)))
-		df <- cbind(do.call(rbind, out), CI.low=CI[,1], CI.high=CI[,2])
-		pick <- cnms[is.na(conditions[1,])]
-		gg <- ggplot(df, aes(power, .data[[pick]]))
-		if(plotCI){
-			gg <- gg + geom_ribbon(aes(ymin=CI.low, ymax=CI.high), alpha=.2) +
-				geom_line(aes(y=CI.low), linetype='dashed') +
-				geom_line(aes(y=CI.high), linetype='dashed')
+		if(!is.null(target.power))
+			stop('target.power only applicable when power is estimated (power = NA)',
+				 call.=FALSE)
+		CI <- t(sapply(out, \(x) summary(x)$predCIs_root))
+		# inputs that actually vary (fixed inputs from the expression are dropped)
+		inputs <- setdiff(cnms[varies], c(solved, 'sig.level', 'power'))
+		if(varies[['power']])
+			inputs <- c('power', inputs)
+		else {
+			main <- sprintf("Constant Power (%.3f)", conditions$power[1])
+			if(varies[['sig.level']])
+				stop('varying sig.level with constant power not yet supported',
+					 call.=FALSE)
+			if(!length(inputs)) inputs <- setdiff(cnms, solved)[1L]
 		}
-		gg <- gg + geom_line() + geom_point() + ggtitle(main) +
-			theme_bw() + theme(plot.title = element_text(hjust = 0.5))
+	}
+	df$CI.low <- unname(CI[,1])
+	df$CI.high <- unname(CI[,2])
+	gg <- draw_curve(df, inputs=inputs, y=solved, main=main, plotCI=plotCI,
+					 target.power=target.power)
+	if(verbose && is.null(batch)){
+		cat('\nSpowerCurve estimates:\n\n')
+		tab <- df[, unique(c(inputs, solved, 'CI.low', 'CI.high'))]
+		print(tab, digits=3, row.names=FALSE)
 	}
 	if(plotly){
 		print(plotly::ggplotly(gg))
 		return(invisible(gg))
 	}
 	gg
+}
+
+# x-y, colour, and facet aesthetics are given to the first three inputs
+draw_curve <- function(df, inputs, y, main, plotCI, target.power = NULL){
+	CI.low <- CI.high <- NULL # for check
+	lab <- \(nm) if(nm == 'power') 'Power' else nm
+	if(length(inputs) > 1L){
+		df[[inputs[2L]]] <- factor(df[[inputs[2L]]])
+		gg <- ggplot(df, aes(.data[[inputs[1L]]], .data[[y]],
+							 color=.data[[inputs[2L]]],
+							 fill=.data[[inputs[2L]]]))
+		cols <- curve_colours(nlevels(df[[inputs[2L]]]))
+		gg <- gg + scale_colour_manual(values=cols) + scale_fill_manual(values=cols) +
+			labs(colour=lab(inputs[2L]), fill=lab(inputs[2L]))
+		if(length(inputs) > 2L)
+			gg <- gg + facet_wrap( ~ .data[[inputs[3L]]],
+								   labeller=as_labeller(\(x) paste(inputs[3L], '=', x)))
+	} else gg <- ggplot(df, aes(.data[[inputs[1L]]], .data[[y]]))
+	if(!is.null(target.power))
+		gg <- gg + geom_hline(yintercept=target.power, linetype='dotted',
+							  colour='grey30')
+	if(plotCI)
+		gg <- gg + if(length(inputs) > 1L)
+			geom_ribbon(aes(ymin=CI.low, ymax=CI.high), alpha=.2, linetype='dashed')
+		else
+			geom_ribbon(aes(ymin=CI.low, ymax=CI.high), alpha=.2, linetype='dashed',
+						colour='black')
+	gg + geom_line() + geom_point() + ggtitle(main) +
+		labs(x=lab(inputs[1L]), y=lab(y)) + theme_bw() +
+		theme(plot.title = element_text(hjust = 0.5))
+}
+
+# colour-blind safe (Okabe-Ito) colours, falling back to viridis for many levels
+curve_colours <- function(n){
+	cols <- c('#0072B2', '#D55E00', '#009E73', '#CC79A7', '#E69F00', '#56B4E9')
+	if(n <= length(cols)) cols[seq_len(n)]
+	else grDevices::hcl.colors(n + 1L, 'viridis')[seq_len(n)]
 }

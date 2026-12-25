@@ -117,3 +117,42 @@ test_that('inputs evaluated in calling frame', {
 	expect_is(out[[3]], 'gg')
 
 })
+
+test_that('SpowerCurve output', {
+
+	build <- \(gg) ggplot2::ggplot_build(gg)
+	set.seed(1)
+	tab <- capture.output(suppressMessages(
+		gg <- p_t.test() |>
+			SpowerCurve(n=c(30, 60), d=c(.2, .5), target.power=.8, replications=20,
+						plotly=FALSE, verbose=TRUE)))
+	# one table rather than one block for each condition
+	expect_false(any(grepl('Design conditions', tab)))
+	expect_equal(sum(grepl('CI.low', tab)), 1L)
+	expect_equal(gg$labels$y, 'Power')
+	hline <- Filter(\(d) 'yintercept' %in% names(d), build(gg)$data)
+	expect_equal(unique(hline[[1]]$yintercept), .8)
+
+	# stored conditions can be reused without re-simulating
+	last <- getLastSpower()
+	expect_s3_class(last, 'SpowerBatch')
+	gg2 <- SpowerCurve(batch=last, plotly=FALSE, verbose=FALSE)
+	expect_equal(gg2$data$power, gg$data$power)
+	expect_equal(gg2$data$CI.low, gg$data$CI.low)
+
+	expect_error(SpowerCurve(p_t.test(d=.2), n=c(30, 60), target.power=80), 'between')
+	expect_error(p_t.test(n=NA, d=.8) |>
+		SpowerCurve(power=c(.4, .6), interval=c(5, 50), target.power=.8, maxiter=20,
+					verbose=FALSE, plotly=FALSE), 'only applicable')
+
+	# first output used, with its own interval
+	p_two <- function(n, d) c(a=p_t.test(n=n, d=d), b=p_t.test(n=n, d=0))
+	gg <- p_two(d=.8) |>
+		SpowerCurve(n=c(30, 60), replications=50, plotly=FALSE, verbose=FALSE)
+	expect_equal(gg$data$power, gg$data$power.a)
+	expect_true(all(gg$data$CI.low <= gg$data$power & gg$data$power <= gg$data$CI.high))
+	expect_no_error(build(gg))
+
+	# more levels than the default palette
+	expect_length(unique(Spower:::curve_colours(9)), 9L)
+})
