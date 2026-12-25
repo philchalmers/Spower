@@ -6,6 +6,9 @@ context('validation')
 
 library(Spower)
 
+# simulation-heavy; too slow for CRAN
+skip_on_cran()
+
 R <- as.integer(Sys.getenv('SPOWER_VALIDATION_REPS', '2000'))
 
 test_that('reference functions', {

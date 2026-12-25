@@ -4,6 +4,8 @@ expect_class <- function(x, class) expect_true(inherits(x, class))
 
 test_that('SpowerCurve', {
 
+	skip_on_cran()
+
     library(Spower)
 
 	p_t.test(n=NA, d=.2) |>
@@ -65,6 +67,8 @@ test_that('SpowerCurve', {
 })
 
 test_that('scope', {
+
+	skip_on_cran()
 
 	mygen_fun <- function(n, n2_n1, d, df, ...){
 		group1 <- rchisq(n, df=df)

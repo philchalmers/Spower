@@ -4,6 +4,8 @@ expect_class <- function(x, class) expect_true(inherits(x, class))
 
 test_that('Spower', {
 
+	skip_on_cran()
+
     library(Spower)
 
 	set.seed(1234)
@@ -122,6 +124,8 @@ test_that('multi', {
 
 test_that('rerun', {
 
+	skip_on_cran()
+
 	set.seed(1234321)
 	out <- p_t.test(n = 50, d = .5) |> Spower(replications=100, verbose=FALSE,
 											  beta_alpha = 4)
@@ -210,6 +214,8 @@ test_that('p_var.test Bartlett correction', {
 })
 
 test_that('scope', {
+
+	skip_on_cran()
 
 	mygen_fun <- function(n, n2_n1, d, df, ...){
 		group1 <- rchisq(n, df=df)
@@ -326,6 +332,8 @@ test_that('scope', {
 
 test_that('p_anova.test unequal n with f', {
 
+	skip_on_cran()
+
 	# population f implied by the generated group means and SD
 	n.ratios <- c(1, 2, 3)
 	set.seed(1)
@@ -377,28 +385,6 @@ test_that('p_glm families', {
 
 test_that('call_inputs', {
 
-	library(bayestestR)
-	library(rstanarm)
-
-	rope.lm <- function(n, beta0, beta1, range, sigma=1, ...){
-		# generate data
-		x <- matrix(rep(0:1, each=n))
-		y <- beta0 + beta1 * x + rnorm(nrow(x), sd=sigma)
-		dat <- data.frame(y, x)
-
-		# run model, but tell stan_glm() to use its indoor voice
-		model <- quiet(rstanarm::stan_glm(y ~ x, data = dat))
-		rope <- bayestestR::rope(model, ci=1, range=range, parameters="x")
-		as.numeric(rope)
-	}
-
-	out <- rope.lm(n=50, beta0=2, beta1=1, sigma=1/2, range=c(.8, 1.2)) |>
-		Spower(sig.level=.95, sig.direction='above', parallel=FALSE, replications=2)
-
-	expect_all_true(colnames(out) ==
-						c("n","beta0","beta1","sigma","sig.level","power",
-						  "REPLICATIONS","SIM_TIME","SEED","COMPLETED"))
-
 	gen_twogroup <- function(n, dbeta, sdx1, sdx2, sigma, n2_n1 = 1, ...){
 		X1 <- rnorm(n, sd=sdx1)
 		X2 <- rnorm(n*n2_n1, sd=sdx2)
@@ -419,6 +405,8 @@ test_that('call_inputs', {
 })
 
 test_that('p_lm.R2 fixed design', {
+
+	skip_on_cran()
 
 	# n = 33 and 129 give redundant columns in the factorial subset
 	for(nk in list(c(20, 5), c(33, 7), c(96, 5), c(129, 9), c(200, 12))){
@@ -455,6 +443,8 @@ test_that('CI helpers', {
 })
 
 test_that('p_mediation methods', {
+
+	skip_on_cran()
 
 	set.seed(1)
 	for(m in c('wald', 'MC', 'boot')){

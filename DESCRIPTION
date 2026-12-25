@@ -1,6 +1,6 @@
 Package: Spower
 Title: Power Analyses using Monte Carlo Simulations
-Version: 0.8
+Version: 0.8.1
 Authors@R: 
    person("Phil", family="Chalmers", email =
                      "rphilip.chalmers@gmail.com", role = c("aut", "cre"), 
@@ -46,7 +46,8 @@ Suggests:
     copula,
         effectsize,
 	MASS,
-	pwr
+	pwr,
+	testthat (>= 3.3.0)
 VignetteBuilder: knitr
 ByteCompile: yes
 License: GPL (>= 3)

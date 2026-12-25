@@ -1,3 +1,30 @@
+# Spower 0.8.1
+
+## Bug fixes
+
+- `p_anova.test()` and `gen_anova.test()` now treat `f` as the population
+  effect size when `n.ratios` are unequal. Previously the generated effect
+  was smaller than requested, so power was underestimated (e.g., `f = .25`
+  with `n.ratios = c(1, 2, 3)` generated data with `f = .227`). Equal group
+  sizes and analyses that specify `means` are not affected
+
+- `p_lm.R2()` and `gen_lm.R2()` with fixed predictors (the default) now use
+  uncorrelated predictors scaled so that the noncentrality parameter is
+  exactly `n * (R2 - R2_0) / R2.resid`, matching G*Power. Previously the
+  effect was slightly too small, mostly in small samples, and at some `n`
+  (e.g., `n = 33` with `k = 7`) the design contained redundant predictors
+
+- `p_var.test()` with `test = 'Bartlett'` and `correct = TRUE` now uses
+  `stats::bartlett.test()`, because the correction factor in
+  `EnvStats::varGroupTest()` was incorrect. The p-values change, mostly in
+  small samples
+
+## Tests
+
+- The built-in simulation functions are now compared with exact or published
+  power values, and `R CMD check` now runs the test suite (the slower
+  simulation tests are skipped on CRAN)
+
 # Spower 0.8
 
 - `update()` no longer defaults to `sig.level = .05`. Exactly one of
