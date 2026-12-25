@@ -66,6 +66,10 @@ p_lm.R2 <- function(n, R2, k, R2_0 = 0, k.R2_0 = 0, R2.resid=1-R2, fixed=TRUE,
 		stop('k.R2_0 must be less than k', call.=FALSE)
 	df <- gen_fun(n=n, k=k, R2=R2, R2_0=R2_0, k.R2_0=k.R2_0,
 				  R2.resid=R2.resid, ...)
+	if(!return_analysis){
+		p <- p_nested_F(df, k.R2_0=if(R2_0 == 0) 0 else k.R2_0)
+		if(!is.na(p)) return(p)
+	}
 	mod1 <- lm(y ~ ., df)
 	if(return_analysis) return(mod1)
 	mod0 <- if(R2_0 == 0) lm(y ~ 1, df)
@@ -82,11 +86,28 @@ p_lm.R2.random <- function(n, R2, k, R2_0 = 0, return_analysis = FALSE) {
 	data <- SimDesign::rmvnorm(n, sigma = Sigma)
 	y <- data[, 1]
 	X <- data[, -1]
-	model <- lm(y ~ X)
-	if(return_analysis) return(model)
-	f_values <- summary(model)$fstatistic
-	p <- unname(pf(f_values[1], f_values[2], f_values[3], lower.tail = FALSE))
-	p
+	if(return_analysis) return(lm(y ~ X))
+	p_nested_F(data.frame(y, X), k.R2_0=0)
+}
+
+# F-test comparing the model with all IVs to the model with the first k.R2_0 of the
+# nuisance IVs (columns 3, 4, ...), without the overhead of lm() and anova().
+# Returns NA if lm() is required (non-numeric or missing data, redundant IVs)
+p_nested_F <- function(df, k.R2_0){
+	if(!all(vapply(df, \(x) is.numeric(x) && is.null(dim(x)), logical(1L))) ||
+	   anyNA(df)) return(NA_real_)
+	y <- df[[1L]]
+	n <- length(y)
+	X <- cbind(1, as.matrix(df[-1L]))
+	df2 <- n - ncol(X)
+	if(df2 < 1L) return(NA_real_)
+	fit1 <- .lm.fit(X, y)
+	if(fit1$rank < ncol(X)) return(NA_real_)
+	fit0 <- .lm.fit(X[, c(1L, seq_len(k.R2_0) + 2L), drop=FALSE], y)
+	RSS1 <- sum(fit1$residuals^2)
+	RSS0 <- sum(fit0$residuals^2)
+	df1 <- ncol(X) - 1L - k.R2_0
+	pf(((RSS0 - RSS1) / df1) / (RSS1 / df2), df1, df2, lower.tail=FALSE)
 }
 
 if(FALSE){
@@ -117,26 +138,43 @@ if(FALSE){
 #' @export
 gen_lm.R2 <- function(n, k, R2, R2_0 = 0, k.R2_0 = 0,
 				   R2.resid=1-R2, fixed.X=TRUE, ...){
-	lst <- vector('list', k)
-	for(i in 1:k) lst[[i]] <- 0:1
-	x <- expand.grid(lst)
-	X <- if(nrow(x) < n)
-		x[rep(1:nrow(x), each=ceiling(n/nrow(x))), ]
-	else
-		x[floor(seq(1, nrow(x), length.out=n)),]
-	if(!fixed.X){
+	X <- if(fixed.X) fixed_design(n, k) else {
+		X <- factorial_design(n, k)
 		vec <- 1:nrow(X)
 		while(TRUE){
 			Xtmp <- X[sample(vec, n, replace=TRUE), , drop=FALSE]
 			if(all(apply(Xtmp, 2, var) > 0)) break
 		}
-		X <- scale(Xtmp)
-	} else X <- orthogonal_design(X[1:n, ])
+		scale(Xtmp)
+	}
 	colnames(X) <- paste0('X', 1:k)
 	R2s <- R2 - R2_0
 	betas <- c(sqrt(R2s), sqrt(R2_0), rep(0, k-2))
 	y <- colSums(betas * t(X)) + rnorm(n, 0, sqrt(R2.resid))
 	data.frame(y, X)
+}
+
+# balanced two-level factorial with at least n rows, or n of its rows when larger
+factorial_design <- function(n, k){
+	lst <- vector('list', k)
+	for(i in 1:k) lst[[i]] <- 0:1
+	x <- expand.grid(lst)
+	if(nrow(x) < n)
+		x[rep(1:nrow(x), each=ceiling(n/nrow(x))), ]
+	else
+		x[floor(seq(1, nrow(x), length.out=n)),]
+}
+
+# The fixed design only depends on n and k, so the last one is stored to avoid
+# rebuilding it in every replication
+fixed_design <- function(n, k){
+	last <- .SpowerEnv$fixed_design
+	if(is.null(last) || last$n != n || last$k != k){
+		last <- list(n=n, k=k,
+					 X=orthogonal_design(factorial_design(n, k)[1:n, ]))
+		.SpowerEnv$fixed_design <- last
+	}
+	last$X
 }
 
 # Centre and orthogonalise the columns of X, scaled so that colMeans(X^2) = 1.

@@ -55,7 +55,9 @@ sampling distribution. For both, the returned p-value is
 \code{2 * min(P(ab <= 0), P(ab >= 0))} over the \code{R} draws, so
 \code{p < sig.level} when the percentile \code{1 - sig.level}
 confidence interval excludes 0. These methods are more powerful than the
-Wald test, but \code{'boot'} in particular is much slower}
+Wald test, but \code{'boot'} in particular is much slower.
+All three methods use the two regressions implied by the model, which give
+the same estimates and Wald test as \code{\link[lavaan]{sem}}}
 
 \item{sd.X}{standard deviation for X}
 
@@ -73,7 +75,8 @@ to generate conditionally Gaussian distributed samples.
 User defined version of this function must include the argument \code{...}}
 
 \item{return_analysis}{logical; return the analysis object for further
-extraction and customization?}
+extraction and customization? Returns the model fitted with
+\code{\link[lavaan]{sem}}}
 
 \item{...}{additional arguments to be passed to \code{gen_fun}. Not used
 unless a customized \code{gen_fun} is defined}

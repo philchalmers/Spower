@@ -1,5 +1,15 @@
 # Spower 0.8.1
 
+## Performance
+
+- `p_mediation()` is now more than 100 times faster with `method = 'wald'` or
+  `'MC'`. The tests are computed from the two regressions implied by the
+  model, which give the same estimates and p-values as `lavaan::sem()`.
+  `return_analysis = TRUE` still returns the `lavaan` model
+
+- `p_lm.R2()` computes its F-test directly instead of using `lm()` and
+  `anova()`, and the fixed design matrix is reused across replications
+
 ## Bug fixes
 
 - `p_anova.test()` and `gen_anova.test()` now treat `f` as the population

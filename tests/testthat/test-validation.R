@@ -446,3 +446,67 @@ test_that('p_r.cat', {
 		   replications=500, verbose=FALSE) |>
 		expect_power(.05)
 })
+
+# The direct computations should give the same p-values as the modelling functions
+test_that('p_mediation matches lavaan', {
+
+	wald <- function(fit){
+		PE <- lavaan::parameterEstimates(fit)
+		PE$pvalue[PE$lhs == 'ab']
+	}
+	set.seed(1)
+	for(i in 1:10){
+		dat <- gen_mediation(n=40, a=.3, b=-.4, cprime=.2, sd.X=2, sd.M=1.5,
+							 sd.Y=3, dichotomous.X = i > 5)
+		gen <- function(...) dat
+		fit <- p_mediation(40, gen_fun=gen, return_analysis=TRUE)
+		expect_equal(p_mediation(40, gen_fun=gen), wald(fit), tolerance=1e-6)
+	}
+	# listwise deletion
+	dat$M[3] <- dat$Y[7] <- NA
+	fit <- p_mediation(40, gen_fun=gen, return_analysis=TRUE)
+	expect_equal(p_mediation(40, gen_fun=gen), wald(fit), tolerance=1e-6)
+	# estimates used by method = 'MC'
+	dat <- na.omit(dat)
+	V <- lavaan::vcov(fit)[c('a', 'b'), c('a', 'b')]
+	est <- Spower:::ols_slope(cbind(1, dat$M, dat$X), dat$Y)
+	expect_equal(est$est, unname(lavaan::coef(fit)['b']), tolerance=1e-6)
+	expect_equal(est$se^2, V['b', 'b'], tolerance=1e-6)
+	expect_equal(V['a', 'b'], 0, tolerance=1e-8)
+
+	dat$M <- dat$X
+	expect_error(p_mediation(40, gen_fun=gen), 'collinear')
+})
+
+test_that('p_lm.R2 matches lm', {
+
+	ref <- function(dat, k0 = 0){
+		mod0 <- if(k0 == 0) lm(y ~ 1, dat) else lm(y ~ ., dat[, c(1, 1:k0 + 2)])
+		anova(mod0, lm(y ~ ., dat))[2, 'Pr(>F)']
+	}
+	set.seed(1)
+	for(i in 1:5){
+		dat <- gen_lm.R2(30, k=5, R2=.3, R2_0=.1, k.R2_0=2, fixed.X = i > 2)
+		gen <- function(...) dat
+		expect_equal(p_lm.R2(30, R2=.3, k=5, gen_fun=gen), ref(dat))
+		expect_equal(p_lm.R2(30, R2=.3, k=5, R2_0=.1, k.R2_0=2, gen_fun=gen),
+					 ref(dat, 2))
+	}
+	# data that require lm()
+	dat$X5 <- factor(rep(c('a', 'b', 'c'), 10))
+	expect_equal(p_lm.R2(30, R2=.3, k=5, gen_fun=gen), ref(dat))
+	dat$X5 <- dat$X4
+	expect_equal(p_lm.R2(30, R2=.3, k=5, gen_fun=gen), ref(dat))
+
+	# random model
+	set.seed(2); p <- p_lm.R2(25, R2=.4, k=3, fixed=FALSE)
+	set.seed(2); fit <- p_lm.R2(25, R2=.4, k=3, fixed=FALSE, return_analysis=TRUE)
+	f <- summary(fit)$fstatistic
+	expect_equal(p, unname(pf(f[1], f[2], f[3], lower.tail=FALSE)))
+
+	# stored design follows n and k
+	X1 <- gen_lm.R2(40, k=3, R2=.2)[,-1]
+	X2 <- gen_lm.R2(40, k=4, R2=.2)[,-1]
+	expect_equal(dim(X2), c(40, 4))
+	expect_equal(gen_lm.R2(40, k=3, R2=.2)[,-1], X1)
+})

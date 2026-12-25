@@ -21,7 +21,9 @@
 #'    \code{2 * min(P(ab <= 0), P(ab >= 0))} over the \code{R} draws, so
 #'    \code{p < sig.level} when the percentile \code{1 - sig.level}
 #'    confidence interval excludes 0. These methods are more powerful than the
-#'    Wald test, but \code{'boot'} in particular is much slower
+#'    Wald test, but \code{'boot'} in particular is much slower.
+#'    All three methods use the two regressions implied by the model, which give
+#'    the same estimates and Wald test as \code{\link[lavaan]{sem}}
 #' @param R number of bootstrap or Monte Carlo draws when
 #'    \code{method = 'boot'} or \code{'MC'}. Ignored when \code{method = 'wald'}
 #' @param gen_fun function used to generate the required data.
@@ -33,12 +35,13 @@
 #' @param sd.M standard deviation for M
 #' @param sd.Y standard deviation for Y
 #' @param return_analysis logical; return the analysis object for further
-#'   extraction and customization?
+#'   extraction and customization? Returns the model fitted with
+#'   \code{\link[lavaan]{sem}}
 #' @param ... additional arguments to be passed to \code{gen_fun}. Not used
 #'   unless a customized \code{gen_fun} is defined
 #'
 #' @seealso \code{\link{gen_mediation}}
-#' @importFrom lavaan sem lavInspect parameterEstimates
+#' @importFrom lavaan sem lavInspect
 #' @return a single p-value
 #' @author Phil Chalmers \email{rphilip.chalmers@@gmail.com}
 #' @examples
@@ -95,6 +98,37 @@ p_mediation <- function(n, a, b, cprime, dichotomous.X=FALSE, method = 'wald',
 	dat <- gen_fun(n, a=a, b=b, cprime=cprime,
 				   sd.X=sd.X, sd.Y=sd.Y, sd.M=sd.M,
 				   dichotomous.X=dichotomous.X, ...)
+	if(return_analysis) return(mediation_sem(dat))
+	dat <- dat[, c('X', 'M', 'Y')]
+	if(anyNA(dat)) dat <- na.omit(dat)
+	X1 <- cbind(1, dat$X)
+	X2 <- cbind(1, dat$M, dat$X)
+	N <- nrow(dat)
+	if(method == 'boot'){
+		ab <- vapply(seq_len(R), \(i){
+			pick <- sample.int(N, N, replace=TRUE)
+			a <- .lm.fit(X1[pick, , drop=FALSE], dat$M[pick])$coefficients[2L]
+			b <- .lm.fit(X2[pick, , drop=FALSE], dat$Y[pick])$coefficients[2L]
+			a * b
+		}, numeric(1L))
+		return(p_percentile(ab))
+	}
+	# The model is a just-identified path model, hence the two regressions give
+	# the same ML estimates and SEs as lavaan::sem(). The estimates of a and b
+	# are asymptotically independent
+	a <- ols_slope(X1, dat$M)
+	b <- ols_slope(X2, dat$Y)
+	if(method == 'wald'){
+		z <- a$est * b$est / sqrt(a$est^2 * b$se^2 + b$est^2 * a$se^2)
+		p <- 2 * pnorm(abs(z), lower.tail=FALSE)   # joint test
+	} else {
+		p <- p_percentile(rnorm(R, a$est, a$se) * rnorm(R, b$est, b$se))
+	}
+	p
+}
+
+# mediation model fit with lavaan
+mediation_sem <- function(dat){
 	model <- '
 	       # direct effect
              Y ~ c*X
@@ -107,29 +141,19 @@ p_mediation <- function(n, a, b, cprime, dichotomous.X=FALSE, method = 'wald',
 	fit <- lavaan::sem(model, data=dat)
 	if(!lavaan::lavInspect(fit, 'converged'))
 		stop('Model did not converge')
-	if(return_analysis) return(fit)
-	if(method == 'wald'){
-		PE <- lavaan::parameterEstimates(fit)
-		p <- PE$pvalue[PE$lhs == 'ab']   # joint test
-	} else if(method == 'MC'){
-		est <- lavaan::coef(fit)[c('a', 'b')]
-		vc <- lavaan::vcov(fit)[c('a', 'b'), c('a', 'b')]
-		draws <- matrix(rnorm(R*2), R, 2) %*% chol(vc)
-		ab <- (draws[,1] + est[1]) * (draws[,2] + est[2])
-		p <- p_percentile(ab)
-	} else if(method == 'boot'){
-		X1 <- cbind(1, dat$X)
-		X2 <- cbind(1, dat$M, dat$X)
-		N <- nrow(dat)
-		ab <- vapply(seq_len(R), \(i){
-			pick <- sample.int(N, N, replace=TRUE)
-			a <- .lm.fit(X1[pick, , drop=FALSE], dat$M[pick])$coefficients[2L]
-			b <- .lm.fit(X2[pick, , drop=FALSE], dat$Y[pick])$coefficients[2L]
-			a * b
-		}, numeric(1L))
-		p <- p_percentile(ab)
-	}
-	p
+	fit
+}
+
+# estimate and ML standard error (n in the denominator) for the second column of X
+ols_slope <- function(X, y){
+	fit <- .lm.fit(X, y)
+	k <- ncol(X)
+	if(fit$rank < k)
+		stop('Mediation model could not be estimated (collinear variables)',
+			 call.=FALSE)
+	XtXinv <- chol2inv(fit$qr[seq_len(k), seq_len(k), drop=FALSE])
+	list(est = fit$coefficients[2L],
+		 se = sqrt(sum(fit$residuals^2) / nrow(X) * XtXinv[2L, 2L]))
 }
 
 # two-sided percentile p-value for H0: theta = 0 given draws of theta
