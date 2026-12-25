@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">Spower</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,6 +39,19 @@
       <small>Source: <a href="https://github.com/philchalmers/Spower/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.8.1" id="spower-081">Spower 0.8.1<a class="anchor" aria-label="anchor" href="#spower-081"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-0-8-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-8-1"></a></h3>
+<ul><li><p><code><a href="../reference/p_anova.test.html">p_anova.test()</a></code> and <code><a href="../reference/p_anova.test.html">gen_anova.test()</a></code> now treat <code>f</code> as the population effect size when <code>n.ratios</code> are unequal. Previously the generated effect was smaller than requested, so power was underestimated (e.g., <code>f = .25</code> with <code>n.ratios = c(1, 2, 3)</code> generated data with <code>f = .227</code>). Equal group sizes and analyses that specify <code>means</code> are not affected</p></li>
+<li><p><code><a href="../reference/p_lm.R2.html">p_lm.R2()</a></code> and <code><a href="../reference/p_lm.R2.html">gen_lm.R2()</a></code> with fixed predictors (the default) now use uncorrelated predictors scaled so that the noncentrality parameter is exactly <code>n * (R2 - R2_0) / R2.resid</code>, matching G*Power. Previously the effect was slightly too small, mostly in small samples, and at some <code>n</code> (e.g., <code>n = 33</code> with <code>k = 7</code>) the design contained redundant predictors</p></li>
+<li><p><code><a href="../reference/p_var.test.html">p_var.test()</a></code> with <code>test = 'Bartlett'</code> and <code>correct = TRUE</code> now uses <code><a href="https://rdrr.io/r/stats/bartlett.test.html" class="external-link">stats::bartlett.test()</a></code>, because the correction factor in <code><a href="https://alexkowa.github.io/EnvStats/reference/varGroupTest.html" class="external-link">EnvStats::varGroupTest()</a></code> was incorrect. The p-values change, mostly in small samples</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="tests-0-8-1">Tests<a class="anchor" aria-label="anchor" href="#tests-0-8-1"></a></h3>
+<ul><li>The built-in simulation functions are now compared with exact or published power values, and <code>R CMD check</code> now runs the test suite (the slower simulation tests are skipped on CRAN)</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.8" id="spower-08">Spower 0.8<a class="anchor" aria-label="anchor" href="#spower-08"></a></h2><p class="text-muted">CRAN release: 2026-12-11</p>
 <ul><li><p><code><a href="https://rdrr.io/r/stats/update.html" class="external-link">update()</a></code> no longer defaults to <code>sig.level = .05</code>. Exactly one of <code>sig.level</code> or <code>beta_alpha</code> must now be supplied; a bare <code>update(out)</code> is an error. Supplying <code>sig.level</code> to a compromise analysis converts it to a prospective/post-hoc result at that <code>sig.level</code></p></li>

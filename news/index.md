@@ -1,5 +1,41 @@
 # Changelog
 
+## Spower 0.8.1
+
+### Bug fixes
+
+- [`p_anova.test()`](https://philchalmers.github.io/Spower/reference/p_anova.test.md)
+  and
+  [`gen_anova.test()`](https://philchalmers.github.io/Spower/reference/p_anova.test.md)
+  now treat `f` as the population effect size when `n.ratios` are
+  unequal. Previously the generated effect was smaller than requested,
+  so power was underestimated (e.g., `f = .25` with
+  `n.ratios = c(1, 2, 3)` generated data with `f = .227`). Equal group
+  sizes and analyses that specify `means` are not affected
+
+- [`p_lm.R2()`](https://philchalmers.github.io/Spower/reference/p_lm.R2.md)
+  and
+  [`gen_lm.R2()`](https://philchalmers.github.io/Spower/reference/p_lm.R2.md)
+  with fixed predictors (the default) now use uncorrelated predictors
+  scaled so that the noncentrality parameter is exactly
+  `n * (R2 - R2_0) / R2.resid`, matching G\*Power. Previously the effect
+  was slightly too small, mostly in small samples, and at some `n`
+  (e.g., `n = 33` with `k = 7`) the design contained redundant
+  predictors
+
+- [`p_var.test()`](https://philchalmers.github.io/Spower/reference/p_var.test.md)
+  with `test = 'Bartlett'` and `correct = TRUE` now uses
+  [`stats::bartlett.test()`](https://rdrr.io/r/stats/bartlett.test.html),
+  because the correction factor in
+  [`EnvStats::varGroupTest()`](https://alexkowa.github.io/EnvStats/reference/varGroupTest.html)
+  was incorrect. The p-values change, mostly in small samples
+
+### Tests
+
+- The built-in simulation functions are now compared with exact or
+  published power values, and `R CMD check` now runs the test suite (the
+  slower simulation tests are skipped on CRAN)
+
 ## Spower 0.8
 
 CRAN release: 2026-12-11

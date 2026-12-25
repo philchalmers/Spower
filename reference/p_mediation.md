@@ -217,7 +217,7 @@ lm(Y ~ X, data=dat) |> coef()       # c = cprime + a*b
 #> 
 #> Estimate of power: 0.998
 #> 95% Confidence Interval: [0.995, 1.000]
-#> Execution time (H:M:S): 00:00:20
+#> Execution time (H:M:S): 00:00:22
 
   # sample size estimate for .95 power
   p_mediation(n=interval(50,200), a=sqrt(.35), b=sqrt(.35), cprime=.39) |>

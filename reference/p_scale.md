@@ -133,7 +133,7 @@ p_scale(30, scale=2, parent=parent, df=3)
 #> 
 #> Estimate of power: 0.904
 #> 95% Confidence Interval: [0.898, 0.910]
-#> Execution time (H:M:S): 00:00:16
+#> Execution time (H:M:S): 00:00:17
   p_scale(30, scale=2, test='Mood', parent=parent, df=3) |> Spower()
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────

@@ -117,7 +117,7 @@ p_ks.test(n=100, p1=pc, parent=pnorm, mean=0, sd=1)
 #> 
 #> Estimate of power: 0.823
 #> 95% Confidence Interval: [0.816, 0.831]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:03
   p_ks.test(n=100, p1=pc, parent=pnorm, mean=0, sd=1) |> Spower()
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
