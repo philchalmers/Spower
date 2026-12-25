@@ -762,6 +762,15 @@ as.data.frame(nbatch)
 # plot the results, but avoid further computations
 SpowerCurve(batch=nbatch)
 
+
+##################
+# estimate n at constant power while varying three inputs:
+
+# d (x-axis), alternative (colour), and allocation ratio n2_n1 (facets)
+p_t.test(n=NA) |>
+ 	SpowerCurve(d=c(.3, .5, .8), alternative=c('two.sided', 'greater'),
+ 				n2_n1=c(1, 2), power=.80, interval=c(10, 500))
+
 }
 
 }
