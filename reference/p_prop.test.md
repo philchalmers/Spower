@@ -188,7 +188,7 @@ p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #> 
 #> Estimate of power: 0.351
 #> 95% Confidence Interval: [0.342, 0.361]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:02
     Spower(p_prop.test(n=60, prop=.5, pi=.4))
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -202,7 +202,7 @@ p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #> 
 #> Estimate of power: 0.348
 #> 95% Confidence Interval: [0.339, 0.358]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:02
 
     # compare with switched null
     Spower(p_prop.test(n=60, h=h, pi=.5))
@@ -218,7 +218,7 @@ p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #> 
 #> Estimate of power: 0.256
 #> 95% Confidence Interval: [0.247, 0.264]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:02
     Spower(p_prop.test(n=60, prop=.4, pi=.5))
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -263,7 +263,7 @@ p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #> 
 #> Estimate of power: 0.699
 #> 95% Confidence Interval: [0.690, 0.708]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:02
 
     # same as above, but with continuity correction (default)
     p_prop.test(n=80, prop=c(.67, .5), alternative='greater') |>
@@ -280,7 +280,7 @@ p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #> 
 #> Estimate of power: 0.640
 #> 95% Confidence Interval: [0.630, 0.649]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:02
 
     # three-sample joint test, equal n's
     p_prop.test(n=50, prop=c(.6,.4,.7)) |> Spower()
@@ -296,7 +296,7 @@ p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #> 
 #> Estimate of power: 0.799
 #> 95% Confidence Interval: [0.791, 0.806]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:02
 
 # }
 ```

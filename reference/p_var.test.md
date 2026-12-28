@@ -162,7 +162,7 @@ p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
 #> 
 #> Estimate of power: 0.120
 #> 95% Confidence Interval: [0.114, 0.127]
-#> Execution time (H:M:S): 00:00:33
+#> Execution time (H:M:S): 00:00:28
 
   # sample size per group to achieve 80% power
   p_var.test(n=interval(100, 2000), vars=c(10,9,11)) |> Spower(power=.80)
@@ -178,6 +178,6 @@ p_var.test(100, vars=c(10, 9, 11), test = 'Bartlett')
 #> 
 #> Estimate of n: 1109.5
 #> 95% Confidence Interval: [1104.5, 1114.6]
-#> Execution time (H:M:S): 00:02:26
+#> Execution time (H:M:S): 00:02:01
 # }
 ```

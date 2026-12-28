@@ -19,6 +19,9 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/gpower_examples.html">G*Power examples evaluated with Spower</a></li>
+    <li><a class="dropdown-item" href="../articles/Spower_assumptions.html">Power when assumptions fail</a></li>
+    <li><a class="dropdown-item" href="../articles/Spower_custom.html">Writing your own simulation experiments</a></li>
+    <li><a class="dropdown-item" href="../articles/Spower_planning.html">Planning a study with power curves and uncertain effect sizes</a></li>
     <li><a class="dropdown-item" href="../articles/Spower_TypeSM.html">Conditional Power Analyses via Type M and Type S errors</a></li>
     <li><a class="dropdown-item" href="../articles/SpowerIntro_logicals.html">Logical Vectors, Bayesian power analyses, and ROPEs</a></li>
     <li><a class="dropdown-item" href="../articles/SpowerIntro.html">Introduction to the Spower package</a></li>
@@ -40,36 +43,18 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.8.1" id="spower-081">Spower 0.8.1<a class="anchor" aria-label="anchor" href="#spower-081"></a></h2>
-<div class="section level3">
-<h3 id="performance-0-8-1">Performance<a class="anchor" aria-label="anchor" href="#performance-0-8-1"></a></h3>
 <ul><li><p><code><a href="../reference/p_mediation.html">p_mediation()</a></code> is now more than 100 times faster with <code>method = 'wald'</code> or <code>'MC'</code>. The tests are computed from the two regressions implied by the model, which give the same estimates and p-values as <code><a href="https://rdrr.io/pkg/lavaan/man/sem.html" class="external-link">lavaan::sem()</a></code>. <code>return_analysis = TRUE</code> still returns the <code>lavaan</code> model</p></li>
 <li><p><code><a href="../reference/p_lm.R2.html">p_lm.R2()</a></code> computes its F-test directly instead of using <code><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm()</a></code> and <code><a href="https://rdrr.io/r/stats/anova.html" class="external-link">anova()</a></code>, and the fixed design matrix is reused across replications</p></li>
-</ul></div>
-<div class="section level3">
+</ul><div class="section level3">
 <h3 id="bug-fixes-0-8-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-8-1"></a></h3>
 <ul><li><p><code><a href="../reference/p_anova.test.html">p_anova.test()</a></code> and <code><a href="../reference/p_anova.test.html">gen_anova.test()</a></code> now treat <code>f</code> as the population effect size when <code>n.ratios</code> are unequal. Previously the generated effect was smaller than requested, so power was underestimated (e.g., <code>f = .25</code> with <code>n.ratios = c(1, 2, 3)</code> generated data with <code>f = .227</code>). Equal group sizes and analyses that specify <code>means</code> are not affected</p></li>
 <li><p><code><a href="../reference/p_lm.R2.html">p_lm.R2()</a></code> and <code><a href="../reference/p_lm.R2.html">gen_lm.R2()</a></code> with fixed predictors (the default) now use uncorrelated predictors scaled so that the noncentrality parameter is exactly <code>n * (R2 - R2_0) / R2.resid</code>, matching G*Power. Previously the effect was slightly too small, mostly in small samples, and at some <code>n</code> (e.g., <code>n = 33</code> with <code>k = 7</code>) the design contained redundant predictors</p></li>
 <li><p><code><a href="../reference/p_var.test.html">p_var.test()</a></code> with <code>test = 'Bartlett'</code> and <code>correct = TRUE</code> now uses <code><a href="https://rdrr.io/r/stats/bartlett.test.html" class="external-link">stats::bartlett.test()</a></code>, because the correction factor in <code><a href="https://alexkowa.github.io/EnvStats/reference/varGroupTest.html" class="external-link">EnvStats::varGroupTest()</a></code> was incorrect. The p-values change, mostly in small samples</p></li>
-</ul></div>
-<div class="section level3">
-<h3 id="power-curves-0-8-1">Power curves<a class="anchor" aria-label="anchor" href="#power-curves-0-8-1"></a></h3>
-<ul><li><p><code><a href="../reference/SpowerCurve.html">SpowerCurve()</a></code> gains <code>target.power</code> to mark one or more power levels with horizontal reference lines, uses a colour-blind safe palette, and labels the power axis and facets more clearly</p></li>
+<li><p><code><a href="../reference/SpowerCurve.html">SpowerCurve()</a></code> gains <code>target.power</code> to mark one or more power levels with horizontal reference lines, uses a colour-blind safe palette, and labels the power axis and facets more clearly</p></li>
 <li><p>When printing to the console <code><a href="../reference/SpowerCurve.html">SpowerCurve()</a></code> now shows one table of estimates, rather than the complete <code><a href="../reference/Spower.html">Spower()</a></code> output for each point. Similarly, <code><a href="../reference/SpowerBatch.html">SpowerBatch()</a></code> no longer prints each condition twice</p></li>
 <li><p><code><a href="../reference/getLastSpower.html">getLastSpower()</a></code> now returns all conditions after using <code><a href="../reference/SpowerCurve.html">SpowerCurve()</a></code>, and so can be passed to <code>SpowerCurve(batch = getLastSpower())</code></p></li>
 <li><p><code><a href="../reference/SpowerCurve.html">SpowerCurve()</a></code> now draws experiments that return more than one p-value (using the first), and groups the curves when both <code>power</code> and other inputs vary</p></li>
-<li><p><code><a href="../reference/SpowerCurve.html">SpowerCurve()</a></code> and <code><a href="../reference/SpowerBatch.html">SpowerBatch()</a></code> now have their own help pages</p></li>
-</ul></div>
-<div class="section level3">
-<h3 id="tests-0-8-1">Tests<a class="anchor" aria-label="anchor" href="#tests-0-8-1"></a></h3>
-<ul><li>The built-in simulation functions are now compared with exact or published power values, and <code>R CMD check</code> now runs the test suite (the slower simulation tests are skipped on CRAN)</li>
-</ul></div>
-<div class="section level3">
-<h3 id="output-and-documentation-0-8-1">Output and documentation<a class="anchor" aria-label="anchor" href="#output-and-documentation-0-8-1"></a></h3>
-<ul><li><p>Printing a <code>Spower</code> object now sends everything to the standard output. Previously the estimates were sent to the message stream, so were lost by <code><a href="https://rdrr.io/r/utils/capture.output.html" class="external-link">capture.output()</a></code> and in R Markdown chunks with <code>message = FALSE</code>. The object is also returned invisibly</p></li>
 <li><p>Confidence intervals for power now use the Wilson interval, which does not collapse to a single value when the estimated power is 0 or 1</p></li>
-<li><p><code><a href="../reference/Spower.html">Spower()</a></code> checks that <code>power</code>, <code>sig.level</code>, and <code>predCI</code> are between 0 and 1, and reports the original error when the simulation experiment cannot be evaluated (e.g., <code>argument "d" is missing</code>)</p></li>
-<li><p><code>citation("Spower")</code> now returns the associated publication</p></li>
-<li><p>The G*Power vignette lists which function matches each G*Power test</p></li>
 </ul></div>
 </div>
     <div class="section level2">

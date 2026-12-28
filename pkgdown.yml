@@ -3,10 +3,13 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   gpower_examples: gpower_examples.html
+  Spower_assumptions: Spower_assumptions.html
+  Spower_custom: Spower_custom.html
+  Spower_planning: Spower_planning.html
   Spower_TypeSM: Spower_TypeSM.html
   SpowerIntro_logicals: SpowerIntro_logicals.html
   SpowerIntro: SpowerIntro.html
-last_built: 2026-12-25T21:07Z
+last_built: 2026-12-28T01:13Z
 urls:
   reference: https://philchalmers.github.io/Spower/reference
   article: https://philchalmers.github.io/Spower/articles

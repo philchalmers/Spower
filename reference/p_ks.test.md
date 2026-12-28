@@ -117,7 +117,7 @@ p_ks.test(n=100, p1=pc, parent=pnorm, mean=0, sd=1)
 #> 
 #> Estimate of power: 0.832
 #> 95% Confidence Interval: [0.825, 0.839]
-#> Execution time (H:M:S): 00:00:04
+#> Execution time (H:M:S): 00:00:02
   p_ks.test(n=100, p1=pc, parent=pnorm, mean=0, sd=1) |> Spower()
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -131,7 +131,7 @@ p_ks.test(n=100, p1=pc, parent=pnorm, mean=0, sd=1)
 #> 
 #> Estimate of power: 0.141
 #> 95% Confidence Interval: [0.135, 0.148]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:01
 
 # }
 ```

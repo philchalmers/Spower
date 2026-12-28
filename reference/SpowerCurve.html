@@ -33,6 +33,9 @@ variable inputs rather than precision of a given input."><meta property="og:imag
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/gpower_examples.html">G*Power examples evaluated with Spower</a></li>
+    <li><a class="dropdown-item" href="../articles/Spower_assumptions.html">Power when assumptions fail</a></li>
+    <li><a class="dropdown-item" href="../articles/Spower_custom.html">Writing your own simulation experiments</a></li>
+    <li><a class="dropdown-item" href="../articles/Spower_planning.html">Planning a study with power curves and uncertain effect sizes</a></li>
     <li><a class="dropdown-item" href="../articles/Spower_TypeSM.html">Conditional Power Analyses via Type M and Type S errors</a></li>
     <li><a class="dropdown-item" href="../articles/SpowerIntro_logicals.html">Logical Vectors, Bayesian power analyses, and ROPEs</a></li>
     <li><a class="dropdown-item" href="../articles/SpowerIntro.html">Introduction to the Spower package</a></li>
@@ -535,9 +538,9 @@ avoid recomputing</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ sig.level   : num  0.05 0.05 0.05 0.05 0.05 0.05 0.05 0.05 0.05 0.05 ...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ power       : num  0.123 0.27 0.629 0.916 0.492 ...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ REPLICATIONS: num  2500 2500 2500 2500 2500 2500 2500 2500 2500 2500 ...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ SIM_TIME    : num  0.736 0.776 0.809 0.875 0.916 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ SIM_TIME    : num  0.478 0.49 0.526 0.603 0.508 ...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ SEED        : int  1295422019 557426564 1496375399 411384912 308352696 320836075 1744667379 690839246 564038893 1811623626 ...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ COMPLETED   : chr  "Fri Dec 25 21:13:28 2026" "Fri Dec 25 21:13:28 2026" "Fri Dec 25 21:13:29 2026" "Fri Dec 25 21:13:30 2026" ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ COMPLETED   : chr  "Mon Dec 28 01:17:47 2026" "Mon Dec 28 01:17:47 2026" "Mon Dec 28 01:17:48 2026" "Mon Dec 28 01:17:48 2026" ...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ CI.low      : num  0.111 0.253 0.61 0.905 0.473 ...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ CI.high     : num  0.137 0.287 0.648 0.927 0.512 ...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. - attr(*, "design_names")=List of 6</span>
@@ -562,7 +565,7 @@ avoid recomputing</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. .. ..$ collate : chr "C"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. .. ..$ ctype   : chr "C.UTF-8"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. .. ..$ tz      : chr "UTC"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. .. ..$ date    : chr "2026-12-25"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. .. ..$ date    : chr "2026-12-28"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. .. ..$ pandoc  : chr "3.8.3 @ /opt/hostedtoolcache/pandoc/3.8.3/x64/ (via rmarkdown)"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. .. ..$ quarto  : chr "NA"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. .. ..- attr(*, "class")= chr [1:2] "platform_info" "list"</span>
@@ -585,8 +588,8 @@ avoid recomputing</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ seeds                   : int 1295422019</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ stored_Random.seeds_list: NULL</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ ncores                  : int 1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ date_completed          : 'noquote' chr "Fri Dec 25 21:13:28 2026"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ total_elapsed_time      : num 0.736</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ date_completed          : 'noquote' chr "Mon Dec 28 01:17:47 2026"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ total_elapsed_time      : num 0.478</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ error_seeds             : tibble [0 × 0] (S3: tbl_df/tbl/data.frame)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  Named list()</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ warning_seeds           : tibble [0 × 0] (S3: tbl_df/tbl/data.frame)</span>
@@ -602,13 +605,13 @@ avoid recomputing</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ log_times               :List of 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. ..$ : tibble [2,500 × 2] (S3: tbl_df/tbl/data.frame)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. .. ..$ generate: num [1:2500] 0 0 0 0 0 0 0 0 0 0 ...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. .. ..$ analyse : num [1:2500] 0 0 0.001 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. .. ..$ analyse : num [1:2500] 0.001 0 0 0 0.001 ...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ fixed_objects           :List of 5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. ..$ sig.level    : num 0.05</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. ..$ sig.direction: chr "below"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. ..$ expr         : language p_t.test(n = 30, d = 0.2)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. ..$ pick         : chr(0) </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. ..$ parent_frame :&lt;environment: 0x55f7b46f56a0&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. ..$ parent_frame :&lt;environment: 0x556d3069f558&gt; </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ SEED_history            : int 1295422019</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ power.CI                : num [1, 1:2] 0.111 0.137</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. ..- attr(*, "dimnames")=List of 2</span>
@@ -632,7 +635,7 @@ avoid recomputing</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. ..- attr(*, "Design.ID")= int 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ beta_alpha     : NULL</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ expected       : logi FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ elapsed_time   : Named num 0.75</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ elapsed_time   : Named num 0.488</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  .. ..- attr(*, "names")= chr "elapsed"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ sig.direction  : chr "below"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..$ select         : NULL</span>
@@ -932,13 +935,13 @@ avoid recomputing</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     super:  &lt;ggproto object: Class Guides, gg&gt; </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. @ mapping    : &lt;ggplot2::mapping&gt;List of 4</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ x     : language ~.data[["n"]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..- attr(*, ".Environment")=&lt;environment: 0x55f7bb42fcb0&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..- attr(*, ".Environment")=&lt;environment: 0x556d32fd13e0&gt; </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ y     : language ~.data[["power"]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..- attr(*, ".Environment")=&lt;environment: 0x55f7bb42fcb0&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..- attr(*, ".Environment")=&lt;environment: 0x556d32fd13e0&gt; </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ colour: language ~.data[["d"]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..- attr(*, ".Environment")=&lt;environment: 0x55f7bb42fcb0&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..- attr(*, ".Environment")=&lt;environment: 0x556d32fd13e0&gt; </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ fill  : language ~.data[["d"]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..- attr(*, ".Environment")=&lt;environment: 0x55f7bb42fcb0&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. ..  ..- attr(*, ".Environment")=&lt;environment: 0x556d32fd13e0&gt; </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. - attr(*, "class")= chr [1:2] "uneval" "gg"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. @ theme      : &lt;theme&gt;List of 144</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ line                            : &lt;ggplot2::element_line&gt;</span>
@@ -1389,24 +1392,24 @@ avoid recomputing</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. $ alt   : chr ""</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. - attr(*, "class")= chr "gg"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. @ meta       : list()</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. @ plot_env   : &lt;environment: 0x55f7bb42fcb0&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. @ plot_env   : &lt;environment: 0x556d32fd13e0&gt; </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="va">build</span><span class="op">$</span><span class="va">plot</span><span class="op">$</span><span class="va">data</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               n   d sig.level  power REPLICATIONS SIM_TIME       SEED</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_1  30 0.2      0.05 0.1232         2500    0.736 1295422019</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_2  90 0.2      0.05 0.2696         2500    0.776  557426564</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_3 270 0.2      0.05 0.6292         2500    0.809 1496375399</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_4 550 0.2      0.05 0.9164         2500    0.875  411384912</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_5  30 0.5      0.05 0.4924         2500    0.916  308352696</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_6  90 0.5      0.05 0.9232         2500    0.729  320836075</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_1  30 0.2      0.05 0.1232         2500    0.478 1295422019</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_2  90 0.2      0.05 0.2696         2500    0.490  557426564</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_3 270 0.2      0.05 0.6292         2500    0.526 1496375399</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_4 550 0.2      0.05 0.9164         2500    0.603  411384912</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_5  30 0.5      0.05 0.4924         2500    0.508  308352696</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_6  90 0.5      0.05 0.9232         2500    0.505  320836075</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                            COMPLETED    CI.low   CI.high</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_1 Fri Dec 25 21:13:28 2026 0.1108915 0.1366647</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_2 Fri Dec 25 21:13:28 2026 0.2525685 0.2873385</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_3 Fri Dec 25 21:13:29 2026 0.6100813 0.6479223</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_4 Fri Dec 25 21:13:30 2026 0.9049008 0.9266215</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_5 Fri Dec 25 21:13:31 2026 0.4728293 0.5119940</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_6 Fri Dec 25 21:13:32 2026 0.9121008 0.9330006</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_1 Mon Dec 28 01:17:47 2026 0.1108915 0.1366647</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_2 Mon Dec 28 01:17:47 2026 0.2525685 0.2873385</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_3 Mon Dec 28 01:17:48 2026 0.6100813 0.6479223</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_4 Mon Dec 28 01:17:48 2026 0.9049008 0.9266215</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_5 Mon Dec 28 01:17:49 2026 0.4728293 0.5119940</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> CONDITION_6 Mon Dec 28 01:17:50 2026 0.9121008 0.9330006</span>
 <span class="r-in"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">power</span>, linetype<span class="op">=</span><span class="va">d</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="SpowerCurve-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
