@@ -16,5 +16,10 @@ rmarkdown::render("SpowerIntro.Rmd")
 rmarkdown::render("SpowerIntro_logicals.Rmd")
 rmarkdown::render("Spower_TypeSM.Rmd")
 rmarkdown::render("gpower_examples.Rmd")
+rmarkdown::render("Spower_custom.Rmd")
+rmarkdown::render("Spower_assumptions.Rmd")
+rmarkdown::render("Spower_planning.Rmd")
 SimDesign::SimClean("SpowerIntro.html", "SpowerIntro_logicals.html",
-					"Spower_TypeSM.html", "gpower_examples.html")
+					"Spower_TypeSM.html", "gpower_examples.html",
+					"Spower_custom.html", "Spower_assumptions.html",
+					"Spower_planning.html")

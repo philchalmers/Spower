@@ -47,6 +47,7 @@ Suggests:
     copula,
         effectsize,
 	MASS,
+	nlme,
 	pwr,
 	testthat (>= 3.3.0)
 VignetteBuilder: knitr

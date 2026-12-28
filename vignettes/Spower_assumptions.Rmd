@@ -1,0 +1,305 @@
+---
+title: "Power when assumptions fail"
+author: Phil Chalmers
+date: "December 27, 2026"
+output: 
+  bookdown::html_document2:
+    base_format: rmarkdown::html_vignette
+    number_sections: false
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Power when assumptions fail}
+  %\VignetteEncoding{UTF-8}
+  %\VignetteEngine{knitr::rmarkdown}
+---
+
+```{r include=FALSE}
+library(Spower)
+set.seed(42)
+formals(SpowerCurve)$plotly <- FALSE
+```
+
+```{r include=FALSE}
+eval <- as.logical(Sys.getenv("SPOWER_EVAL"))
+if(is.na(eval)) eval <- FALSE  # set to FALSE for normal run
+store <- list()
+if(!eval)
+	store <- readRDS(system.file("intro5.rds", package = 'Spower'))
+```
+
+```{r include=eval}
+getwd()
+```
+
+Standard power analyses assume that the data will satisfy the assumptions of the planned test. Real data often don't, in which case a sample size computed under ideal conditions may be too small, or the test itself may no longer control its Type I error rate. As `Spower` simulates the data directly, the consequences of the data generation-analysis misfit can be studied by changing how the data are generated while leaving the analysis alone.
+
+There are two questions to ask, in this order:
+
+1) **Is the test still valid?** When the null hypothesis is true, is it rejected close to $\alpha$ of the time?
+2) **If so, how much power does it have?**
+
+The order matters because the power of a test that rejects too often under the null is not necessarily meaningful, particularly in the case of liberal Type I error behaviour (a.k.a. rejecting the null more often than the target $\alpha$). In `Spower` the first question doesn't require any new tools: set the effect size to its null value, and the estimated "power" is the Type I error rate.
+
+```{r eval=eval}
+# all assumptions met; should be close to .05
+null <- p_t.test(n=30, d=0) |> Spower()
+null
+```
+
+```{r echo=FALSE, collapse=TRUE}
+if(eval) store$null <- null
+null <- store$null
+print(null)
+```
+
+# Changing how the data are generated
+
+Many of the `p_*` functions contain a `gen_fun` argument for supplying a different data generation function. For `p_t.test()`, for example, this function must
+
+- return a `list` with one (one-sample) or two (two-sample, paired) numeric vectors, and
+- include `...` in its arguments, as `p_t.test()` also passes arguments that your function may not need.
+
+Any additional arguments your function needs, such as a parameter controlling skewness, can be given directly to `p_t.test()`. Standard arguments such as `n2_n1` only need to be listed if your function uses them.
+
+As an example, the following draws scores from a chi-square distribution that has been standardized to have a mean of 0 and a standard deviation of 1, and then shifted by $d$. The effect size therefore means the same thing as it does with normal data. Smaller values of `df` give more skewness ($\sqrt{8/df}$).
+
+```{r}
+rskew <- function(n, df) (rchisq(n, df=df) - df) / sqrt(2*df)
+
+gen_skew <- function(n, d, df, n2_n1=1, type='two.sample', ...){
+	group1 <- rskew(n, df=df) + d
+	if(type == 'one.sample') return(list(group1))
+	group2 <- rskew(n*n2_n1, df=df)
+	list(group1, group2)
+}
+```
+
+It is good practice to check the properties of a new generation function with a large sample, which is done below.
+
+```{r}
+dat <- gen_skew(n=100000, d=.5, df=2)
+sapply(dat, \(x) c(mean=mean(x), sd=sd(x), skew=mean(scale(x)^3)))
+```
+
+# Skewed data
+
+## One-sample tests
+
+The one-sample $t$-test (and therefore the paired version too, as this is just a one-sample test on the difference scores) is known to be sensitive to skewness in small samples. Below we estimate the Type I error rate for skewed populations over a range of sample sizes. `SpowerCurve()` really just plots rejection rates, so setting `d=0` and marking the nominal rate with `target.power` gives a plot of the Type I error rate instead.
+
+```{r eval=eval}
+library(ggplot2)
+
+skew.curve <- p_t.test(d=0, type='one.sample', gen_fun=gen_skew) |> 
+	SpowerCurve(n=c(10, 20, 40, 80, 160, 320), df=c(1, 4, 100), 
+				target.power=.05, replications=10000) + 
+	labs(title='Type I Error Curve', y='Type I error rate')
+skew.curve
+```
+
+```{r echo=FALSE, collapse=TRUE}
+if(eval) store$skew.curve <- skew.curve
+skew.curve <- store$skew.curve
+print(skew.curve)
+```
+
+With near-normal data (`df=100`) the error rate is close to .05 at every sample size. For the skewed populations it's too high in small samples, and approaches the nominal rate as $n$ increases, as you'd expect from the central limit theorem. In the most skewed population (`df=1`) it's more than twice the nominal rate at $n=20$. The nice thing about this plot is that it shows how large a sample is "large enough" for a particular degree of skewness, which no single rule of thumb can tell you.
+
+## Two-sample tests
+
+When two groups have the *same* skewed shape and equal sizes, most of the skewness cancels out in the difference between the means.
+
+```{r eval=eval}
+skew.two <- p_t.test(n=20, d=0, gen_fun=gen_skew, df=1) |> Spower()
+skew.two
+```
+
+```{r echo=FALSE, collapse=TRUE}
+if(eval) store$skew.two <- skew.two
+skew.two <- store$skew.two
+print(skew.two)
+```
+
+This test doesn't reject too often, even with severe skewness and only $n=20$ per group. The same population was a serious problem for the one-sample test though, so be careful about carrying conclusions about robustness over from one design to another.
+
+# Unequal variances
+
+For two groups the bigger problem is unequal variances combined with unequal sample sizes. There's no need for a custom generation function here, as `p_t.test()` accepts the standard deviations through `sds`. Below the first group has $n=20$ and the second is either the same size or three times as large, and Student's $t$-test (`var.equal=TRUE`) is compared with Welch's (`var.equal=FALSE`).
+
+```{r eval=eval}
+# smaller group has the larger SD
+small.sd2 <- p_t.test(n=20, d=0, sds=c(2,1)) |> 
+	SpowerBatch(n2_n1=c(1, 3), var.equal=c(TRUE, FALSE))
+as.data.frame(small.sd2)
+
+# larger group has the larger SD
+large.sd2 <- p_t.test(n=20, d=0, sds=c(1,2)) |> 
+	SpowerBatch(n2_n1=c(1, 3), var.equal=c(TRUE, FALSE))
+as.data.frame(large.sd2)
+```
+
+```{r echo=FALSE, collapse=TRUE}
+if(eval){
+	store$small.sd2 <- as.data.frame(small.sd2)
+	store$large.sd2 <- as.data.frame(large.sd2)
+}
+store$small.sd2
+store$large.sd2
+```
+
+With equal group sizes both tests are close to .05. With unequal sizes, however, Student's test rejects far too often when the smaller group is more variable, and far too rarely when the larger group is more variable. Welch's test stays close to the nominal rate throughout.
+
+So what does Welch's test cost you when the variances are in fact equal? This can be checked in the same way.
+
+```{r eval=eval}
+welch.cost <- p_t.test(n=20, d=.7, n2_n1=3) |> 
+	SpowerBatch(var.equal=c(TRUE, FALSE))
+as.data.frame(welch.cost)
+```
+
+```{r echo=FALSE, collapse=TRUE}
+if(eval) store$welch.cost <- as.data.frame(welch.cost)
+store$welch.cost
+```
+
+Not much, which is one reason Welch's test is often recommended as the default.
+
+## More than two groups
+
+The same idea applies to the one-way ANOVA. `p_anova.test()` accepts `means`, `sds` and `n.ratios`, so setting the means to be equal gives the null condition. Below, the smallest group is also the most variable.
+
+```{r eval=eval}
+anova.null <- p_anova.test(n=15, k=3, n.ratios=c(1,2,3), 
+						   means=c(0,0,0), sds=c(3,2,1)) |> 
+	SpowerBatch(var.equal=c(TRUE, FALSE))
+as.data.frame(anova.null)
+```
+
+```{r echo=FALSE, collapse=TRUE}
+if(eval) store$anova.null <- as.data.frame(anova.null)
+store$anova.null
+```
+
+As in the two-group case the classical test is too liberal, while the Welch version stays close to .05.
+
+# Choosing between tests
+
+Suppose we expect the outcome to be strongly skewed in both groups (e.g., response times), with the treatment shifting the distribution. Is the $t$-test still a sensible choice, or would the Wilcoxon rank-sum test be better? To find out, we can write a small experiment that returns a named vector so that both tests are evaluated on the same datasets.
+
+```{r}
+p_compare <- function(n, d, df){
+	dat <- gen_skew(n=n, d=d, df=df)
+	c(wilcoxon = wilcox.test(dat[[1]], dat[[2]])$p.value,
+	  welch    = t.test(dat[[1]], dat[[2]])$p.value)
+}
+```
+
+As before, validity first, then power.
+
+```{r eval=eval}
+compare.null <- p_compare(n=50, d=0, df=2) |> Spower()
+compare.null
+```
+
+```{r echo=FALSE, collapse=TRUE}
+if(eval) store$compare.null <- compare.null
+compare.null <- store$compare.null
+print(compare.null)
+```
+
+```{r eval=eval}
+compare <- p_compare(n=50, d=.5, df=2) |> Spower()
+compare
+```
+
+```{r echo=FALSE, collapse=TRUE}
+if(eval) store$compare <- compare
+compare <- store$compare
+print(compare)
+```
+
+Both tests are valid here, and the Wilcoxon test is considerably more powerful. To see what this means in practice, let's look at the sample sizes. As the experiment returns two $p$-values, `select` indicates which one to use when solving.
+
+```{r eval=eval}
+compare.n <- p_compare(n=interval(10, 150), d=.5, df=2) |> 
+	Spower(power=.80, select='wilcoxon')
+compare.n
+```
+
+```{r echo=FALSE, collapse=TRUE}
+if(eval) store$compare.n <- compare.n
+compare.n <- store$compare.n
+print(compare.n)
+```
+
+For reference, the usual calculation for a $t$-test with normal data gives
+
+```{r}
+power.t.test(delta=.5, power=.80)$n
+```
+
+That all said, there are two cautions here worth noting. First, with normal data (or a large `df`) the advantage disappears, so the choice should be justified by what is known about the outcome *before* the data are collected. Second, the Wilcoxon test is not a general remedy for violated assumptions. It compares the whole distributions rather than the means, and is itself affected by unequal variances:
+
+```{r}
+p_wilcox.unequal <- function(n1, n2, sd1, sd2)
+	wilcox.test(rnorm(n1, sd=sd1), rnorm(n2, sd=sd2))$p.value
+```
+
+```{r eval=eval}
+wilcox.unequal <- p_wilcox.unequal(n1=20, n2=60, sd1=2, sd2=1) |> Spower()
+wilcox.unequal
+```
+
+```{r echo=FALSE, collapse=TRUE}
+if(eval) store$wilcox.unequal <- wilcox.unequal
+wilcox.unequal <- store$wilcox.unequal
+print(wilcox.unequal)
+```
+
+# Correcting the significance level
+
+If a test is too liberal and there's no good alternative, a criterion analysis can be used to find the `sig.level` that gets you back to the intended error rate. Set the effect to zero, set `power` to the desired Type I error rate, and solve for `sig.level`. Note that a small `predCI.tol` is used here as the target is close to 0.
+
+```{r eval=eval}
+crit <- p_t.test(n=20, d=0, type='one.sample', gen_fun=gen_skew, df=1) |> 
+	Spower(power=.05, sig.level=NA, interval=c(.0001, .10), predCI.tol=.007)
+crit
+```
+
+```{r echo=FALSE, collapse=TRUE}
+if(eval) store$crit <- crit
+crit <- store$crit
+print(crit)
+```
+
+We can then look at the power using this corrected level, and compare it with the uncorrected value.
+
+```{r eval=eval}
+alphas <- c(.05, crit$sig.level)
+corrected <- p_t.test(n=20, d=.6, type='one.sample', gen_fun=gen_skew, df=1) |> 
+	SpowerBatch(sig.level=alphas)
+as.data.frame(corrected)
+```
+
+```{r echo=FALSE, collapse=TRUE}
+if(eval) store$corrected <- as.data.frame(corrected)
+store$corrected
+```
+
+The correction is expensive in this example: power drops from about .92 to .40. It's also only as good as the population you assumed, so I'd treat this approach as a sensitivity check rather than as a substitute for a test that is robust in the first place.
+
+# Summary
+
+- Check the Type I error rate with a null effect before reading anything into the power.
+- Use `gen_fun` to change the population, and arguments such as `sds` and `var.equal` where they're available.
+- Standardize custom distributions so that the effect size keeps its meaning.
+- Robustness depends on the design. Unequal variances with unequal group sizes, and skewness in small one-sample or paired designs, are the ones to watch out for.
+
+```{r include=FALSE, eval=eval}
+# replications not needed for printing, so remove to keep the package small
+store <- lapply(store, \(x){
+	if(inherits(x, 'Spower')) attr(x, 'extra_info')$stored_results <- NULL
+	x
+})
+saveRDS(store, '../inst/intro5.rds', compress='xz') # rebuild package when done
+```
