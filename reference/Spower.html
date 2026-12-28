@@ -280,7 +280,9 @@ to obtain the last estimated power object</p></dd>
 <dt id="arg-select">select<a class="anchor" aria-label="anchor" href="#arg-select"></a></dt>
 <dd><p>a character vector indicating which elements to
 extract from the provided simulation experiment function. By default,
-all elements from the provided function will be used, however if the
+all elements from the provided function will be used for
+prospective/post-hoc power, while all other analyses use only the first
+element (or the first element in <code>select</code>). If the
 provided function contains information not relevant to the power
 computations (e.g., parameter estimates, standard errors, etc) then these
 should be ignored. To extract the complete results post-analysis use
@@ -568,10 +570,10 @@ over the prior sampling distribution for <code>d</code></p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $date_completed</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] Mon Dec 28 01:13:15 2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] Mon Dec 28 13:56:04 2026</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $total_elapsed_time</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2.07s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2.09s</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $fixed_objects</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $fixed_objects$sig.level</span>
@@ -587,7 +589,7 @@ over the prior sampling distribution for <code>d</code></p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> character(0)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $fixed_objects$parent_frame</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x556d243736d0&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x5652abad3588&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $SEED_history</span>
@@ -654,7 +656,7 @@ over the prior sampling distribution for <code>d</code></p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $time</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 12.29s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 10.81s</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $iterations</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 95</span>
@@ -696,7 +698,7 @@ over the prior sampling distribution for <code>d</code></p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Estimate of n: <span style="color: #0000BB;">64.2</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 95% Confidence Interval: [<span style="color: #0000BB;">63.3</span>, <span style="color: #0000BB;">65.0</span>]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:12</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:10</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># same as above, but in parallel with 2 cores</span></span></span>
 <span class="r-in"><span><span class="va">out.par</span> <span class="op">&lt;-</span> <span class="fu"><a href="p_t.test.html">p_t.test</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu">interval</span><span class="op">(</span><span class="fl">2</span>,<span class="fl">500</span><span class="op">)</span>, d <span class="op">=</span> <span class="fl">.5</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
@@ -719,7 +721,7 @@ over the prior sampling distribution for <code>d</code></p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $time</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 15.42s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 14.02s</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $iterations</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 94</span>
@@ -782,7 +784,7 @@ over the prior sampling distribution for <code>d</code></p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Estimate of n: <span style="color: #0000BB;">64.2</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 95% Confidence Interval: [<span style="color: #0000BB;">63.5</span>, <span style="color: #0000BB;">65.0</span>]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:08</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:07</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Solve d to get .80 power (sensitivity power analysis)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="p_t.test.html">p_t.test</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">50</span>, d <span class="op">=</span> <span class="fu">interval</span><span class="op">(</span><span class="fl">.1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">Spower</span><span class="op">(</span>power<span class="op">=</span><span class="fl">.8</span><span class="op">)</span></span></span>
@@ -798,7 +800,7 @@ over the prior sampling distribution for <code>d</code></p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Estimate of d: <span style="color: #0000BB;">0.565</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 95% Confidence Interval: [<span style="color: #0000BB;">0.562</span>, <span style="color: #0000BB;">0.568</span>]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:09</span>
 <span class="r-in"><span><span class="fu">pwr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/pwr/man/pwr.t.test.html" class="external-link">pwr.t.test</a></span><span class="op">(</span>n<span class="op">=</span><span class="fl">50</span>, power<span class="op">=</span><span class="fl">.80</span><span class="op">)</span> <span class="co"># compare</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      Two-sample t test power calculation </span>
@@ -827,7 +829,7 @@ over the prior sampling distribution for <code>d</code></p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Estimate of sig.level: <span style="color: #0000BB;">0.102</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 95% Confidence Interval: [<span style="color: #0000BB;">0.099</span>, <span style="color: #0000BB;">0.104</span>]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:09</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Solve beta/alpha ratio to specific error trade-off constant</span></span></span>
 <span class="r-in"><span><span class="co">#   (compromise power analysis)</span></span></span>
@@ -931,7 +933,7 @@ over the prior sampling distribution for <code>d</code></p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Estimate of power: <span style="color: #0000BB;">0.663</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 95% Confidence Interval: [<span style="color: #0000BB;">0.654</span>, <span style="color: #0000BB;">0.672</span>]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:02</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:01</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># A priori power analysis using expected power</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="p_t.test.html">p_t.test</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu">interval</span><span class="op">(</span><span class="fl">2</span>,<span class="fl">500</span><span class="op">)</span>, d <span class="op">=</span> <span class="fu">d_prior</span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">Spower</span><span class="op">(</span>power<span class="op">=</span><span class="fl">.8</span><span class="op">)</span></span></span>
@@ -947,7 +949,7 @@ over the prior sampling distribution for <code>d</code></p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Estimate of n: <span style="color: #0000BB;">74.2</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 95% Confidence Interval: [<span style="color: #0000BB;">72.9</span>, <span style="color: #0000BB;">75.6</span>]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:14</span>
 <span class="r-in"><span><span class="fu">pwr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/pwr/man/pwr.t.test.html" class="external-link">pwr.t.test</a></span><span class="op">(</span>d<span class="op">=</span><span class="fl">.5</span>, power<span class="op">=</span><span class="fl">.80</span><span class="op">)</span> <span class="co"># expected power result higher than fixed d</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      Two-sample t test power calculation </span>
@@ -1107,7 +1109,7 @@ over the prior sampling distribution for <code>d</code></p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Estimate of power: <span style="color: #0000BB;">0.782</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 95% Confidence Interval: [<span style="color: #0000BB;">0.774</span>, <span style="color: #0000BB;">0.790</span>]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:03</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Execution time (H:M:S): 00:00:02</span>
 <span class="r-in"><span><span class="fu">ci_equiv.t.test</span><span class="op">(</span>n<span class="op">=</span><span class="fl">1000</span>, d<span class="op">=</span><span class="fl">.2</span>, tol<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">.1</span>, <span class="fl">.5</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">Spower</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Spower Results</span> <span style="color: #00BBBB;">──────────────────────────────────────────────────────────────</span></span>

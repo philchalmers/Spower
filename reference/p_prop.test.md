@@ -202,7 +202,7 @@ p_prop.test(50, prop=matrix(c(.5, .65, .7, .5), 2, 2), exact=TRUE)
 #> 
 #> Estimate of power: 0.348
 #> 95% Confidence Interval: [0.339, 0.358]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:01
 
     # compare with switched null
     Spower(p_prop.test(n=60, h=h, pi=.5))

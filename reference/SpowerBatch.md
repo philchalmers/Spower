@@ -212,10 +212,12 @@ as.data.frame(x, ...)
 
   a character vector indicating which elements to extract from the
   provided simulation experiment function. By default, all elements from
-  the provided function will be used, however if the provided function
-  contains information not relevant to the power computations (e.g.,
-  parameter estimates, standard errors, etc) then these should be
-  ignored. To extract the complete results post-analysis use
+  the provided function will be used for prospective/post-hoc power,
+  while all other analyses use only the first element (or the first
+  element in `select`). If the provided function contains information
+  not relevant to the power computations (e.g., parameter estimates,
+  standard errors, etc) then these should be ignored. To extract the
+  complete results post-analysis use
   [`SimResults`](http://philchalmers.github.io/SimDesign/reference/SimResults.md)
   to allow manual summarizing of the stored results (applicable only
   with prospective/post-hoc power)

@@ -237,10 +237,12 @@ interval(lower, upper, integer, check.interval = FALSE)
 
   a character vector indicating which elements to extract from the
   provided simulation experiment function. By default, all elements from
-  the provided function will be used, however if the provided function
-  contains information not relevant to the power computations (e.g.,
-  parameter estimates, standard errors, etc) then these should be
-  ignored. To extract the complete results post-analysis use
+  the provided function will be used for prospective/post-hoc power,
+  while all other analyses use only the first element (or the first
+  element in `select`). If the provided function contains information
+  not relevant to the power computations (e.g., parameter estimates,
+  standard errors, etc) then these should be ignored. To extract the
+  complete results post-analysis use
   [`SimResults`](http://philchalmers.github.io/SimDesign/reference/SimResults.md)
   to allow manual summarizing of the stored results (applicable only
   with prospective/post-hoc power)
@@ -532,10 +534,10 @@ summary(out)   # extra information
 #> [1] 1
 #> 
 #> $date_completed
-#> [1] Mon Dec 28 01:13:15 2026
+#> [1] Mon Dec 28 13:56:04 2026
 #> 
 #> $total_elapsed_time
-#> [1] 2.07s
+#> [1] 2.09s
 #> 
 #> $fixed_objects
 #> $fixed_objects$sig.level
@@ -551,7 +553,7 @@ summary(out)   # extra information
 #> character(0)
 #> 
 #> $fixed_objects$parent_frame
-#> <environment: 0x556d243736d0>
+#> <environment: 0x5652abad3588>
 #> 
 #> 
 #> $SEED_history
@@ -618,7 +620,7 @@ summary(out)  # extra information
 #> [1] TRUE
 #> 
 #> $time
-#> [1] 12.29s
+#> [1] 10.81s
 #> 
 #> $iterations
 #> [1] 95
@@ -660,7 +662,7 @@ p_t.test(n = NA, d = .5) |> Spower(power=.8, interval=c(2,500))
 #> 
 #> Estimate of n: 64.2
 #> 95% Confidence Interval: [63.3, 65.0]
-#> Execution time (H:M:S): 00:00:12
+#> Execution time (H:M:S): 00:00:10
 
 # same as above, but in parallel with 2 cores
 out.par <- p_t.test(n = interval(2,500), d = .5) |>
@@ -683,7 +685,7 @@ summary(out.par)
 #> [1] TRUE
 #> 
 #> $time
-#> [1] 15.42s
+#> [1] 14.02s
 #> 
 #> $iterations
 #> [1] 94
@@ -746,7 +748,7 @@ p_t.test(n = interval(2,500), d = .5) |>
 #> 
 #> Estimate of n: 64.2
 #> 95% Confidence Interval: [63.5, 65.0]
-#> Execution time (H:M:S): 00:00:08
+#> Execution time (H:M:S): 00:00:07
 
 # Solve d to get .80 power (sensitivity power analysis)
 p_t.test(n = 50, d = interval(.1, 2)) |> Spower(power=.8)
@@ -762,7 +764,7 @@ p_t.test(n = 50, d = interval(.1, 2)) |> Spower(power=.8)
 #> 
 #> Estimate of d: 0.565
 #> 95% Confidence Interval: [0.562, 0.568]
-#> Execution time (H:M:S): 00:00:10
+#> Execution time (H:M:S): 00:00:09
 pwr::pwr.t.test(n=50, power=.80) # compare
 #> 
 #>      Two-sample t test power calculation 
@@ -791,7 +793,7 @@ p_t.test(n = 50, d = .5) |> Spower(power=.80, sig.level=NA)
 #> 
 #> Estimate of sig.level: 0.102
 #> 95% Confidence Interval: [0.099, 0.104]
-#> Execution time (H:M:S): 00:00:10
+#> Execution time (H:M:S): 00:00:09
 
 # Solve beta/alpha ratio to specific error trade-off constant
 #   (compromise power analysis)
@@ -895,7 +897,7 @@ p_t.test(n = 50, d = d_prior()) |> Spower()
 #> 
 #> Estimate of power: 0.663
 #> 95% Confidence Interval: [0.654, 0.672]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:01
 
 # A priori power analysis using expected power
 p_t.test(n = interval(2,500), d = d_prior()) |> Spower(power=.8)
@@ -911,7 +913,7 @@ p_t.test(n = interval(2,500), d = d_prior()) |> Spower(power=.8)
 #> 
 #> Estimate of n: 74.2
 #> 95% Confidence Interval: [72.9, 75.6]
-#> Execution time (H:M:S): 00:00:16
+#> Execution time (H:M:S): 00:00:14
 pwr::pwr.t.test(d=.5, power=.80) # expected power result higher than fixed d
 #> 
 #>      Two-sample t test power calculation 
@@ -1071,7 +1073,7 @@ ci_equiv.t.test(n=2000, d=.2, tol=c(.1, .3)) |> Spower()
 #> 
 #> Estimate of power: 0.782
 #> 95% Confidence Interval: [0.774, 0.790]
-#> Execution time (H:M:S): 00:00:03
+#> Execution time (H:M:S): 00:00:02
 ci_equiv.t.test(n=1000, d=.2, tol=c(.1, .5)) |> Spower()
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────

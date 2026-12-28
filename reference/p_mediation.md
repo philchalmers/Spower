@@ -239,7 +239,7 @@ lm(Y ~ X, data=dat) |> coef()       # c = cprime + a*b
 #> 
 #> Estimate of n: 51.0
 #> 95% Confidence Interval: [NA, NA]
-#> Execution time (H:M:S): 00:01:21
+#> Execution time (H:M:S): 00:01:15
 
 # }
 ```

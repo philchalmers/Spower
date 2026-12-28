@@ -193,7 +193,7 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #> 
 #> Estimate of n: 83.8
 #> 95% Confidence Interval: [82.8, 84.6]
-#> Execution time (H:M:S): 00:00:26
+#> Execution time (H:M:S): 00:00:23
 
     pwr::pwr.r.test(r=0.1, power=0.80)
 #> 
@@ -218,7 +218,7 @@ p_r(50, .5, rho=.60, return_analysis=TRUE)
 #> 
 #> Estimate of n: 782.1
 #> 95% Confidence Interval: [772.3, 796.2]
-#> Execution time (H:M:S): 00:00:31
+#> Execution time (H:M:S): 00:00:28
 
 # }
 ```

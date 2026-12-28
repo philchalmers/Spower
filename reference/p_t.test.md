@@ -341,7 +341,7 @@ p_t.test(n=100, d=0.5, gen_fun=my.gen_fun, df1=10, df2=5)
 #> 
 #> Estimate of power: 0.051
 #> 95% Confidence Interval: [0.049, 0.054]
-#> Execution time (H:M:S): 00:00:07
+#> Execution time (H:M:S): 00:00:06
 
 # }
 ```

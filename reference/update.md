@@ -136,7 +136,7 @@ update(out, beta_alpha=4)
 #> 
 #> Estimate of power (1-beta): 0.743
 #> 95% Confidence Interval: [0.734, 0.752]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:01
 
 # }
 ```
