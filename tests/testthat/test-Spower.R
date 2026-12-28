@@ -510,6 +510,36 @@ test_that('keep sig.direction', {
 
 })
 
+test_that('solve with multiple outputs uses the first', {
+
+	# one value per replication for SimSolve()
+	fo <- list(sig.direction='below')
+	cond <- data.frame(sig.level=.05)
+	res <- data.frame(a=c(.01, .02, .5, .03), b=1)
+	expect_equal(Spower:::Internal_Summarise(cond, res, fo), c(power=.75))
+	expect_equal(Spower:::Internal_Summarise(cond, res, c(fo, select='b')), c(power=0))
+	expect_equal(Spower:::Internal_Summarise(cond, res, list(select=c('b', 'a'))),
+				 c(power=0))
+	expect_equal(Spower:::Internal_Summarise(cond, res < .05, fo), c(power=.75))
+	cond$sig.level <- .95
+	expect_equal(Spower:::Internal_Summarise(cond, 1 - res, list(sig.direction='above')),
+				 c(power=.75))
+
+	skip_on_cran()
+
+	# second p-value has less power, so the solution was too large when pooled
+	set.seed(1234)
+	n <- pwr::pwr.t.test(d=.5, power=.80)$n
+	p_two <- function(n) c(a=p_t.test(n=n, d=.5), b=p_t.test(n=n, d=.3))
+	out <- Spower(p_two(n=interval(10, 300)), power=.80, verbose=FALSE)
+	expect_lt(abs(out$n - n), 5)
+
+	p_up <- function(n) 1 - p_two(n)
+	out <- Spower(p_up(n=interval(10, 300)), power=.80, sig.level=.95,
+				  sig.direction='above', verbose=FALSE)
+	expect_lt(abs(out$n - n), 5)
+})
+
 test_that('printed output', {
 
 	set.seed(1)

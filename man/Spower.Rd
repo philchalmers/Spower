@@ -180,7 +180,9 @@ to obtain the last estimated power object}
 
 \item{select}{a character vector indicating which elements to
 extract from the provided simulation experiment function. By default,
-all elements from the provided function will be used, however if the
+all elements from the provided function will be used for
+prospective/post-hoc power, while all other analyses use only the first
+element (or the first element in \code{select}). If the
 provided function contains information not relevant to the power
 computations (e.g., parameter estimates, standard errors, etc) then these
 should be ignored. To extract the complete results post-analysis use

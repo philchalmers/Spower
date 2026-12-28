@@ -85,13 +85,15 @@ select_results <- function(results, fixed_objects){
 	as.matrix(results)
 }
 
+# Used when solving. Only the first (selected) output is summarised because SimSolve()
+# pools everything returned here when fitting its interpolation model
 Internal_Summarise <- function(condition, results, fixed_objects) {
-	results <- select_results(results, fixed_objects)
+	results <- select_results(results, fixed_objects)[ , 1L, drop=FALSE]
 	if(is.logical(results))
 		results <- !results
 	ret <- c(power = SimDesign::EDR(results, alpha = condition$sig.level, unname=TRUE))
 	if(!is.null(fixed_objects$sig.direction) &&
-	   fixed_objects$sig.direction == 'above') ret[1] <- 1 - ret[1]
+	   fixed_objects$sig.direction == 'above') ret <- 1 - ret
 	ret
 }
 
