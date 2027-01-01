@@ -65,7 +65,7 @@ p_mcnemar.test <- function(n, prop, OR=NULL, prop.disc=NULL,
 	dat <- gen_fun(n=n, prop=prop, ...)
 	ret <- mcnemar.test(dat, correct=correct)
 	if(return_analysis) return(ret)
-	p <- ret$p.value
+	p <- defined_p(ret$p.value)
 	p
 }
 

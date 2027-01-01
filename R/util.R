@@ -188,6 +188,10 @@ compromise_root <- function(alpha, beta_alpha, ...)
 	compromise(alpha, ...) - beta_alpha
 
 
+# degenerate tables (e.g., no successes in any group) give an undefined statistic.
+# These samples cannot reject H0, so are kept as p = 1 rather than being re-drawn
+defined_p <- function(p) if(is.nan(p)) 1 else p
+
 # convert r to d
 r2d <- function(rho, n0, n1){
 	N <- n0 + n1

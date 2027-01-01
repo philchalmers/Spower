@@ -89,7 +89,7 @@ p_chisq.test <- function(n, w, df, correct = TRUE, P0 = NULL, P = NULL,
 		chisq.test(tab, correct=correct, p=P0)
 	}
 	if(return_analysis) return(ret)
-	p <- ret$p.value
+	p <- defined_p(ret$p.value)
 	p
 }
 

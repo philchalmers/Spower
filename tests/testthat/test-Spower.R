@@ -489,6 +489,27 @@ test_that('p_lm.R2 fixed design', {
 	expect_equal(out$power, ref(129, 9, .15, .1, 5), tolerance=.06)
 })
 
+test_that('undefined p-values', {
+
+	# no events, so the test statistics are 0/0
+	expect_equal(suppressWarnings(p_prop.test(n=10, prop=c(0, 0))), 1)
+	expect_equal(p_mcnemar.test(n=10, prop=diag(2)/2), 1)
+	expect_equal(suppressWarnings(
+		p_chisq.test(n=10, P=matrix(c(.5, .5, 0, 0), 2))), 1)
+
+	# power matches full enumeration when such samples are common
+	n <- 40; prop <- c(.005, .05)
+	grid <- expand.grid(a=0:n, b=0:n)
+	ps <- suppressWarnings(mapply(\(a, b)
+		prop.test(c(a, b), c(n, n), correct=FALSE)$p.value, grid$a, grid$b))
+	exact <- sum((dbinom(grid$a, n, prop[1]) * dbinom(grid$b, n, prop[2]))[which(ps <= .05)])
+	set.seed(1)
+	out <- suppressWarnings(Spower(p_prop.test(n=n, prop=prop, correct=FALSE),
+								   replications=20000, verbose=FALSE))
+	expect_equal(out$power, exact, tolerance=4*sqrt(exact*(1-exact)/20000)/exact)
+	expect_false('ERRORS' %in% names(out))
+})
+
 test_that('CI helpers', {
 	expect_false(is.outside_CI(.3, c(.2, .4)))
 	expect_true(is.outside_CI(.5, c(.2, .4)))

@@ -114,7 +114,7 @@ p_prop.test <- function(n, h, prop = NULL, pi = .5,
 		binom.test(dat[1,1], n=n, p=pi, alternative=alternative)
 	}
 	if(return_analysis) return(ret)
-	p <-  ret$p.value
+	p <- defined_p(ret$p.value)
 	p
 }
 
