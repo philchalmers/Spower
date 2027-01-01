@@ -48,7 +48,7 @@ p_scale <- function(n, scale, n2_n1 = 1,  alternative = 'two.sided',
 					return_analysis = FALSE){
 	stopifnot(test %in% c('Ansari', 'Mood'))
 	dat1 <- parent(n, ...)
-	dat2 <- parent(n*n2_n1, ...) * scale
+	dat2 <- parent(group_n(n, n2_n1), ...) * scale
 	ret <- if(test == 'Ansari')
 		if(return_analysis)
 			ansari.test(dat1, dat2, exact=exact, alternative=alternative)

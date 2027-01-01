@@ -206,7 +206,7 @@ gen_t.test <- function(n, d, n2_n1 = 1, r = NULL, type = 'two.sample',
 		} else means <- c(d, 0)
 		# same draws as rnorm(n, mean, sd) when r_pre_post = 0
 		z1 <- rnorm(n)
-		z2 <- rnorm(n * n2_n1)
+		z2 <- rnorm(group_n(n, n2_n1))
 		if(type == 'paired' && r_pre_post != 0)
 			z2 <- r_pre_post * z1 + sqrt(1 - r_pre_post^2) * z2
 		group1 <- means[1] + sds[1] * z1

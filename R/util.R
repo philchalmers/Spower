@@ -157,6 +157,10 @@ has.decimals <- function(x){
 	isTRUE(any(abs(x - intx) > 0))
 }
 
+# group sizes given the allocation ratios. Guards against floating point results just
+# below an integer (e.g., 100 * 1.15 = 114.99...), which are otherwise truncated
+group_n <- function(n, ratio) floor(n * ratio + 1e-8)
+
 # compute beta/alpha ratio given different alpha
 compromise <- function(alpha, sim, Design, Summarise, fixed_objects = NULL){
 	Design$sig.level <- alpha

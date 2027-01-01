@@ -362,6 +362,16 @@ test_that('p_anova.test unequal n with f', {
 	expect_equal(out$power, ref, tolerance=.05)
 })
 
+test_that('group sizes with decimal ratios', {
+	# 100 * 1.15 is slightly less than 115
+	expect_length(gen_t.test(n=100, d=.5, n2_n1=1.15)[[2]], 115L)
+	expect_length(gen_kruskal.test(n=100, k=2, n.ratios=c(1, 1.15), means=c(0, 0))[[2]], 115L)
+	expect_equal(nrow(gen_anova.test(n=100, k=3, f=.2, n.ratios=c(1, 1.15, 1.15))), 330L)
+	expect_equal(nrow(gen_var.test(n=100, vars=c(1, 2), n.ratios=c(1, 1.15))), 215L)
+	expect_equal(gen_prop.test(n=100, prop=c(.5, .5), n.ratios=c(1, 1.15))[2, ], c(100, 115))
+	expect_error(gen_anova.test(n=10, k=2, f=.2, n.ratios=c(1, 1.15)))
+})
+
 test_that('p_glm families', {
 
 	set.seed(1)

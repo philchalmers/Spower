@@ -50,7 +50,7 @@
 #' @export
 p_ks.test <- function(n, p1, p2, n2_n1 = 1, alternative = 'two.sided',
 					  parent = NULL, return_analysis = FALSE, ...) {
-	n2 <- n2_n1 * n
+	n2 <- group_n(n, n2_n1)
 	dat1 <- p1(n=n)
 	if(is.null(parent)){
 		dat2 <- p2(n=n2)

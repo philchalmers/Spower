@@ -133,11 +133,11 @@ gen_prop.test <- function(n, h, prop = NULL, pi = .5, n.ratios = rep(1, length(p
 		# pwr::ES.h(prop, pi) == h
 	}
 	stopifnot(length(n) == 1)
-	n.each <- n * n.ratios
-	stopifnot(all.equal(n.each, as.integer(n.each)))
+	n.each <- group_n(n, n.ratios)
+	stopifnot(all.equal(n.each, n * n.ratios))
 	dat <- if(length(prop) > 1){
 		sapply(1:length(prop), \(i){
-			vals <- rbinom(n * n.ratios[i], 1, prob=prop[i])
+			vals <- rbinom(n.each[i], 1, prob=prop[i])
 			c(sum(vals), length(vals))
 		})
 	} else {

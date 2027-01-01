@@ -68,12 +68,12 @@ gen_anova.test <- function(n, k, f, n.ratios = rep(1, k),
 	stopifnot(length(n) == 1)
 	stopifnot(length(n.ratios) == k)
 	if(is.null(sds)) sds <- rep(1, k)
-	group <- rep(factor(1:k), times = n*n.ratios)
-	n.each <- n*n.ratios
-	stopifnot(all.equal(n.each, as.integer(n.each)))
+	group <- rep(factor(1:k), times = group_n(n, n.ratios))
+	n.each <- group_n(n, n.ratios)
+	stopifnot(all.equal(n.each, n*n.ratios))
 	if(!is.null(means)){
 		dv <- lapply(1:k, \(i)
-					 rnorm(n*n.ratios[i], mean=means[i], sd=sds[i]))
+					 rnorm(n.each[i], mean=means[i], sd=sds[i]))
 		df <- data.frame(group=group, DV = unlist(dv))
 	} else {
 		# use f

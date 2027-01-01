@@ -87,7 +87,7 @@ p_2r <- function(n, r.ab, r.ab2 = NULL, r.ac, r.bc,
 		R2 <- matrix(c(1,r.ab2, r.ab2, 1), 2, 2)
 		cnms <- c('y', 'x')
 		df1 <- data.frame(gen_fun(n, R=R1, ...))
-		df2 <- data.frame(gen_fun(n * n2_n1, R=R2, ...))
+		df2 <- data.frame(gen_fun(group_n(n, n2_n1), R=R2, ...))
 		colnames(df1) <- colnames(df2) <- cnms
 		dat <- list(sample1=df1, sample2=df2)
 	} else if(type == 'overlap'){

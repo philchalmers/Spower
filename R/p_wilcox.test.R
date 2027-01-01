@@ -59,7 +59,7 @@ p_wilcox.test <- function(n, d, n2_n1 = 1, mu=0,
 	} else {
 		paired <- type == 'paired'
 		if(paired) stopifnot(n2_n1 == 1)
-		dat2 <- parent2(n*n2_n1, d)
+		dat2 <- parent2(group_n(n, n2_n1), d)
 		wilcox.test(dat1, dat2, paired=paired, alternative=alternative,
 					mu=mu, correct=correct, exact=exact)
 	}

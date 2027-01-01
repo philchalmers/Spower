@@ -64,7 +64,7 @@ p_kruskal.test <- function(n, k, means, n.ratios = rep(1, k),
 #' @export
 gen_kruskal.test <- function(n, k, n.ratios, means, ...){
 	dat <- vector('list', k)
-	ns <- n * n.ratios
+	ns <- group_n(n, n.ratios)
 	for(g in 1:k)
 		dat[[g]] <- rnorm(ns[g], mean=means[g])
 	dat
