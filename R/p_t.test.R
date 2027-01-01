@@ -198,7 +198,7 @@ gen_t.test <- function(n, d, n2_n1 = 1, r = NULL, type = 'two.sample',
 		sds <- if(type == 'one.sample') 1 else c(1,1)
 	if(type == 'one.sample'){
 		DV <- if(!is.null(means))
-			rnorm(n, mean=means, sd=sds) else rnorm(n, mean=d)
+			rnorm(n, mean=means, sd=sds) else rnorm(n, mean=d, sd=sds)
 		dat <- list(DV)
 	} else {
 		if(!is.null(means)){

@@ -235,6 +235,13 @@ test_that('p_t.test paired r_pre_post and dz', {
 	expect_error(p_t.test(n=34, d=.5, dz=.5, type='paired'), 'only one')
 })
 
+test_that('p_t.test one-sample sds', {
+	set.seed(1)
+	x <- gen_t.test(n=50, d=.5, type='one.sample', sds=3)[[1]]
+	set.seed(1)
+	expect_equal(x, rnorm(50, mean=.5, sd=3))
+})
+
 test_that('p_var.test Bartlett correction', {
 
 	set.seed(1)
