@@ -73,44 +73,59 @@ is.CI_within <- function(CI, interval){
 	interval[1] < CI[1] && CI[2] < interval[2]
 }
 
+# proportion of significant results in each column. Logical outputs are already
+# significance flags, so sig.level and sig.direction only apply to numeric outputs
+rejection_rate <- function(results, sig.level, sig.direction = NULL){
+	if(is.logical(results)) return(colMeans(results, na.rm=TRUE))
+	ret <- SimDesign::EDR(results, alpha=sig.level)
+	if(identical(sig.direction, 'above')) ret <- 1 - ret
+	flags <- attr(results, 'flags')
+	if(any(flags)) ret[flags] <- colMeans(results[ , flags, drop=FALSE], na.rm=TRUE)
+	ret
+}
+
 # apply Spower(..., select) and check for list outputs
 select_results <- function(results, fixed_objects){
 	if(!is.data.frame(results) && is.list(results) && is.null(fixed_objects$select))
 		stop('Returning list in experiment requires using Spower(..., select)', call.=FALSE)
 	if(!is.null(fixed_objects$select)){
-		results <- if(!is.data.frame(results) && is.list(results)){
-			do.call(rbind, lapply(results, \(x) do.call(c, x[fixed_objects$select])))
-		} else results[ ,fixed_objects$select, drop=FALSE]
+		if(!is.data.frame(results) && is.list(results)){
+			flags <- unlist(lapply(results[[1L]][fixed_objects$select],
+								   \(x) rep(is.logical(x), length(x))))
+			results <- do.call(rbind, lapply(results, \(x) do.call(c, x[fixed_objects$select])))
+			attr(results, 'flags') <- flags
+			return(results)
+		}
+		results <- results[ ,fixed_objects$select, drop=FALSE]
 	}
-	as.matrix(results)
+	flags <- if(is.data.frame(results)) vapply(results, is.logical, logical(1L))
+	results <- as.matrix(results)
+	# logical columns are coerced to 0/1 when combined with numeric columns
+	attr(results, 'flags') <- flags
+	results
 }
 
 # Used when solving. Only the first (selected) output is summarised because SimSolve()
 # pools everything returned here when fitting its interpolation model
 Internal_Summarise <- function(condition, results, fixed_objects) {
-	results <- select_results(results, fixed_objects)[ , 1L, drop=FALSE]
-	if(is.logical(results))
-		results <- !results
-	ret <- c(power = SimDesign::EDR(results, alpha = condition$sig.level, unname=TRUE))
-	if(!is.null(fixed_objects$sig.direction) &&
-	   fixed_objects$sig.direction == 'above') ret <- 1 - ret
-	ret
+	results <- select_results(results, fixed_objects)
+	flags <- attr(results, 'flags')[1L]
+	results <- results[ , 1L, drop=FALSE]
+	attr(results, 'flags') <- flags
+	c(power = unname(rejection_rate(results, condition$sig.level,
+									fixed_objects$sig.direction)))
 }
 
 Internal_Summarise.Full <- function(condition, results, fixed_objects) {
 	results <- select_results(results, fixed_objects)
-	if(is.logical(results))
-		results <- !results
-	ret <- c(power = SimDesign::EDR(results, alpha = condition$sig.level,
-									unname=ifelse(ncol(results) > 1, FALSE, TRUE)))
-	if(!is.null(fixed_objects$sig.direction) &&
-	   fixed_objects$sig.direction == 'above') ret <- 1 - ret
-	ret
+	ret <- rejection_rate(results, condition$sig.level, fixed_objects$sig.direction)
+	if(length(ret) == 1L) ret <- unname(ret)
+	c(power = ret)
 }
 
 Internal_Summarise4Compromise <- function(condition, results, fixed_objects = NULL) {
 	results <- select_results(results, fixed_objects)
-	if(is.logical(results))
+	if(is.logical(results) || isTRUE(attr(results, 'flags')[[1L]]))
 		stop('Compromise analyses (beta_alpha) require p-value outputs, not logicals',
 			 call.=FALSE)
 	rate <- SimDesign::EDR(results[,1], alpha=condition$sig.level)

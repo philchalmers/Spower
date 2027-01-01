@@ -99,6 +99,30 @@ test_that('Spower', {
 
 })
 
+test_that('logical outputs', {
+
+	# flags are not affected by sig.direction or by the other selected outputs
+	flag <- function(n, d) p_t.test(n=n, d=d) < .05
+	both <- function(n, d){
+		p <- p_t.test(n=n, d=d)
+		list(sig = p < .05, p = p)
+	}
+	both_df <- function(n, d) as.data.frame(both(n=n, d=d))
+	run <- function(expr, ...){
+		set.seed(1)
+		eval(substitute(Spower(expr, replications=200, verbose=FALSE, ...)))
+	}
+	ref <- run(p_t.test(n=50, d=.5))$power
+	expect_equal(run(flag(n=50, d=.5))$power, ref)
+	expect_equal(run(flag(n=50, d=.5), sig.direction='above')$power, ref)
+	for(out in list(run(both(n=50, d=.5), select=c('sig', 'p')),
+					run(both_df(n=50, d=.5), select=c('sig', 'p')))){
+		expect_equal(out$power.sig, ref)
+		expect_equal(out$power.p, ref)
+	}
+	expect_equal(run(both(n=50, d=.5), select='sig')$power, ref)
+})
+
 test_that('multi', {
 
 	p_my_t.test <- function(n, d){
