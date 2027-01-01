@@ -35,7 +35,7 @@ Phil Chalmers <rphilip.chalmers@gmail.com>
 
 # 50 observations drawn from normal distribution (null is true)
 p_shapiro.test(rnorm(50))
-#> [1] 0.8267037
+#> [1] 0.08678613
 
 # return analysis object
 p_shapiro.test(rnorm(50), TRUE)
@@ -43,12 +43,12 @@ p_shapiro.test(rnorm(50), TRUE)
 #>  Shapiro-Wilk normality test
 #> 
 #> data:  dist
-#> W = 0.98007, p-value = 0.5551
+#> W = 0.97642, p-value = 0.4127
 #> 
 
 # 50 observations from slightly skewed chi-squared distribution (power)
 p_shapiro.test(rchisq(50, df=100))
-#> [1] 0.01021929
+#> [1] 0.006763026
 
 # \donttest{
     # empirical Type I error rate estimate
@@ -79,8 +79,8 @@ p_shapiro.test(rchisq(50, df=100))
 #>       <dbl> <lgl>
 #> 1      0.05 NA   
 #> 
-#> Estimate of power: 0.102
-#> 95% Confidence Interval: [0.096, 0.108]
+#> Estimate of power: 0.108
+#> 95% Confidence Interval: [0.102, 0.115]
 #> Execution time (H:M:S): 00:00:01
 # }
 ```

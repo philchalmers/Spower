@@ -71,12 +71,12 @@ update(out, sig.level=.01)
 #> 
 #> # A tibble: 1 × 4
 #>       n     d sig.level power
-#>   <dbl> <dbl>     <dbl> <lgl>
-#> 1    50   0.5      0.01 NA   
+#>   <dbl> <dbl>     <dbl> <dbl>
+#> 1    50   0.5      0.01    NA
 #> 
-#> Estimate of power: 0.452
-#> 95% Confidence Interval: [0.443, 0.462]
-#> Execution time (H:M:S): 00:00:02
+#> Estimate of power: 0.457
+#> 95% Confidence Interval: [0.447, 0.466]
+#> Execution time (H:M:S): 00:00:01
 update(out, sig.level=.20)
 #> 
 #> ── Spower Results ──────────────────────────────────────────────────────────────
@@ -85,12 +85,12 @@ update(out, sig.level=.20)
 #> 
 #> # A tibble: 1 × 4
 #>       n     d sig.level power
-#>   <dbl> <dbl>     <dbl> <lgl>
-#> 1    50   0.5       0.2 NA   
+#>   <dbl> <dbl>     <dbl> <dbl>
+#> 1    50   0.5       0.2    NA
 #> 
 #> Estimate of power: 0.887
 #> 95% Confidence Interval: [0.881, 0.893]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:01
 
 
 ########
@@ -115,8 +115,8 @@ update(out, beta_alpha=4)
 #> 95% Confidence Interval: [0.062, 0.072]
 #> 
 #> Estimate of power (1-beta): 0.732
-#> 95% Confidence Interval: [0.723, 0.740]
-#> Execution time (H:M:S): 00:00:02
+#> 95% Confidence Interval: [0.723, 0.741]
+#> Execution time (H:M:S): 00:00:01
 
 # also works if compromise not initially run but prospective/post-hoc power was
 out <- p_t.test(n = 50, d = .5) |> Spower()
@@ -134,9 +134,9 @@ update(out, beta_alpha=4)
 #> Estimate of Type I error rate (alpha/sig.level): 0.064
 #> 95% Confidence Interval: [0.060, 0.069]
 #> 
-#> Estimate of power (1-beta): 0.743
-#> 95% Confidence Interval: [0.734, 0.752]
-#> Execution time (H:M:S): 00:00:01
+#> Estimate of power (1-beta): 0.742
+#> 95% Confidence Interval: [0.733, 0.751]
+#> Execution time (H:M:S): 00:00:02
 
 # }
 ```

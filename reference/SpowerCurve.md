@@ -499,9 +499,9 @@ build
 #>  .. .. $ sig.level   : num  0.05 0.05 0.05 0.05 0.05 0.05 0.05 0.05 0.05 0.05 ...
 #>  .. .. $ power       : num  0.123 0.27 0.629 0.916 0.492 ...
 #>  .. .. $ REPLICATIONS: num  2500 2500 2500 2500 2500 2500 2500 2500 2500 2500 ...
-#>  .. .. $ SIM_TIME    : num  0.46 0.458 0.49 0.542 0.452 ...
+#>  .. .. $ SIM_TIME    : num  0.446 0.46 0.489 0.557 0.488 ...
 #>  .. .. $ SEED        : int  1295422019 557426564 1496375399 411384912 308352696 320836075 1744667379 690839246 564038893 1811623626 ...
-#>  .. .. $ COMPLETED   : chr  "Mon Dec 28 14:00:06 2026" "Mon Dec 28 14:00:07 2026" "Mon Dec 28 14:00:07 2026" "Mon Dec 28 14:00:08 2026" ...
+#>  .. .. $ COMPLETED   : chr  "Fri Jan  1 04:15:44 2027" "Fri Jan  1 04:15:45 2027" "Fri Jan  1 04:15:45 2027" "Fri Jan  1 04:15:46 2027" ...
 #>  .. .. $ CI.low      : num  0.111 0.253 0.61 0.905 0.473 ...
 #>  .. .. $ CI.high     : num  0.137 0.287 0.648 0.927 0.512 ...
 #>  .. .. - attr(*, "design_names")=List of 6
@@ -526,7 +526,7 @@ build
 #>  .. ..  .. .. ..$ collate : chr "C"
 #>  .. ..  .. .. ..$ ctype   : chr "C.UTF-8"
 #>  .. ..  .. .. ..$ tz      : chr "UTC"
-#>  .. ..  .. .. ..$ date    : chr "2026-12-28"
+#>  .. ..  .. .. ..$ date    : chr "2027-01-01"
 #>  .. ..  .. .. ..$ pandoc  : chr "3.8.3 @ /opt/hostedtoolcache/pandoc/3.8.3/x64/ (via rmarkdown)"
 #>  .. ..  .. .. ..$ quarto  : chr "NA"
 #>  .. ..  .. .. ..- attr(*, "class")= chr [1:2] "platform_info" "list"
@@ -549,8 +549,8 @@ build
 #>  .. ..  ..$ seeds                   : int 1295422019
 #>  .. ..  ..$ stored_Random.seeds_list: NULL
 #>  .. ..  ..$ ncores                  : int 1
-#>  .. ..  ..$ date_completed          : 'noquote' chr "Mon Dec 28 14:00:06 2026"
-#>  .. ..  ..$ total_elapsed_time      : num 0.46
+#>  .. ..  ..$ date_completed          : 'noquote' chr "Fri Jan  1 04:15:44 2027"
+#>  .. ..  ..$ total_elapsed_time      : num 0.446
 #>  .. ..  ..$ error_seeds             : tibble [0 × 0] (S3: tbl_df/tbl/data.frame)
 #>  Named list()
 #>  .. ..  ..$ warning_seeds           : tibble [0 × 0] (S3: tbl_df/tbl/data.frame)
@@ -566,13 +566,13 @@ build
 #>  .. ..  ..$ log_times               :List of 1
 #>  .. ..  .. ..$ : tibble [2,500 × 2] (S3: tbl_df/tbl/data.frame)
 #>  .. ..  .. .. ..$ generate: num [1:2500] 0 0 0 0 0 0 0 0 0 0 ...
-#>  .. ..  .. .. ..$ analyse : num [1:2500] 0.001 0 0 0 0 ...
+#>  .. ..  .. .. ..$ analyse : num [1:2500] 0 0 0 0 0 ...
 #>  .. ..  ..$ fixed_objects           :List of 5
 #>  .. ..  .. ..$ sig.level    : num 0.05
 #>  .. ..  .. ..$ sig.direction: chr "below"
 #>  .. ..  .. ..$ expr         : language p_t.test(n = 30, d = 0.2)
 #>  .. ..  .. ..$ pick         : chr(0) 
-#>  .. ..  .. ..$ parent_frame :<environment: 0x5652b7b44b98> 
+#>  .. ..  .. ..$ parent_frame :<environment: 0x55af836b9bc0> 
 #>  .. ..  ..$ SEED_history            : int 1295422019
 #>  .. ..  ..$ power.CI                : num [1, 1:2] 0.111 0.137
 #>  .. ..  .. ..- attr(*, "dimnames")=List of 2
@@ -596,7 +596,7 @@ build
 #>  .. ..  .. ..- attr(*, "Design.ID")= int 1
 #>  .. ..  ..$ beta_alpha     : NULL
 #>  .. ..  ..$ expected       : logi FALSE
-#>  .. ..  ..$ elapsed_time   : Named num 0.471
+#>  .. ..  ..$ elapsed_time   : Named num 0.475
 #>  .. ..  .. ..- attr(*, "names")= chr "elapsed"
 #>  .. ..  ..$ sig.direction  : chr "below"
 #>  .. ..  ..$ select         : NULL
@@ -896,13 +896,13 @@ build
 #>     super:  <ggproto object: Class Guides, gg> 
 #>  .. @ mapping    : <ggplot2::mapping>List of 4
 #>  .. .. $ x     : language ~.data[["n"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5652b0efa328> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55af8e8dcab8> 
 #>  .. .. $ y     : language ~.data[["power"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5652b0efa328> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55af8e8dcab8> 
 #>  .. .. $ colour: language ~.data[["d"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5652b0efa328> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55af8e8dcab8> 
 #>  .. .. $ fill  : language ~.data[["d"]]
-#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x5652b0efa328> 
+#>  .. ..  ..- attr(*, ".Environment")=<environment: 0x55af8e8dcab8> 
 #>  .. .. - attr(*, "class")= chr [1:2] "uneval" "gg"
 #>  .. @ theme      : <theme>List of 144
 #>  .. .. $ line                            : <ggplot2::element_line>
@@ -1353,24 +1353,24 @@ build
 #>  .. .. $ alt   : chr ""
 #>  .. .. - attr(*, "class")= chr "gg"
 #>  .. @ meta       : list()
-#>  .. @ plot_env   : <environment: 0x5652b0efa328> 
+#>  .. @ plot_env   : <environment: 0x55af8e8dcab8> 
 
 df <- build$plot$data
 head(df)
 #>               n   d sig.level  power REPLICATIONS SIM_TIME       SEED
-#> CONDITION_1  30 0.2      0.05 0.1232         2500    0.460 1295422019
-#> CONDITION_2  90 0.2      0.05 0.2696         2500    0.458  557426564
-#> CONDITION_3 270 0.2      0.05 0.6292         2500    0.490 1496375399
-#> CONDITION_4 550 0.2      0.05 0.9164         2500    0.542  411384912
-#> CONDITION_5  30 0.5      0.05 0.4924         2500    0.452  308352696
-#> CONDITION_6  90 0.5      0.05 0.9232         2500    0.465  320836075
+#> CONDITION_1  30 0.2      0.05 0.1232         2500    0.446 1295422019
+#> CONDITION_2  90 0.2      0.05 0.2696         2500    0.460  557426564
+#> CONDITION_3 270 0.2      0.05 0.6292         2500    0.489 1496375399
+#> CONDITION_4 550 0.2      0.05 0.9164         2500    0.557  411384912
+#> CONDITION_5  30 0.5      0.05 0.4924         2500    0.488  308352696
+#> CONDITION_6  90 0.5      0.05 0.9232         2500    0.479  320836075
 #>                            COMPLETED    CI.low   CI.high
-#> CONDITION_1 Mon Dec 28 14:00:06 2026 0.1108915 0.1366647
-#> CONDITION_2 Mon Dec 28 14:00:07 2026 0.2525685 0.2873385
-#> CONDITION_3 Mon Dec 28 14:00:07 2026 0.6100813 0.6479223
-#> CONDITION_4 Mon Dec 28 14:00:08 2026 0.9049008 0.9266215
-#> CONDITION_5 Mon Dec 28 14:00:08 2026 0.4728293 0.5119940
-#> CONDITION_6 Mon Dec 28 14:00:09 2026 0.9121008 0.9330006
+#> CONDITION_1 Fri Jan  1 04:15:44 2027 0.1108915 0.1366647
+#> CONDITION_2 Fri Jan  1 04:15:45 2027 0.2525685 0.2873385
+#> CONDITION_3 Fri Jan  1 04:15:45 2027 0.6100813 0.6479223
+#> CONDITION_4 Fri Jan  1 04:15:46 2027 0.9049008 0.9266215
+#> CONDITION_5 Fri Jan  1 04:15:46 2027 0.4728293 0.5119940
+#> CONDITION_6 Fri Jan  1 04:15:47 2027 0.9121008 0.9330006
 ggplot(df, aes(n, power, linetype=d)) + geom_line()
 
 

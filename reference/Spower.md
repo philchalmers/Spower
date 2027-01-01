@@ -414,7 +414,7 @@ summary(out)   # extra information
 #>  collate  C
 #>  ctype    C.UTF-8
 #>  tz       UTC
-#>  date     2026-12-28
+#>  date     2027-01-01
 #>  pandoc   3.8.3 @ /opt/hostedtoolcache/pandoc/3.8.3/x64/ (via rmarkdown)
 #>  quarto   NA
 #> 
@@ -501,7 +501,7 @@ summary(out)   # extra information
 #>  scales         1.4.0    2025-04-24 [1] RSPM
 #>  sessioninfo    1.2.4    2026-06-04 [1] RSPM
 #>  SimDesign    * 2.29     2026-12-10 [1] RSPM
-#>  Spower       * 0.8.1    2026-12-28 [1] local
+#>  Spower       * 0.8.1    2027-01-01 [1] local
 #>  systemfonts    1.3.6    2026-12-10 [1] RSPM
 #>  testthat       3.3.2    2026-01-11 [1] RSPM
 #>  textshaping    1.1.0    2026-11-20 [1] RSPM
@@ -534,7 +534,7 @@ summary(out)   # extra information
 #> [1] 1
 #> 
 #> $date_completed
-#> [1] Mon Dec 28 13:56:04 2026
+#> [1] Fri Jan  1 04:11:40 2027
 #> 
 #> $total_elapsed_time
 #> [1] 2.09s
@@ -553,7 +553,7 @@ summary(out)   # extra information
 #> character(0)
 #> 
 #> $fixed_objects$parent_frame
-#> <environment: 0x5652abad3588>
+#> <environment: 0x55af861d1278>
 #> 
 #> 
 #> $SEED_history
@@ -620,7 +620,7 @@ summary(out)  # extra information
 #> [1] TRUE
 #> 
 #> $time
-#> [1] 10.81s
+#> [1] 11.12s
 #> 
 #> $iterations
 #> [1] 95
@@ -685,7 +685,7 @@ summary(out.par)
 #> [1] TRUE
 #> 
 #> $time
-#> [1] 14.02s
+#> [1] 14.56s
 #> 
 #> $iterations
 #> [1] 94
@@ -764,7 +764,7 @@ p_t.test(n = 50, d = interval(.1, 2)) |> Spower(power=.8)
 #> 
 #> Estimate of d: 0.565
 #> 95% Confidence Interval: [0.562, 0.568]
-#> Execution time (H:M:S): 00:00:09
+#> Execution time (H:M:S): 00:00:08
 pwr::pwr.t.test(n=50, power=.80) # compare
 #> 
 #>      Two-sample t test power calculation 
@@ -913,7 +913,7 @@ p_t.test(n = interval(2,500), d = d_prior()) |> Spower(power=.8)
 #> 
 #> Estimate of n: 74.2
 #> 95% Confidence Interval: [72.9, 75.6]
-#> Execution time (H:M:S): 00:00:14
+#> Execution time (H:M:S): 00:00:15
 pwr::pwr.t.test(d=.5, power=.80) # expected power result higher than fixed d
 #> 
 #>      Two-sample t test power calculation 

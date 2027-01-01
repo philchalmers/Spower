@@ -195,7 +195,7 @@ p_glm(formula=y~X*S, test="X:S = 0",
 #> 
 #> Estimate of power: 0.941
 #> 95% Confidence Interval: [0.925, 0.954]
-#> Execution time (H:M:S): 00:00:02
+#> Execution time (H:M:S): 00:00:01
 
 # }
 
