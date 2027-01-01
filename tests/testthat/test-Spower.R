@@ -466,6 +466,20 @@ test_that('CI helpers', {
 	expect_error(is.CI_within(c(.2, .4), .1))
 })
 
+test_that('p_lm.R2 nested test with R2_0 = 0', {
+
+	# nuisance IVs are in the null model even when they explain nothing
+	set.seed(1)
+	p <- p_lm.R2(n=50, R2=.15, k=6, k.R2_0=5)
+	set.seed(1)
+	dat <- gen_lm.R2(n=50, R2=.15, k=6, k.R2_0=5)
+	expect_equal(p, anova(lm(y ~ . - X1, dat), lm(y ~ ., dat))[2, 'Pr(>F)'])
+	set.seed(1)
+	out <- Spower(p_lm.R2(n=50, R2=.15, k=6, k.R2_0=5), replications=5000, verbose=FALSE)
+	pow <- pf(qf(.95, 1, 43), 1, 43, ncp=50*.15/.85, lower.tail=FALSE)
+	expect_equal(out$power, pow, tolerance=.03)
+})
+
 test_that('p_mediation methods', {
 
 	skip_on_cran()
