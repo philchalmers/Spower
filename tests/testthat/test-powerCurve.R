@@ -100,6 +100,14 @@ test_that('scope', {
 
 })
 
+test_that('wait.time', {
+	skip_on_cran()
+	time <- system.time(p_t.test(n=NA, d=.8) |>
+		SpowerCurve(power=.8, interval=c(5, 100), wait.time=.15, verbose=FALSE,
+					plotly=FALSE))[[3]]
+	expect_gt(time, 8.5)
+})
+
 test_that('inputs evaluated in calling frame', {
 
 	f <- function(){

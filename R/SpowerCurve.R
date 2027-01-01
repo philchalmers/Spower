@@ -149,6 +149,8 @@ SpowerCurve <- function(..., interval = NULL, power = NA,
 	if(!is.null(target.power) && is.null(batch) && !all(is.na(power)))
 		stop('target.power only applicable when power is estimated (power = NA)',
 			 call.=FALSE)
+	# as in Spower(), search until wait.time is reached unless maxiter is supplied
+	if(!is.null(wait.time) && missing(maxiter)) maxiter <- 150
 	if(parallel){
 		if(is.null(cl)){
 			cl <- mirai::make_cluster(ncores)
