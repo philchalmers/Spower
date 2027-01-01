@@ -79,12 +79,19 @@ p_var.test <- function(n, vars, n.ratios = rep(1, length(vars)),
 	if(k > 1 && test != 'F' && alternative != 'two.sided')
 		stop('One-sided tests only available for test = \'F\'', call.=FALSE)
 	dat <- gen_fun(n=n, n.ratios=n.ratios, vars=vars, ...)
+	if(!return_analysis && k > 1 && test == 'Levene'){
+		p <- p_levene(dat$DV, dat$group)
+		if(!is.na(p)) return(p)
+	}
 	res <- if(k == 1){
 		EnvStats::varTest(dat$DV, sigma.squared = sigma2,
 						  alternative=alternative)
 	} else {
 		switch(test,
-			   F = with(dat, var.test(DV ~ group, alternative=alternative)),
+			   F = if(return_analysis) with(dat, var.test(DV ~ group, alternative=alternative)) else {
+			   	x <- split(dat$DV, dat$group)
+			   	var.test(x[[1L]], x[[2L]], alternative=alternative)
+			   },
 			   Fligner = with(dat, fligner.test(DV ~ group)),
 			   Bartlett = if(correct) with(dat, bartlett.test(DV ~ group)) else
 			   	with(dat, EnvStats::varGroupTest(DV ~ group, test=test,

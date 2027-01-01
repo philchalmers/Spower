@@ -36,6 +36,10 @@ p_slr <- function(n, beta, sd_x, sd_y, beta0 = 0, test = paste0('x = ', beta0),
 				  gen_fun=gen_slr,
 					return_analysis = FALSE, ...){
 	df <- gen_fun(n=n, beta=beta, sd_x=sd_x, sd_y=sd_y, ...)
+	if(!return_analysis && missing(test)){
+		p <- p_slope(df$x, df$y, beta0=beta0)
+		if(!is.na(p)) return(p)
+	}
 	mod <- lm(y ~ x, df)
 	if(return_analysis) return(mod)
 	p <- car::lht(mod, test)$`Pr`[2]

@@ -50,6 +50,10 @@ p_anova.test <- function(n, k, f, n.ratios = rep(1, k),
 						 var.equal = TRUE, means=NULL, sds=NULL,
 						 gen_fun=gen_anova.test, return_analysis = FALSE, ...) {
 	df <- gen_fun(n=n, k=k, f=f, n.ratios=n.ratios, means=means, sds=sds, ...)
+	if(!return_analysis && isTRUE(var.equal)){
+		p <- p_oneway_F(df$DV, df$group)
+		if(!is.na(p)) return(p)
+	}
 	ret <- oneway.test(DV ~ group, data=df, var.equal=var.equal, subset=NULL,
 					 na.action = NULL)
 	if(return_analysis) return(ret)

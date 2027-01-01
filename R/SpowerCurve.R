@@ -201,7 +201,7 @@ SpowerCurve <- function(..., interval = NULL, power = NA,
 			row <- conditions[i, ]
 			tmpexpr <- expr
 			if(length(pick))
-				tmpexpr[pick] <- row[,pick]
+				tmpexpr[pick] <- row_inputs(row, pick)
 			out[[i]] <- do.call(Spower, c(tmpexpr,
 										  list(power=power[i], sig.level=sig.level[i], beta_alpha=NULL,
 										  interval=interval, integer=integer, replications=replications,
@@ -250,6 +250,12 @@ SpowerCurve <- function(..., interval = NULL, power = NA,
 			if(!length(inputs)) inputs <- setdiff(cnms, solved)[1L]
 		}
 	}
+	# list inputs (e.g., vectors of means) are labelled by their values
+	islist <- vapply(df, is.list, logical(1L))
+	df[islist] <- lapply(df[islist], \(x){
+		x <- vapply(x, \(val) deparse1(unname(val)), character(1L))
+		factor(x, levels=unique(x))
+	})
 	df$CI.low <- unname(CI[,1])
 	df$CI.high <- unname(CI[,2])
 	gg <- draw_curve(df, inputs=inputs, y=solved, main=main, plotCI=plotCI,
@@ -282,6 +288,9 @@ draw_curve <- function(df, inputs, y, main, plotCI, target.power = NULL){
 			gg <- gg + facet_wrap( ~ .data[[inputs[3L]]],
 								   labeller=as_labeller(\(x) paste(inputs[3L], '=', x)))
 	} else gg <- ggplot(df, aes(.data[[inputs[1L]]], .data[[y]]))
+	# lines also connect the levels of a discrete x-axis
+	if(!is.numeric(df[[inputs[1L]]]))
+		gg <- gg + if(length(inputs) > 1L) aes(group=.data[[inputs[2L]]]) else aes(group=1)
 	if(!is.null(target.power))
 		gg <- gg + geom_hline(yintercept=target.power, linetype='dotted',
 							  colour='grey30')

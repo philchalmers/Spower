@@ -557,6 +557,8 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 	}
 	if(length(lst_expr))
 		lst_expr <- lst_expr[sapply(lst_expr, \(x) is.atomic(x) || is.list(x))]
+	# vector inputs (e.g., from SpowerBatch()) describe one condition
+	lst_expr <- lapply(lst_expr, \(x) if(is.atomic(x) && length(x) > 1L) list(x) else x)
 	conditions <- do.call(SimDesign::createDesign, c(lst_expr, sig.level=sig.level, power=power))
 	if(missing(interval)){
 		if(is.na(sig.level) || length(fixed_objects$pick))

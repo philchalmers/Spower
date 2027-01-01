@@ -137,6 +137,13 @@ resummarise_Spower <- function(x, summarise, Design, fixed_objects = NULL){
 			  fixed_objects=fixed_objects)
 }
 
+# inputs for one condition. Elements of list columns (e.g., vectors of means) are unwrapped
+row_inputs <- function(row, pick)
+	lapply(stats::setNames(pick, pick), \(nm){
+		x <- row[[nm]]
+		if(is.list(x)) x[[1L]] else x
+	})
+
 # combine the stored replications from two Spower objects
 combine_stored_results <- function(new, old){
 	if(is.data.frame(new)) return(rbind(new, old))

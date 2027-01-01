@@ -50,7 +50,9 @@ p_scale <- function(n, scale, n2_n1 = 1,  alternative = 'two.sided',
 	dat1 <- parent(n, ...)
 	dat2 <- parent(n*n2_n1, ...) * scale
 	ret <- if(test == 'Ansari')
-		ansari.test(dat1, dat2, exact=exact, alternative=alternative)
+		if(return_analysis)
+			ansari.test(dat1, dat2, exact=exact, alternative=alternative)
+		else list(p.value=p_ansari(dat1, dat2, exact=exact, alternative=alternative))
 	else mood.test(dat1, dat2, alternative=alternative)
 	if(return_analysis) return(ret)
 	p <- ret$p.value

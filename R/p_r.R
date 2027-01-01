@@ -74,7 +74,9 @@ p_r <- function(n, r, rho = 0, method = 'pearson', alternative = 'two.sided',
 	method <- match.arg(method, c('pearson', 'kendall', 'spearman'))
 	dat <- gen_fun(n=n, r=r, ...)
 	colnames(dat) <- c('x', 'y')
-	out <- cor.test(~ x + y, dat, method=method, alternative=alternative)
+	out <- if(is.matrix(dat) && !return_analysis)
+		cor.test(dat[,1], dat[,2], method=method, alternative=alternative)
+	else cor.test(~ x + y, dat, method=method, alternative=alternative)
 	if(rho != 0){
 		N <- nrow(dat)
 		z <- atanh(out$estimate)

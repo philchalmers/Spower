@@ -181,7 +181,7 @@ SpowerBatch <- function(..., interval = NULL, power = NA,
 		row <- conditions[i, ]
 		tmpexpr <- expr
 		if(length(pick))
-			tmpexpr[pick] <- row[,pick]
+			tmpexpr[pick] <- row_inputs(row, pick)
 		out[[i]] <- do.call(Spower, c(tmpexpr,
 									  list(power=power[i], sig.level=sig.level[i], beta_alpha=beta_alpha,
 									  	 interval=interval, integer=integer, replications=replications,

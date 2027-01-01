@@ -112,7 +112,10 @@ p_glm <- function(formula, X, betas, test, sigma = NULL,
 	if(return_analysis) return(mod)
 	if(!is.list(test))
 		test <- list(test)
-	ps <- sapply(test, \(tst) car::lht(mod, tst)$`Pr`[2])
+	ps <- sapply(test, \(tst){
+		p <- p_lht(mod, tst)
+		if(is.na(p)) car::lht(mod, tst)$`Pr`[2] else p
+	})
 	if(length(ps) > 1)
 		names(ps) <- paste0('test_', 1:length(ps))
 	ps

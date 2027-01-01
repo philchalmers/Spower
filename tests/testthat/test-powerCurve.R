@@ -118,6 +118,32 @@ test_that('inputs evaluated in calling frame', {
 
 })
 
+test_that('list and discrete inputs', {
+
+	means <- list(c(0, 0, 2), c(0, 0, 0))
+	batch <- p_anova.test(n=20, k=3) |>
+		SpowerBatch(means=means, replications=50, verbose=FALSE)
+	expect_length(batch, 2L)
+	expect_gt(batch[[1]]$power, .9)
+	expect_lt(batch[[2]]$power, .4)
+	expect_equal(unname(as.data.frame(batch)$means), means)
+	gg <- SpowerCurve(batch=batch, plotly=FALSE, verbose=FALSE)
+	expect_equal(levels(gg$data$means), c('c(0, 0, 2)', 'c(0, 0, 0)'))
+
+	# one connected line for a discrete x-axis
+	gg2 <- p_t.test(n=20, d=.5) |>
+		SpowerCurve(alternative=c('two.sided', 'greater'), replications=50,
+					plotly=FALSE, verbose=FALSE)
+	for(g in list(gg, gg2))
+		expect_length(unique(ggplot2::ggplot_build(g)$data[[2]]$group), 1L)
+
+	# solving with list inputs
+	out <- p_anova.test(n=NA, k=3) |>
+		SpowerBatch(means=means[1], power=.8, interval=c(3, 30), maxiter=20,
+					verbose=FALSE) |> suppressWarnings()
+	expect_s3_class(out[[1]], 'Spower')
+})
+
 test_that('SpowerCurve output', {
 
 	build <- \(gg) ggplot2::ggplot_build(gg)

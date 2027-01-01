@@ -50,6 +50,10 @@
 p_kruskal.test <- function(n, k, means, n.ratios = rep(1, k),
 							gen_fun=gen_kruskal.test, return_analysis = FALSE, ...){
 	dat <- gen_fun(n, k=k, n.ratios=n.ratios, means=means, ...)
+	if(!return_analysis){
+		p <- p_kruskal(dat)
+		if(!is.na(p)) return(p)
+	}
 	ret <- kruskal.test(dat)
 	if(return_analysis) return(ret)
 	p <- ret$p.value

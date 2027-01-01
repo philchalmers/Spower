@@ -106,6 +106,10 @@ p_2r <- function(n, r.ab, r.ab2 = NULL, r.ac, r.bc,
 		dat <- data.frame(gen_fun(n, R=R, ...))
 		colnames(dat) <- c('y1', 'x1', 'y2', 'x2')
 	}
+	if(!return_analysis){
+		p <- p_cocor(dat, type=type, test=test, alternative=alternative)
+		if(!is.na(p)) return(p)
+	}
 	res <- if(type == 'independent'){
 		cocor::cocor(~ y + x | y + x, dat, test=test, alternative=alternative)
 	} else if(type == 'overlap'){
