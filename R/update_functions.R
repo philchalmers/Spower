@@ -77,14 +77,19 @@ update.Spower <- function(object, sig.level, beta_alpha = NULL, predCI, ...){
 }
 
 updateCompromise <- function(x,  beta_alpha = NULL, predCI = .95){
+	if(identical(attr(x, 'Spower_extra')$sig.direction, 'above'))
+		stop('Compromise analyses (beta_alpha) not supported with sig.direction = \'above\'',
+			 call.=FALSE)
 	ret <- x
 	conditions <- attr(x, 'Spower_extra')$conditions
 	conditions$beta_alpha <- NULL
-	out <- uniroot(compromise_root, c(.0001, .9999), beta_alpha=beta_alpha,
-				   sim=ret, Design=conditions, Summarise=Internal_Summarise4Compromise,
-				   fixed_objects=Spower_fixed_objects(x))
-	ret$sig.level <- out$root
-	ret$power <- 1 - beta_alpha * out$root
+	root <- solve_compromise(beta_alpha, sim=ret, Design=conditions,
+							 Summarise=Internal_Summarise4Compromise,
+							 fixed_objects=Spower_fixed_objects(x))
+	ret$sig.level <- root
+	# only the first output is used
+	ret <- replace_power(ret, c(power=1 - beta_alpha * root))
+	conditions <- replace_power(conditions, c(power=NA))
 	conditions$sig.level <- as.numeric(NA)
 	conditions$beta_alpha <- beta_alpha
 	attr(ret, 'Spower_extra')$conditions <- conditions
@@ -116,7 +121,9 @@ update_sig.level <- function(x, sig.level, predCI=.95){
 	})
 	CI <- do.call(rbind, CI.lst)
 	rownames(CI) <- pwrnms
-	x[pwrnms] <- as.list(tmp[pwrnms])
+	x <- replace_power(x, tmp[pwrnms])
+	attr(x, 'Spower_extra')$conditions <-
+		replace_power(attr(x, 'Spower_extra')$conditions, 0 * tmp[pwrnms] + NA)
 	colnames(CI) <- paste0('CI_', c(alpha/2, predCI+alpha/2)*100)
 	attr(x, 'extra_info')$power.CI <- CI
 	attr(x, 'Spower_extra')$predCI <- predCI

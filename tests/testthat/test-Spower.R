@@ -637,6 +637,35 @@ test_that('printed output', {
 			prop.test(x, 50, conf.level=.90, correct=FALSE)$conf.int))
 })
 
+test_that('update compromise', {
+
+	two <- function(n, d){
+		p <- p_t.test(n=n, d=d)
+		c(a=p, b=p/2)
+	}
+	set.seed(1)
+	out <- Spower(two(n=50, d=.5), replications=500, verbose=FALSE)
+	comp <- update(out, beta_alpha=2)
+	df <- as.data.frame(comp)
+	expect_equal(nrow(df), 1L)
+	expect_false(any(c('power.a', 'power.b') %in% colnames(df)))
+	expect_equal(unname((1 - df$power) / df$sig.level), 2)
+	expect_true(df$CI_2.5 < df$power && df$power < df$CI_97.5)
+	expect_output(print(comp), 'power')
+	# and back again
+	back <- update(comp, sig.level=.05)
+	expect_equal(back$power.a, out$power.a)
+	expect_equal(back$power.b, out$power.b)
+	expect_equal(colnames(as.data.frame(back)), colnames(as.data.frame(out)))
+
+	one_minus <- function(n, d) 1 - p_t.test(n=n, d=d)
+	out <- Spower(one_minus(n=50, d=.5), sig.level=.95, sig.direction='above',
+				  replications=50, verbose=FALSE)
+	expect_error(update(out, beta_alpha=2), 'not supported')
+	expect_error(Spower(p_t.test(n=500, d=1), beta_alpha=2, replications=50,
+						verbose=FALSE), 'too close to 1')
+})
+
 test_that('informative errors', {
 
 	expect_error(p_t.test(n=NA, d=.5) |>

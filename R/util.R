@@ -187,6 +187,36 @@ compromise <- function(alpha, sim, Design, Summarise, fixed_objects = NULL){
 compromise_root <- function(alpha, beta_alpha, ...)
 	compromise(alpha, ...) - beta_alpha
 
+# solve the sig.level giving the target beta/alpha ratio
+solve_compromise <- function(beta_alpha, ...){
+	range <- c(.0001, .9999)
+	ends <- sapply(range, compromise_root, beta_alpha=beta_alpha, ...)
+	if(ends[1L] < 0)
+		stop('No sig.level above .0001 gives this beta_alpha ratio because the power is too ',
+			 'close to 1. Use a smaller sample/effect size, or a smaller beta_alpha', call.=FALSE)
+	if(ends[2L] > 0)
+		stop('No sig.level below .9999 gives this beta_alpha ratio. Use a larger beta_alpha',
+			 call.=FALSE)
+	uniroot(compromise_root, range, beta_alpha=beta_alpha, ...)$root
+}
+
+# replace the power estimates, whose number of columns may have changed
+replace_power <- function(x, power){
+	old <- grep('^power($|\\.)', names(x))
+	extra <- setdiff(names(x)[old], names(power))
+	x[names(power)] <- as.list(power)
+	x[extra] <- NULL
+	# estimates are stored in front of the simulation information
+	info <- match('REPLICATIONS', names(x))
+	pick <- names(x) %in% names(power)
+	if(!is.na(info)){
+		front <- setdiff(seq_len(info - 1L), which(pick))
+		back <- setdiff(info:length(x), which(pick))
+		x <- x[c(front, which(pick), back)]
+	}
+	x
+}
+
 
 # degenerate tables (e.g., no successes in any group) give an undefined statistic.
 # These samples cannot reject H0, so are kept as p = 1 rather than being re-drawn

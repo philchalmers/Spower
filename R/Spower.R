@@ -633,11 +633,11 @@ Spower <- function(..., power = NA, sig.level=.05, interval,
 										  integer=integer, fixed_objects=fixed_objects))
 	}
 	if(!is.null(beta_alpha)){
-		out <- uniroot(compromise_root, c(.0001, .9999), beta_alpha=beta_alpha,
-				sim=ret, Design=conditions, Summarise=Internal_Summarise4Compromise,
+		root <- solve_compromise(beta_alpha, sim=ret, Design=conditions,
+				Summarise=Internal_Summarise4Compromise,
 				fixed_objects=fixed_objects)
-		ret$sig.level <- out$root
-		ret$power <- 1 - beta_alpha * out$root
+		ret$sig.level <- root
+		ret$power <- 1 - beta_alpha * root
 		# update stored power CI to reflect the compromise solution
 		alpha <- 1 - predCI
 		CI <- wilson_CI(ret$power, n=ret$REPLICATIONS, level=predCI)
